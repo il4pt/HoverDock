@@ -2,9 +2,9 @@
 <title>HoverDock — your desktop, in reach. Animated feature overview.</title>
 <desc>Pixel-style animated desktop island and six feature cards: music, quick wheel, window pocket, AI assistant, focus and home.</desc>
 <defs>
-  <radialGradient id="glow" cx=".30" cy=".9" r=".85"><stop stop-color="#a677f3" stop-opacity=".27"/><stop offset="1" stop-color="#a677f3" stop-opacity="0"/></radialGradient>
-  <linearGradient id="shine"><stop stop-color="#7442c4" stop-opacity="0"/><stop offset=".5" stop-color="#7442c4" stop-opacity=".18"/><stop offset="1" stop-color="#7442c4" stop-opacity="0"/></linearGradient>
-  <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="9" height="9" rx="1.5" fill="#d9c6f4" opacity=".57"/></pattern>
+  <radialGradient id="glow" cx=".30" cy=".9" r=".85"><stop stop-color="#b9b19e" stop-opacity=".27"/><stop offset="1" stop-color="#b9b19e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="shine"><stop stop-color="#48453d" stop-opacity="0"/><stop offset=".5" stop-color="#48453d" stop-opacity=".18"/><stop offset="1" stop-color="#48453d" stop-opacity="0"/></linearGradient>
+  <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="9" height="9" rx="1.5" fill="#cec8b8" opacity=".57"/></pattern>
   <clipPath id="frame"><rect x="1" y="1" width="1098" height="546" rx="16"/></clipPath>
   <rect id="px" width="9" height="9" rx="1.8"/>
   <rect id="dot" width="5" height="5" rx="1"/>
@@ -31,323 +31,323 @@ text{font-family:"JetBrains Mono",Consolas,"Liberation Mono",monospace}
 @keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes cursor{0%,49%{opacity:1}50%,100%{opacity:.15}}
 </style>
-<rect x="1" y="1" width="1098" height="546" rx="16" fill="#f7f1ff" stroke="#dfcff5" stroke-width="2"/>
+<rect x="1" y="1" width="1098" height="546" rx="16" fill="#f7f5ee" stroke="#d7d2c4" stroke-width="2"/>
 <g clip-path="url(#frame)">
  <rect class="halo" x="1" y="1" width="1098" height="240" fill="url(#glow)"/>
  <rect x="28" y="24" width="1044" height="196" rx="12" fill="url(#grid)" opacity=".5"/>
  <rect class="sheen" x="0" y="0" width="240" height="220" fill="url(#shine)" transform="skewX(-12)" opacity="0"/>
 </g>
 <g aria-hidden="true">
- <ellipse cx="213" cy="117" rx="170" ry="62" transform="rotate(-12 213 117)" fill="none" stroke="#a579dd" stroke-width="1.5" opacity=".4" stroke-dasharray="3 10"/>
+ <ellipse cx="213" cy="117" rx="170" ry="62" transform="rotate(-12 213 117)" fill="none" stroke="#918873" stroke-width="1.5" opacity=".4" stroke-dasharray="3 10"/>
 
-<use href="#px" x="374.8" y="77.1" fill="#7442c4" class="orbit" style="animation-delay:0.00s"/>
-<use href="#px" x="374.8" y="86.5" fill="#7442c4" class="orbit" style="animation-delay:0.06s"/>
-<use href="#px" x="371.2" y="96.5" fill="#a579dd" class="orbit" style="animation-delay:0.11s"/>
-<use href="#px" x="363.9" y="106.9" fill="#a579dd" class="orbit" style="animation-delay:0.17s"/>
-<use href="#px" x="353.2" y="117.4" fill="#a579dd" class="orbit" style="animation-delay:0.23s"/>
-<use href="#px" x="339.2" y="127.8" fill="#7442c4" class="orbit" style="animation-delay:0.29s"/>
-<use href="#px" x="322.3" y="137.8" fill="#7442c4" class="orbit" style="animation-delay:0.34s"/>
-<use href="#px" x="302.8" y="147.3" fill="#a579dd" class="orbit" style="animation-delay:0.40s"/>
-<use href="#px" x="281.3" y="156.0" fill="#a579dd" class="orbit" style="animation-delay:0.46s"/>
-<use href="#px" x="258.1" y="163.7" fill="#a579dd" class="orbit" style="animation-delay:0.51s"/>
-<use href="#px" x="233.8" y="170.3" fill="#7442c4" class="orbit" style="animation-delay:0.57s"/>
-<use href="#px" x="209.0" y="175.6" fill="#7442c4" class="orbit" style="animation-delay:0.63s"/>
-<use href="#px" x="184.1" y="179.5" fill="#a579dd" class="orbit" style="animation-delay:0.68s"/>
-<use href="#px" x="159.8" y="181.9" fill="#a579dd" class="orbit" style="animation-delay:0.74s"/>
-<use href="#px" x="136.6" y="182.7" fill="#a579dd" class="orbit" style="animation-delay:0.80s"/>
-<use href="#px" x="114.9" y="182.0" fill="#7442c4" class="orbit" style="animation-delay:0.85s"/>
-<use href="#px" x="95.4" y="179.7" fill="#7442c4" class="orbit" style="animation-delay:0.91s"/>
-<use href="#px" x="78.4" y="175.9" fill="#a579dd" class="orbit" style="animation-delay:0.97s"/>
-<use href="#px" x="64.3" y="170.7" fill="#a579dd" class="orbit" style="animation-delay:1.03s"/>
-<use href="#px" x="53.4" y="164.2" fill="#a579dd" class="orbit" style="animation-delay:1.08s"/>
-<use href="#px" x="46.0" y="156.6" fill="#7442c4" class="orbit" style="animation-delay:1.14s"/>
-<use href="#px" x="42.2" y="147.9" fill="#7442c4" class="orbit" style="animation-delay:1.20s"/>
-<use href="#px" x="42.2" y="138.5" fill="#a579dd" class="orbit" style="animation-delay:1.25s"/>
-<use href="#px" x="45.8" y="128.5" fill="#a579dd" class="orbit" style="animation-delay:1.31s"/>
-<use href="#px" x="53.1" y="118.1" fill="#a579dd" class="orbit" style="animation-delay:1.37s"/>
-<use href="#px" x="63.8" y="107.6" fill="#7442c4" class="orbit" style="animation-delay:1.43s"/>
-<use href="#px" x="77.8" y="97.2" fill="#7442c4" class="orbit" style="animation-delay:1.48s"/>
-<use href="#px" x="94.7" y="87.2" fill="#a579dd" class="orbit" style="animation-delay:1.54s"/>
-<use href="#px" x="114.2" y="77.7" fill="#a579dd" class="orbit" style="animation-delay:1.60s"/>
-<use href="#px" x="135.7" y="69.0" fill="#a579dd" class="orbit" style="animation-delay:1.65s"/>
-<use href="#px" x="158.9" y="61.3" fill="#7442c4" class="orbit" style="animation-delay:1.71s"/>
-<use href="#px" x="183.2" y="54.7" fill="#7442c4" class="orbit" style="animation-delay:1.77s"/>
-<use href="#px" x="208.0" y="49.4" fill="#a579dd" class="orbit" style="animation-delay:1.82s"/>
-<use href="#px" x="232.9" y="45.5" fill="#a579dd" class="orbit" style="animation-delay:1.88s"/>
-<use href="#px" x="257.2" y="43.1" fill="#a579dd" class="orbit" style="animation-delay:1.94s"/>
-<use href="#px" x="280.4" y="42.3" fill="#7442c4" class="orbit" style="animation-delay:2.00s"/>
-<use href="#px" x="302.1" y="43.0" fill="#7442c4" class="orbit" style="animation-delay:2.05s"/>
-<use href="#px" x="321.6" y="45.3" fill="#a579dd" class="orbit" style="animation-delay:2.11s"/>
-<use href="#px" x="338.6" y="49.1" fill="#a579dd" class="orbit" style="animation-delay:2.17s"/>
-<use href="#px" x="352.7" y="54.3" fill="#a579dd" class="orbit" style="animation-delay:2.22s"/>
-<use href="#px" x="363.6" y="60.8" fill="#7442c4" class="orbit" style="animation-delay:2.28s"/>
-<use href="#px" x="371.0" y="68.4" fill="#7442c4" class="orbit" style="animation-delay:2.34s"/>
+<use href="#px" x="374.8" y="77.1" fill="#48453d" class="orbit" style="animation-delay:0.00s"/>
+<use href="#px" x="374.8" y="86.5" fill="#48453d" class="orbit" style="animation-delay:0.06s"/>
+<use href="#px" x="371.2" y="96.5" fill="#918873" class="orbit" style="animation-delay:0.11s"/>
+<use href="#px" x="363.9" y="106.9" fill="#918873" class="orbit" style="animation-delay:0.17s"/>
+<use href="#px" x="353.2" y="117.4" fill="#918873" class="orbit" style="animation-delay:0.23s"/>
+<use href="#px" x="339.2" y="127.8" fill="#48453d" class="orbit" style="animation-delay:0.29s"/>
+<use href="#px" x="322.3" y="137.8" fill="#48453d" class="orbit" style="animation-delay:0.34s"/>
+<use href="#px" x="302.8" y="147.3" fill="#918873" class="orbit" style="animation-delay:0.40s"/>
+<use href="#px" x="281.3" y="156.0" fill="#918873" class="orbit" style="animation-delay:0.46s"/>
+<use href="#px" x="258.1" y="163.7" fill="#918873" class="orbit" style="animation-delay:0.51s"/>
+<use href="#px" x="233.8" y="170.3" fill="#48453d" class="orbit" style="animation-delay:0.57s"/>
+<use href="#px" x="209.0" y="175.6" fill="#48453d" class="orbit" style="animation-delay:0.63s"/>
+<use href="#px" x="184.1" y="179.5" fill="#918873" class="orbit" style="animation-delay:0.68s"/>
+<use href="#px" x="159.8" y="181.9" fill="#918873" class="orbit" style="animation-delay:0.74s"/>
+<use href="#px" x="136.6" y="182.7" fill="#918873" class="orbit" style="animation-delay:0.80s"/>
+<use href="#px" x="114.9" y="182.0" fill="#48453d" class="orbit" style="animation-delay:0.85s"/>
+<use href="#px" x="95.4" y="179.7" fill="#48453d" class="orbit" style="animation-delay:0.91s"/>
+<use href="#px" x="78.4" y="175.9" fill="#918873" class="orbit" style="animation-delay:0.97s"/>
+<use href="#px" x="64.3" y="170.7" fill="#918873" class="orbit" style="animation-delay:1.03s"/>
+<use href="#px" x="53.4" y="164.2" fill="#918873" class="orbit" style="animation-delay:1.08s"/>
+<use href="#px" x="46.0" y="156.6" fill="#48453d" class="orbit" style="animation-delay:1.14s"/>
+<use href="#px" x="42.2" y="147.9" fill="#48453d" class="orbit" style="animation-delay:1.20s"/>
+<use href="#px" x="42.2" y="138.5" fill="#918873" class="orbit" style="animation-delay:1.25s"/>
+<use href="#px" x="45.8" y="128.5" fill="#918873" class="orbit" style="animation-delay:1.31s"/>
+<use href="#px" x="53.1" y="118.1" fill="#918873" class="orbit" style="animation-delay:1.37s"/>
+<use href="#px" x="63.8" y="107.6" fill="#48453d" class="orbit" style="animation-delay:1.43s"/>
+<use href="#px" x="77.8" y="97.2" fill="#48453d" class="orbit" style="animation-delay:1.48s"/>
+<use href="#px" x="94.7" y="87.2" fill="#918873" class="orbit" style="animation-delay:1.54s"/>
+<use href="#px" x="114.2" y="77.7" fill="#918873" class="orbit" style="animation-delay:1.60s"/>
+<use href="#px" x="135.7" y="69.0" fill="#918873" class="orbit" style="animation-delay:1.65s"/>
+<use href="#px" x="158.9" y="61.3" fill="#48453d" class="orbit" style="animation-delay:1.71s"/>
+<use href="#px" x="183.2" y="54.7" fill="#48453d" class="orbit" style="animation-delay:1.77s"/>
+<use href="#px" x="208.0" y="49.4" fill="#918873" class="orbit" style="animation-delay:1.82s"/>
+<use href="#px" x="232.9" y="45.5" fill="#918873" class="orbit" style="animation-delay:1.88s"/>
+<use href="#px" x="257.2" y="43.1" fill="#918873" class="orbit" style="animation-delay:1.94s"/>
+<use href="#px" x="280.4" y="42.3" fill="#48453d" class="orbit" style="animation-delay:2.00s"/>
+<use href="#px" x="302.1" y="43.0" fill="#48453d" class="orbit" style="animation-delay:2.05s"/>
+<use href="#px" x="321.6" y="45.3" fill="#918873" class="orbit" style="animation-delay:2.11s"/>
+<use href="#px" x="338.6" y="49.1" fill="#918873" class="orbit" style="animation-delay:2.17s"/>
+<use href="#px" x="352.7" y="54.3" fill="#918873" class="orbit" style="animation-delay:2.22s"/>
+<use href="#px" x="363.6" y="60.8" fill="#48453d" class="orbit" style="animation-delay:2.28s"/>
+<use href="#px" x="371.0" y="68.4" fill="#48453d" class="orbit" style="animation-delay:2.34s"/>
 
- <rect x="82" y="88" width="262" height="65" rx="28" fill="#f8f3ff" stroke="#7442c4" stroke-width="2.4"/>
- <rect x="96" y="101" width="38" height="38" rx="12" fill="#a579dd" opacity=".8"/>
- <path d="M110 113l10 9-10 9z" fill="#29183d"/>
- <rect x="145" y="106" width="99" height="10" rx="5" fill="#7442c4" opacity=".95"/>
- <rect x="145" y="124" width="66" height="6" rx="3" fill="#6f5888" opacity=".55"/>
- <rect x="145" y="135" width="88" height="3" rx="1.5" fill="#d9c6f4"/>
- <rect x="145" y="135" width="53" height="3" rx="1.5" fill="#7442c4"/>
+ <rect x="82" y="88" width="262" height="65" rx="28" fill="#fbfaf6" stroke="#48453d" stroke-width="2.4"/>
+ <rect x="96" y="101" width="38" height="38" rx="12" fill="#918873" opacity=".8"/>
+ <path d="M110 113l10 9-10 9z" fill="#292827"/>
+ <rect x="145" y="106" width="99" height="10" rx="5" fill="#48453d" opacity=".95"/>
+ <rect x="145" y="124" width="66" height="6" rx="3" fill="#605d54" opacity=".55"/>
+ <rect x="145" y="135" width="88" height="3" rx="1.5" fill="#cec8b8"/>
+ <rect x="145" y="135" width="53" height="3" rx="1.5" fill="#48453d"/>
 
-<rect class="wave" style="animation-delay:-0.00s" x="262" y="114.0" width="5" height="12" rx="2.5" fill="#7442c4"/>
-<rect class="wave" style="animation-delay:-0.18s" x="271" y="107.5" width="5" height="25" rx="2.5" fill="#7442c4"/>
-<rect class="wave" style="animation-delay:-0.36s" x="280" y="102.5" width="5" height="35" rx="2.5" fill="#7442c4"/>
-<rect class="wave" style="animation-delay:-0.54s" x="289" y="109.0" width="5" height="22" rx="2.5" fill="#7442c4"/>
-<rect class="wave" style="animation-delay:-0.72s" x="298" y="100.0" width="5" height="40" rx="2.5" fill="#7442c4"/>
-<rect class="wave" style="animation-delay:-0.90s" x="307" y="106.0" width="5" height="28" rx="2.5" fill="#7442c4"/>
-<rect class="wave" style="animation-delay:-1.08s" x="316" y="112.5" width="5" height="15" rx="2.5" fill="#7442c4"/>
+<rect class="wave" style="animation-delay:-0.00s" x="262" y="114.0" width="5" height="12" rx="2.5" fill="#48453d"/>
+<rect class="wave" style="animation-delay:-0.18s" x="271" y="107.5" width="5" height="25" rx="2.5" fill="#48453d"/>
+<rect class="wave" style="animation-delay:-0.36s" x="280" y="102.5" width="5" height="35" rx="2.5" fill="#48453d"/>
+<rect class="wave" style="animation-delay:-0.54s" x="289" y="109.0" width="5" height="22" rx="2.5" fill="#48453d"/>
+<rect class="wave" style="animation-delay:-0.72s" x="298" y="100.0" width="5" height="40" rx="2.5" fill="#48453d"/>
+<rect class="wave" style="animation-delay:-0.90s" x="307" y="106.0" width="5" height="28" rx="2.5" fill="#48453d"/>
+<rect class="wave" style="animation-delay:-1.08s" x="316" y="112.5" width="5" height="15" rx="2.5" fill="#48453d"/>
 </g>
-<use href="#px" x="433" y="67" fill="#a579dd" class="pixel" style="animation-delay:0.00s"/>
-<use href="#px" x="477" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.07s"/>
-<use href="#px" x="433" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.03s"/>
-<use href="#px" x="477" y="78" fill="#a579dd" class="pixel" style="animation-delay:0.10s"/>
-<use href="#px" x="433" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.06s"/>
-<use href="#px" x="477" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.13s"/>
-<use href="#px" x="433" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.09s"/>
-<use href="#px" x="444" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.11s"/>
-<use href="#px" x="455" y="100" fill="#a579dd" class="pixel" style="animation-delay:0.13s"/>
-<use href="#px" x="466" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.15s"/>
-<use href="#px" x="477" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.16s"/>
-<use href="#px" x="433" y="111" fill="#7442c4" class="pixel" style="animation-delay:0.12s"/>
-<use href="#px" x="477" y="111" fill="#7442c4" class="pixel" style="animation-delay:0.20s"/>
-<use href="#px" x="433" y="122" fill="#a579dd" class="pixel" style="animation-delay:0.15s"/>
-<use href="#px" x="477" y="122" fill="#7442c4" class="pixel" style="animation-delay:0.23s"/>
-<use href="#px" x="433" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.19s"/>
-<use href="#px" x="477" y="133" fill="#a579dd" class="pixel" style="animation-delay:0.26s"/>
-<use href="#px" x="510" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.11s"/>
-<use href="#px" x="521" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.13s"/>
-<use href="#px" x="532" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.15s"/>
-<use href="#px" x="499" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.13s"/>
-<use href="#px" x="543" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.20s"/>
-<use href="#px" x="499" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.16s"/>
-<use href="#px" x="543" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.23s"/>
-<use href="#px" x="499" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.19s"/>
-<use href="#px" x="543" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.26s"/>
-<use href="#px" x="499" y="111" fill="#a579dd" class="pixel" style="animation-delay:0.22s"/>
-<use href="#px" x="543" y="111" fill="#7442c4" class="pixel" style="animation-delay:0.29s"/>
-<use href="#px" x="499" y="122" fill="#7442c4" class="pixel" style="animation-delay:0.25s"/>
-<use href="#px" x="543" y="122" fill="#a579dd" class="pixel" style="animation-delay:0.32s"/>
-<use href="#px" x="510" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.30s"/>
-<use href="#px" x="521" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.32s"/>
-<use href="#px" x="532" y="133" fill="#a579dd" class="pixel" style="animation-delay:0.34s"/>
-<use href="#px" x="565" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.19s"/>
-<use href="#px" x="609" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.26s"/>
-<use href="#px" x="565" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.22s"/>
-<use href="#px" x="609" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.29s"/>
-<use href="#px" x="565" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.25s"/>
-<use href="#px" x="609" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.32s"/>
-<use href="#px" x="565" y="100" fill="#a579dd" class="pixel" style="animation-delay:0.28s"/>
-<use href="#px" x="609" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.36s"/>
-<use href="#px" x="565" y="111" fill="#7442c4" class="pixel" style="animation-delay:0.31s"/>
-<use href="#px" x="609" y="111" fill="#a579dd" class="pixel" style="animation-delay:0.39s"/>
-<use href="#px" x="576" y="122" fill="#7442c4" class="pixel" style="animation-delay:0.36s"/>
-<use href="#px" x="598" y="122" fill="#a579dd" class="pixel" style="animation-delay:0.40s"/>
-<use href="#px" x="587" y="133" fill="#a579dd" class="pixel" style="animation-delay:0.41s"/>
-<use href="#px" x="631" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.29s"/>
-<use href="#px" x="642" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.30s"/>
-<use href="#px" x="653" y="67" fill="#a579dd" class="pixel" style="animation-delay:0.32s"/>
-<use href="#px" x="664" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.34s"/>
-<use href="#px" x="675" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.36s"/>
-<use href="#px" x="631" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.32s"/>
-<use href="#px" x="631" y="89" fill="#a579dd" class="pixel" style="animation-delay:0.35s"/>
-<use href="#px" x="631" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.38s"/>
-<use href="#px" x="642" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.40s"/>
-<use href="#px" x="653" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.41s"/>
-<use href="#px" x="664" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.43s"/>
-<use href="#px" x="631" y="111" fill="#7442c4" class="pixel" style="animation-delay:0.41s"/>
-<use href="#px" x="631" y="122" fill="#7442c4" class="pixel" style="animation-delay:0.44s"/>
-<use href="#px" x="631" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.47s"/>
-<use href="#px" x="642" y="133" fill="#a579dd" class="pixel" style="animation-delay:0.49s"/>
-<use href="#px" x="653" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.51s"/>
-<use href="#px" x="664" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.53s"/>
-<use href="#px" x="675" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.54s"/>
-<use href="#px" x="697" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.38s"/>
-<use href="#px" x="708" y="67" fill="#a579dd" class="pixel" style="animation-delay:0.40s"/>
-<use href="#px" x="719" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.42s"/>
-<use href="#px" x="730" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.43s"/>
-<use href="#px" x="697" y="78" fill="#a579dd" class="pixel" style="animation-delay:0.41s"/>
-<use href="#px" x="741" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.48s"/>
-<use href="#px" x="697" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.44s"/>
-<use href="#px" x="741" y="89" fill="#a579dd" class="pixel" style="animation-delay:0.51s"/>
-<use href="#px" x="697" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.47s"/>
-<use href="#px" x="708" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.49s"/>
-<use href="#px" x="719" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.51s"/>
-<use href="#px" x="730" y="100" fill="#a579dd" class="pixel" style="animation-delay:0.53s"/>
-<use href="#px" x="697" y="111" fill="#7442c4" class="pixel" style="animation-delay:0.50s"/>
-<use href="#px" x="719" y="111" fill="#a579dd" class="pixel" style="animation-delay:0.54s"/>
-<use href="#px" x="697" y="122" fill="#7442c4" class="pixel" style="animation-delay:0.54s"/>
-<use href="#px" x="730" y="122" fill="#7442c4" class="pixel" style="animation-delay:0.59s"/>
-<use href="#px" x="697" y="133" fill="#a579dd" class="pixel" style="animation-delay:0.57s"/>
-<use href="#px" x="741" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.64s"/>
-<use href="#px" x="763" y="67" fill="#a579dd" class="pixel" style="animation-delay:0.47s"/>
-<use href="#px" x="774" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.49s"/>
-<use href="#px" x="785" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.51s"/>
-<use href="#px" x="796" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.53s"/>
-<use href="#px" x="763" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.51s"/>
-<use href="#px" x="807" y="78" fill="#a579dd" class="pixel" style="animation-delay:0.58s"/>
-<use href="#px" x="763" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.54s"/>
-<use href="#px" x="807" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.61s"/>
-<use href="#px" x="763" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.57s"/>
-<use href="#px" x="807" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.64s"/>
-<use href="#px" x="763" y="111" fill="#7442c4" class="pixel" style="animation-delay:0.60s"/>
-<use href="#px" x="807" y="111" fill="#7442c4" class="pixel" style="animation-delay:0.67s"/>
-<use href="#px" x="763" y="122" fill="#a579dd" class="pixel" style="animation-delay:0.63s"/>
-<use href="#px" x="807" y="122" fill="#7442c4" class="pixel" style="animation-delay:0.70s"/>
-<use href="#px" x="763" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.66s"/>
-<use href="#px" x="774" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.68s"/>
-<use href="#px" x="785" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.70s"/>
-<use href="#px" x="796" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.72s"/>
-<use href="#px" x="840" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.59s"/>
-<use href="#px" x="851" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.61s"/>
-<use href="#px" x="862" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.62s"/>
-<use href="#px" x="829" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.60s"/>
-<use href="#px" x="873" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.67s"/>
-<use href="#px" x="829" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.63s"/>
-<use href="#px" x="873" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.70s"/>
-<use href="#px" x="829" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.66s"/>
-<use href="#px" x="873" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.73s"/>
-<use href="#px" x="829" y="111" fill="#a579dd" class="pixel" style="animation-delay:0.69s"/>
-<use href="#px" x="873" y="111" fill="#7442c4" class="pixel" style="animation-delay:0.77s"/>
-<use href="#px" x="829" y="122" fill="#7442c4" class="pixel" style="animation-delay:0.73s"/>
-<use href="#px" x="873" y="122" fill="#a579dd" class="pixel" style="animation-delay:0.80s"/>
-<use href="#px" x="840" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.77s"/>
-<use href="#px" x="851" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.79s"/>
-<use href="#px" x="862" y="133" fill="#a579dd" class="pixel" style="animation-delay:0.81s"/>
-<use href="#px" x="906" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.68s"/>
-<use href="#px" x="917" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.70s"/>
-<use href="#px" x="928" y="67" fill="#a579dd" class="pixel" style="animation-delay:0.72s"/>
-<use href="#px" x="939" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.74s"/>
-<use href="#px" x="895" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.70s"/>
-<use href="#px" x="895" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.73s"/>
-<use href="#px" x="895" y="100" fill="#a579dd" class="pixel" style="animation-delay:0.76s"/>
-<use href="#px" x="895" y="111" fill="#7442c4" class="pixel" style="animation-delay:0.79s"/>
-<use href="#px" x="895" y="122" fill="#7442c4" class="pixel" style="animation-delay:0.82s"/>
-<use href="#px" x="906" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.87s"/>
-<use href="#px" x="917" y="133" fill="#a579dd" class="pixel" style="animation-delay:0.89s"/>
-<use href="#px" x="928" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.91s"/>
-<use href="#px" x="939" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.92s"/>
-<use href="#px" x="961" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.76s"/>
-<use href="#px" x="1005" y="67" fill="#7442c4" class="pixel" style="animation-delay:0.83s"/>
-<use href="#px" x="961" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.79s"/>
-<use href="#px" x="994" y="78" fill="#7442c4" class="pixel" style="animation-delay:0.84s"/>
-<use href="#px" x="961" y="89" fill="#a579dd" class="pixel" style="animation-delay:0.82s"/>
-<use href="#px" x="983" y="89" fill="#7442c4" class="pixel" style="animation-delay:0.86s"/>
-<use href="#px" x="961" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.85s"/>
-<use href="#px" x="972" y="100" fill="#7442c4" class="pixel" style="animation-delay:0.87s"/>
-<use href="#px" x="961" y="111" fill="#7442c4" class="pixel" style="animation-delay:0.88s"/>
-<use href="#px" x="983" y="111" fill="#7442c4" class="pixel" style="animation-delay:0.92s"/>
-<use href="#px" x="961" y="122" fill="#7442c4" class="pixel" style="animation-delay:0.92s"/>
-<use href="#px" x="994" y="122" fill="#7442c4" class="pixel" style="animation-delay:0.97s"/>
-<use href="#px" x="961" y="133" fill="#7442c4" class="pixel" style="animation-delay:0.95s"/>
-<use href="#px" x="1005" y="133" fill="#7442c4" class="pixel" style="animation-delay:1.02s"/>
+<use href="#px" x="433" y="67" fill="#918873" class="pixel" style="animation-delay:0.00s"/>
+<use href="#px" x="477" y="67" fill="#48453d" class="pixel" style="animation-delay:0.07s"/>
+<use href="#px" x="433" y="78" fill="#48453d" class="pixel" style="animation-delay:0.03s"/>
+<use href="#px" x="477" y="78" fill="#918873" class="pixel" style="animation-delay:0.10s"/>
+<use href="#px" x="433" y="89" fill="#48453d" class="pixel" style="animation-delay:0.06s"/>
+<use href="#px" x="477" y="89" fill="#48453d" class="pixel" style="animation-delay:0.13s"/>
+<use href="#px" x="433" y="100" fill="#48453d" class="pixel" style="animation-delay:0.09s"/>
+<use href="#px" x="444" y="100" fill="#48453d" class="pixel" style="animation-delay:0.11s"/>
+<use href="#px" x="455" y="100" fill="#918873" class="pixel" style="animation-delay:0.13s"/>
+<use href="#px" x="466" y="100" fill="#48453d" class="pixel" style="animation-delay:0.15s"/>
+<use href="#px" x="477" y="100" fill="#48453d" class="pixel" style="animation-delay:0.16s"/>
+<use href="#px" x="433" y="111" fill="#48453d" class="pixel" style="animation-delay:0.12s"/>
+<use href="#px" x="477" y="111" fill="#48453d" class="pixel" style="animation-delay:0.20s"/>
+<use href="#px" x="433" y="122" fill="#918873" class="pixel" style="animation-delay:0.15s"/>
+<use href="#px" x="477" y="122" fill="#48453d" class="pixel" style="animation-delay:0.23s"/>
+<use href="#px" x="433" y="133" fill="#48453d" class="pixel" style="animation-delay:0.19s"/>
+<use href="#px" x="477" y="133" fill="#918873" class="pixel" style="animation-delay:0.26s"/>
+<use href="#px" x="510" y="67" fill="#48453d" class="pixel" style="animation-delay:0.11s"/>
+<use href="#px" x="521" y="67" fill="#48453d" class="pixel" style="animation-delay:0.13s"/>
+<use href="#px" x="532" y="67" fill="#48453d" class="pixel" style="animation-delay:0.15s"/>
+<use href="#px" x="499" y="78" fill="#48453d" class="pixel" style="animation-delay:0.13s"/>
+<use href="#px" x="543" y="78" fill="#48453d" class="pixel" style="animation-delay:0.20s"/>
+<use href="#px" x="499" y="89" fill="#48453d" class="pixel" style="animation-delay:0.16s"/>
+<use href="#px" x="543" y="89" fill="#48453d" class="pixel" style="animation-delay:0.23s"/>
+<use href="#px" x="499" y="100" fill="#48453d" class="pixel" style="animation-delay:0.19s"/>
+<use href="#px" x="543" y="100" fill="#48453d" class="pixel" style="animation-delay:0.26s"/>
+<use href="#px" x="499" y="111" fill="#918873" class="pixel" style="animation-delay:0.22s"/>
+<use href="#px" x="543" y="111" fill="#48453d" class="pixel" style="animation-delay:0.29s"/>
+<use href="#px" x="499" y="122" fill="#48453d" class="pixel" style="animation-delay:0.25s"/>
+<use href="#px" x="543" y="122" fill="#918873" class="pixel" style="animation-delay:0.32s"/>
+<use href="#px" x="510" y="133" fill="#48453d" class="pixel" style="animation-delay:0.30s"/>
+<use href="#px" x="521" y="133" fill="#48453d" class="pixel" style="animation-delay:0.32s"/>
+<use href="#px" x="532" y="133" fill="#918873" class="pixel" style="animation-delay:0.34s"/>
+<use href="#px" x="565" y="67" fill="#48453d" class="pixel" style="animation-delay:0.19s"/>
+<use href="#px" x="609" y="67" fill="#48453d" class="pixel" style="animation-delay:0.26s"/>
+<use href="#px" x="565" y="78" fill="#48453d" class="pixel" style="animation-delay:0.22s"/>
+<use href="#px" x="609" y="78" fill="#48453d" class="pixel" style="animation-delay:0.29s"/>
+<use href="#px" x="565" y="89" fill="#48453d" class="pixel" style="animation-delay:0.25s"/>
+<use href="#px" x="609" y="89" fill="#48453d" class="pixel" style="animation-delay:0.32s"/>
+<use href="#px" x="565" y="100" fill="#918873" class="pixel" style="animation-delay:0.28s"/>
+<use href="#px" x="609" y="100" fill="#48453d" class="pixel" style="animation-delay:0.36s"/>
+<use href="#px" x="565" y="111" fill="#48453d" class="pixel" style="animation-delay:0.31s"/>
+<use href="#px" x="609" y="111" fill="#918873" class="pixel" style="animation-delay:0.39s"/>
+<use href="#px" x="576" y="122" fill="#48453d" class="pixel" style="animation-delay:0.36s"/>
+<use href="#px" x="598" y="122" fill="#918873" class="pixel" style="animation-delay:0.40s"/>
+<use href="#px" x="587" y="133" fill="#918873" class="pixel" style="animation-delay:0.41s"/>
+<use href="#px" x="631" y="67" fill="#48453d" class="pixel" style="animation-delay:0.29s"/>
+<use href="#px" x="642" y="67" fill="#48453d" class="pixel" style="animation-delay:0.30s"/>
+<use href="#px" x="653" y="67" fill="#918873" class="pixel" style="animation-delay:0.32s"/>
+<use href="#px" x="664" y="67" fill="#48453d" class="pixel" style="animation-delay:0.34s"/>
+<use href="#px" x="675" y="67" fill="#48453d" class="pixel" style="animation-delay:0.36s"/>
+<use href="#px" x="631" y="78" fill="#48453d" class="pixel" style="animation-delay:0.32s"/>
+<use href="#px" x="631" y="89" fill="#918873" class="pixel" style="animation-delay:0.35s"/>
+<use href="#px" x="631" y="100" fill="#48453d" class="pixel" style="animation-delay:0.38s"/>
+<use href="#px" x="642" y="100" fill="#48453d" class="pixel" style="animation-delay:0.40s"/>
+<use href="#px" x="653" y="100" fill="#48453d" class="pixel" style="animation-delay:0.41s"/>
+<use href="#px" x="664" y="100" fill="#48453d" class="pixel" style="animation-delay:0.43s"/>
+<use href="#px" x="631" y="111" fill="#48453d" class="pixel" style="animation-delay:0.41s"/>
+<use href="#px" x="631" y="122" fill="#48453d" class="pixel" style="animation-delay:0.44s"/>
+<use href="#px" x="631" y="133" fill="#48453d" class="pixel" style="animation-delay:0.47s"/>
+<use href="#px" x="642" y="133" fill="#918873" class="pixel" style="animation-delay:0.49s"/>
+<use href="#px" x="653" y="133" fill="#48453d" class="pixel" style="animation-delay:0.51s"/>
+<use href="#px" x="664" y="133" fill="#48453d" class="pixel" style="animation-delay:0.53s"/>
+<use href="#px" x="675" y="133" fill="#48453d" class="pixel" style="animation-delay:0.54s"/>
+<use href="#px" x="697" y="67" fill="#48453d" class="pixel" style="animation-delay:0.38s"/>
+<use href="#px" x="708" y="67" fill="#918873" class="pixel" style="animation-delay:0.40s"/>
+<use href="#px" x="719" y="67" fill="#48453d" class="pixel" style="animation-delay:0.42s"/>
+<use href="#px" x="730" y="67" fill="#48453d" class="pixel" style="animation-delay:0.43s"/>
+<use href="#px" x="697" y="78" fill="#918873" class="pixel" style="animation-delay:0.41s"/>
+<use href="#px" x="741" y="78" fill="#48453d" class="pixel" style="animation-delay:0.48s"/>
+<use href="#px" x="697" y="89" fill="#48453d" class="pixel" style="animation-delay:0.44s"/>
+<use href="#px" x="741" y="89" fill="#918873" class="pixel" style="animation-delay:0.51s"/>
+<use href="#px" x="697" y="100" fill="#48453d" class="pixel" style="animation-delay:0.47s"/>
+<use href="#px" x="708" y="100" fill="#48453d" class="pixel" style="animation-delay:0.49s"/>
+<use href="#px" x="719" y="100" fill="#48453d" class="pixel" style="animation-delay:0.51s"/>
+<use href="#px" x="730" y="100" fill="#918873" class="pixel" style="animation-delay:0.53s"/>
+<use href="#px" x="697" y="111" fill="#48453d" class="pixel" style="animation-delay:0.50s"/>
+<use href="#px" x="719" y="111" fill="#918873" class="pixel" style="animation-delay:0.54s"/>
+<use href="#px" x="697" y="122" fill="#48453d" class="pixel" style="animation-delay:0.54s"/>
+<use href="#px" x="730" y="122" fill="#48453d" class="pixel" style="animation-delay:0.59s"/>
+<use href="#px" x="697" y="133" fill="#918873" class="pixel" style="animation-delay:0.57s"/>
+<use href="#px" x="741" y="133" fill="#48453d" class="pixel" style="animation-delay:0.64s"/>
+<use href="#px" x="763" y="67" fill="#918873" class="pixel" style="animation-delay:0.47s"/>
+<use href="#px" x="774" y="67" fill="#48453d" class="pixel" style="animation-delay:0.49s"/>
+<use href="#px" x="785" y="67" fill="#48453d" class="pixel" style="animation-delay:0.51s"/>
+<use href="#px" x="796" y="67" fill="#48453d" class="pixel" style="animation-delay:0.53s"/>
+<use href="#px" x="763" y="78" fill="#48453d" class="pixel" style="animation-delay:0.51s"/>
+<use href="#px" x="807" y="78" fill="#918873" class="pixel" style="animation-delay:0.58s"/>
+<use href="#px" x="763" y="89" fill="#48453d" class="pixel" style="animation-delay:0.54s"/>
+<use href="#px" x="807" y="89" fill="#48453d" class="pixel" style="animation-delay:0.61s"/>
+<use href="#px" x="763" y="100" fill="#48453d" class="pixel" style="animation-delay:0.57s"/>
+<use href="#px" x="807" y="100" fill="#48453d" class="pixel" style="animation-delay:0.64s"/>
+<use href="#px" x="763" y="111" fill="#48453d" class="pixel" style="animation-delay:0.60s"/>
+<use href="#px" x="807" y="111" fill="#48453d" class="pixel" style="animation-delay:0.67s"/>
+<use href="#px" x="763" y="122" fill="#918873" class="pixel" style="animation-delay:0.63s"/>
+<use href="#px" x="807" y="122" fill="#48453d" class="pixel" style="animation-delay:0.70s"/>
+<use href="#px" x="763" y="133" fill="#48453d" class="pixel" style="animation-delay:0.66s"/>
+<use href="#px" x="774" y="133" fill="#48453d" class="pixel" style="animation-delay:0.68s"/>
+<use href="#px" x="785" y="133" fill="#48453d" class="pixel" style="animation-delay:0.70s"/>
+<use href="#px" x="796" y="133" fill="#48453d" class="pixel" style="animation-delay:0.72s"/>
+<use href="#px" x="840" y="67" fill="#48453d" class="pixel" style="animation-delay:0.59s"/>
+<use href="#px" x="851" y="67" fill="#48453d" class="pixel" style="animation-delay:0.61s"/>
+<use href="#px" x="862" y="67" fill="#48453d" class="pixel" style="animation-delay:0.62s"/>
+<use href="#px" x="829" y="78" fill="#48453d" class="pixel" style="animation-delay:0.60s"/>
+<use href="#px" x="873" y="78" fill="#48453d" class="pixel" style="animation-delay:0.67s"/>
+<use href="#px" x="829" y="89" fill="#48453d" class="pixel" style="animation-delay:0.63s"/>
+<use href="#px" x="873" y="89" fill="#48453d" class="pixel" style="animation-delay:0.70s"/>
+<use href="#px" x="829" y="100" fill="#48453d" class="pixel" style="animation-delay:0.66s"/>
+<use href="#px" x="873" y="100" fill="#48453d" class="pixel" style="animation-delay:0.73s"/>
+<use href="#px" x="829" y="111" fill="#918873" class="pixel" style="animation-delay:0.69s"/>
+<use href="#px" x="873" y="111" fill="#48453d" class="pixel" style="animation-delay:0.77s"/>
+<use href="#px" x="829" y="122" fill="#48453d" class="pixel" style="animation-delay:0.73s"/>
+<use href="#px" x="873" y="122" fill="#918873" class="pixel" style="animation-delay:0.80s"/>
+<use href="#px" x="840" y="133" fill="#48453d" class="pixel" style="animation-delay:0.77s"/>
+<use href="#px" x="851" y="133" fill="#48453d" class="pixel" style="animation-delay:0.79s"/>
+<use href="#px" x="862" y="133" fill="#918873" class="pixel" style="animation-delay:0.81s"/>
+<use href="#px" x="906" y="67" fill="#48453d" class="pixel" style="animation-delay:0.68s"/>
+<use href="#px" x="917" y="67" fill="#48453d" class="pixel" style="animation-delay:0.70s"/>
+<use href="#px" x="928" y="67" fill="#918873" class="pixel" style="animation-delay:0.72s"/>
+<use href="#px" x="939" y="67" fill="#48453d" class="pixel" style="animation-delay:0.74s"/>
+<use href="#px" x="895" y="78" fill="#48453d" class="pixel" style="animation-delay:0.70s"/>
+<use href="#px" x="895" y="89" fill="#48453d" class="pixel" style="animation-delay:0.73s"/>
+<use href="#px" x="895" y="100" fill="#918873" class="pixel" style="animation-delay:0.76s"/>
+<use href="#px" x="895" y="111" fill="#48453d" class="pixel" style="animation-delay:0.79s"/>
+<use href="#px" x="895" y="122" fill="#48453d" class="pixel" style="animation-delay:0.82s"/>
+<use href="#px" x="906" y="133" fill="#48453d" class="pixel" style="animation-delay:0.87s"/>
+<use href="#px" x="917" y="133" fill="#918873" class="pixel" style="animation-delay:0.89s"/>
+<use href="#px" x="928" y="133" fill="#48453d" class="pixel" style="animation-delay:0.91s"/>
+<use href="#px" x="939" y="133" fill="#48453d" class="pixel" style="animation-delay:0.92s"/>
+<use href="#px" x="961" y="67" fill="#48453d" class="pixel" style="animation-delay:0.76s"/>
+<use href="#px" x="1005" y="67" fill="#48453d" class="pixel" style="animation-delay:0.83s"/>
+<use href="#px" x="961" y="78" fill="#48453d" class="pixel" style="animation-delay:0.79s"/>
+<use href="#px" x="994" y="78" fill="#48453d" class="pixel" style="animation-delay:0.84s"/>
+<use href="#px" x="961" y="89" fill="#918873" class="pixel" style="animation-delay:0.82s"/>
+<use href="#px" x="983" y="89" fill="#48453d" class="pixel" style="animation-delay:0.86s"/>
+<use href="#px" x="961" y="100" fill="#48453d" class="pixel" style="animation-delay:0.85s"/>
+<use href="#px" x="972" y="100" fill="#48453d" class="pixel" style="animation-delay:0.87s"/>
+<use href="#px" x="961" y="111" fill="#48453d" class="pixel" style="animation-delay:0.88s"/>
+<use href="#px" x="983" y="111" fill="#48453d" class="pixel" style="animation-delay:0.92s"/>
+<use href="#px" x="961" y="122" fill="#48453d" class="pixel" style="animation-delay:0.92s"/>
+<use href="#px" x="994" y="122" fill="#48453d" class="pixel" style="animation-delay:0.97s"/>
+<use href="#px" x="961" y="133" fill="#48453d" class="pixel" style="animation-delay:0.95s"/>
+<use href="#px" x="1005" y="133" fill="#48453d" class="pixel" style="animation-delay:1.02s"/>
 
-<text x="433" y="177" font-size="23" font-weight="700" fill="#29183d">Your desktop, in reach.</text>
-<text x="433" y="204" font-size="15" fill="#6f5888">Windows 10/11  ·  Rust + Tauri  ·  v4.0.8</text>
-<path d="M32 236H1068" stroke="#dfcff5" stroke-width="2"/>
-<text x="32" y="267" font-size="17" fill="#6f5888">~/il4pt/HoverDock $ features --list</text>
-<rect class="cursor" x="394" y="254" width="8" height="16" rx="1" fill="#7442c4"/>
+<text x="433" y="177" font-size="23" font-weight="700" fill="#292827">Your desktop, in reach.</text>
+<text x="433" y="204" font-size="15" fill="#605d54">Windows 10/11  ·  Rust + Tauri  ·  v4.0.8</text>
+<path d="M32 236H1068" stroke="#d7d2c4" stroke-width="2"/>
+<text x="32" y="267" font-size="17" fill="#605d54">~/il4pt/HoverDock $ features --list</text>
+<rect class="cursor" x="394" y="254" width="8" height="16" rx="1" fill="#48453d"/>
 
-<g class="tile" style="animation-delay:0.24s"><rect x="32" y="285" width="508" height="69" rx="10" fill="#efe4fc" stroke="#dfcff5"/><rect x="44" y="297" width="45" height="45" rx="10" fill="#f7f1ff" stroke="#7442c4" opacity=".95"/>
-<use href="#dot" x="64" y="305" fill="#7442c4" class="iconpx" style="animation-delay:0.03s"/>
-<use href="#dot" x="70" y="305" fill="#7442c4" class="iconpx" style="animation-delay:0.04s"/>
-<use href="#dot" x="64" y="311" fill="#7442c4" class="iconpx" style="animation-delay:0.05s"/>
-<use href="#dot" x="76" y="311" fill="#7442c4" class="iconpx" style="animation-delay:0.08s"/>
-<use href="#dot" x="64" y="317" fill="#7442c4" class="iconpx" style="animation-delay:0.08s"/>
-<use href="#dot" x="52" y="323" fill="#7442c4" class="iconpx" style="animation-delay:0.08s"/>
-<use href="#dot" x="58" y="323" fill="#7442c4" class="iconpx" style="animation-delay:0.09s"/>
-<use href="#dot" x="64" y="323" fill="#7442c4" class="iconpx" style="animation-delay:0.10s"/>
-<use href="#dot" x="52" y="329" fill="#7442c4" class="iconpx" style="animation-delay:0.10s"/>
-<use href="#dot" x="58" y="329" fill="#7442c4" class="iconpx" style="animation-delay:0.11s"/>
-<use href="#dot" x="64" y="329" fill="#7442c4" class="iconpx" style="animation-delay:0.13s"/>
-<text x="102" y="312" font-size="20" font-weight="700" fill="#29183d">Music</text><text x="102" y="335" font-size="16" fill="#6f5888">Media controls &amp; synced lyrics</text></g>
-<g class="tile" style="animation-delay:0.39s"><rect x="560" y="285" width="508" height="69" rx="10" fill="#efe4fc" stroke="#dfcff5"/><rect x="572" y="297" width="45" height="45" rx="10" fill="#f7f1ff" stroke="#7442c4" opacity=".95"/>
-<use href="#dot" x="592" y="305" fill="#7442c4" class="iconpx" style="animation-delay:0.21s"/>
-<use href="#dot" x="586" y="311" fill="#7442c4" class="iconpx" style="animation-delay:0.22s"/>
-<use href="#dot" x="592" y="311" fill="#7442c4" class="iconpx" style="animation-delay:0.23s"/>
-<use href="#dot" x="598" y="311" fill="#7442c4" class="iconpx" style="animation-delay:0.25s"/>
-<use href="#dot" x="580" y="317" fill="#7442c4" class="iconpx" style="animation-delay:0.23s"/>
-<use href="#dot" x="586" y="317" fill="#7442c4" class="iconpx" style="animation-delay:0.24s"/>
-<use href="#dot" x="592" y="317" fill="#7442c4" class="iconpx" style="animation-delay:0.26s"/>
-<use href="#dot" x="598" y="317" fill="#7442c4" class="iconpx" style="animation-delay:0.27s"/>
-<use href="#dot" x="604" y="317" fill="#7442c4" class="iconpx" style="animation-delay:0.29s"/>
-<use href="#dot" x="586" y="323" fill="#7442c4" class="iconpx" style="animation-delay:0.27s"/>
-<use href="#dot" x="592" y="323" fill="#7442c4" class="iconpx" style="animation-delay:0.28s"/>
-<use href="#dot" x="598" y="323" fill="#7442c4" class="iconpx" style="animation-delay:0.30s"/>
-<use href="#dot" x="592" y="329" fill="#7442c4" class="iconpx" style="animation-delay:0.31s"/>
-<text x="630" y="312" font-size="20" font-weight="700" fill="#29183d">Quick Wheel</text><text x="630" y="335" font-size="16" fill="#6f5888">Eight actions around your cursor</text></g>
-<g class="tile" style="animation-delay:0.54s"><rect x="32" y="367" width="508" height="69" rx="10" fill="#efe4fc" stroke="#dfcff5"/><rect x="44" y="379" width="45" height="45" rx="10" fill="#f7f1ff" stroke="#7442c4" opacity=".95"/>
-<use href="#dot" x="52" y="387" fill="#7442c4" class="iconpx" style="animation-delay:0.36s"/>
-<use href="#dot" x="58" y="387" fill="#7442c4" class="iconpx" style="animation-delay:0.37s"/>
-<use href="#dot" x="64" y="387" fill="#7442c4" class="iconpx" style="animation-delay:0.39s"/>
-<use href="#dot" x="70" y="387" fill="#7442c4" class="iconpx" style="animation-delay:0.40s"/>
-<use href="#dot" x="76" y="387" fill="#7442c4" class="iconpx" style="animation-delay:0.42s"/>
-<use href="#dot" x="52" y="393" fill="#7442c4" class="iconpx" style="animation-delay:0.39s"/>
-<use href="#dot" x="76" y="393" fill="#7442c4" class="iconpx" style="animation-delay:0.44s"/>
-<use href="#dot" x="52" y="399" fill="#7442c4" class="iconpx" style="animation-delay:0.41s"/>
-<use href="#dot" x="64" y="399" fill="#7442c4" class="iconpx" style="animation-delay:0.44s"/>
-<use href="#dot" x="76" y="399" fill="#7442c4" class="iconpx" style="animation-delay:0.47s"/>
-<use href="#dot" x="52" y="405" fill="#7442c4" class="iconpx" style="animation-delay:0.43s"/>
-<use href="#dot" x="76" y="405" fill="#7442c4" class="iconpx" style="animation-delay:0.49s"/>
-<use href="#dot" x="52" y="411" fill="#7442c4" class="iconpx" style="animation-delay:0.46s"/>
-<use href="#dot" x="58" y="411" fill="#7442c4" class="iconpx" style="animation-delay:0.47s"/>
-<use href="#dot" x="64" y="411" fill="#7442c4" class="iconpx" style="animation-delay:0.49s"/>
-<use href="#dot" x="70" y="411" fill="#7442c4" class="iconpx" style="animation-delay:0.50s"/>
-<use href="#dot" x="76" y="411" fill="#7442c4" class="iconpx" style="animation-delay:0.52s"/>
-<text x="102" y="394" font-size="20" font-weight="700" fill="#29183d">Window Pocket</text><text x="102" y="417" font-size="16" fill="#6f5888">Minimize, search &amp; restore windows</text></g>
-<g class="tile" style="animation-delay:0.69s"><rect x="560" y="367" width="508" height="69" rx="10" fill="#efe4fc" stroke="#dfcff5"/><rect x="572" y="379" width="45" height="45" rx="10" fill="#f7f1ff" stroke="#7442c4" opacity=".95"/>
-<use href="#dot" x="580" y="387" fill="#7442c4" class="iconpx" style="animation-delay:0.54s"/>
-<use href="#dot" x="592" y="387" fill="#7442c4" class="iconpx" style="animation-delay:0.57s"/>
-<use href="#dot" x="604" y="387" fill="#7442c4" class="iconpx" style="animation-delay:0.60s"/>
-<use href="#dot" x="586" y="393" fill="#7442c4" class="iconpx" style="animation-delay:0.58s"/>
-<use href="#dot" x="592" y="393" fill="#7442c4" class="iconpx" style="animation-delay:0.59s"/>
-<use href="#dot" x="598" y="393" fill="#7442c4" class="iconpx" style="animation-delay:0.61s"/>
-<use href="#dot" x="580" y="399" fill="#7442c4" class="iconpx" style="animation-delay:0.59s"/>
-<use href="#dot" x="586" y="399" fill="#7442c4" class="iconpx" style="animation-delay:0.60s"/>
-<use href="#dot" x="592" y="399" fill="#7442c4" class="iconpx" style="animation-delay:0.62s"/>
-<use href="#dot" x="598" y="399" fill="#7442c4" class="iconpx" style="animation-delay:0.63s"/>
-<use href="#dot" x="604" y="399" fill="#7442c4" class="iconpx" style="animation-delay:0.65s"/>
-<use href="#dot" x="586" y="405" fill="#7442c4" class="iconpx" style="animation-delay:0.63s"/>
-<use href="#dot" x="592" y="405" fill="#7442c4" class="iconpx" style="animation-delay:0.64s"/>
-<use href="#dot" x="598" y="405" fill="#7442c4" class="iconpx" style="animation-delay:0.66s"/>
-<use href="#dot" x="580" y="411" fill="#7442c4" class="iconpx" style="animation-delay:0.64s"/>
-<use href="#dot" x="592" y="411" fill="#7442c4" class="iconpx" style="animation-delay:0.67s"/>
-<use href="#dot" x="604" y="411" fill="#7442c4" class="iconpx" style="animation-delay:0.70s"/>
-<text x="630" y="394" font-size="20" font-weight="700" fill="#29183d">AI Assistant</text><text x="630" y="417" font-size="16" fill="#6f5888">Ask, plan, graph &amp; review code</text></g>
-<g class="tile" style="animation-delay:0.84s"><rect x="32" y="449" width="508" height="69" rx="10" fill="#efe4fc" stroke="#dfcff5"/><rect x="44" y="461" width="45" height="45" rx="10" fill="#f7f1ff" stroke="#7442c4" opacity=".95"/>
-<use href="#dot" x="58" y="469" fill="#7442c4" class="iconpx" style="animation-delay:0.73s"/>
-<use href="#dot" x="64" y="469" fill="#7442c4" class="iconpx" style="animation-delay:0.75s"/>
-<use href="#dot" x="70" y="469" fill="#7442c4" class="iconpx" style="animation-delay:0.76s"/>
-<use href="#dot" x="52" y="475" fill="#7442c4" class="iconpx" style="animation-delay:0.74s"/>
-<use href="#dot" x="76" y="475" fill="#7442c4" class="iconpx" style="animation-delay:0.80s"/>
-<use href="#dot" x="52" y="481" fill="#7442c4" class="iconpx" style="animation-delay:0.77s"/>
-<use href="#dot" x="64" y="481" fill="#7442c4" class="iconpx" style="animation-delay:0.80s"/>
-<use href="#dot" x="76" y="481" fill="#7442c4" class="iconpx" style="animation-delay:0.83s"/>
-<use href="#dot" x="52" y="487" fill="#7442c4" class="iconpx" style="animation-delay:0.79s"/>
-<use href="#dot" x="70" y="487" fill="#7442c4" class="iconpx" style="animation-delay:0.84s"/>
-<use href="#dot" x="76" y="487" fill="#7442c4" class="iconpx" style="animation-delay:0.85s"/>
-<use href="#dot" x="58" y="493" fill="#7442c4" class="iconpx" style="animation-delay:0.83s"/>
-<use href="#dot" x="64" y="493" fill="#7442c4" class="iconpx" style="animation-delay:0.85s"/>
-<use href="#dot" x="70" y="493" fill="#7442c4" class="iconpx" style="animation-delay:0.86s"/>
-<text x="102" y="476" font-size="20" font-weight="700" fill="#29183d">Focus</text><text x="102" y="499" font-size="16" fill="#6f5888">Pomodoro, timer &amp; task management</text></g>
-<g class="tile" style="animation-delay:0.99s"><rect x="560" y="449" width="508" height="69" rx="10" fill="#efe4fc" stroke="#dfcff5"/><rect x="572" y="461" width="45" height="45" rx="10" fill="#f7f1ff" stroke="#7442c4" opacity=".95"/>
-<use href="#dot" x="592" y="469" fill="#7442c4" class="iconpx" style="animation-delay:0.93s"/>
-<use href="#dot" x="586" y="475" fill="#7442c4" class="iconpx" style="animation-delay:0.94s"/>
-<use href="#dot" x="592" y="475" fill="#7442c4" class="iconpx" style="animation-delay:0.95s"/>
-<use href="#dot" x="598" y="475" fill="#7442c4" class="iconpx" style="animation-delay:0.97s"/>
-<use href="#dot" x="580" y="481" fill="#7442c4" class="iconpx" style="animation-delay:0.95s"/>
-<use href="#dot" x="586" y="481" fill="#7442c4" class="iconpx" style="animation-delay:0.96s"/>
-<use href="#dot" x="592" y="481" fill="#7442c4" class="iconpx" style="animation-delay:0.98s"/>
-<use href="#dot" x="598" y="481" fill="#7442c4" class="iconpx" style="animation-delay:0.99s"/>
-<use href="#dot" x="604" y="481" fill="#7442c4" class="iconpx" style="animation-delay:1.01s"/>
-<use href="#dot" x="580" y="487" fill="#7442c4" class="iconpx" style="animation-delay:0.97s"/>
-<use href="#dot" x="586" y="487" fill="#7442c4" class="iconpx" style="animation-delay:0.99s"/>
-<use href="#dot" x="598" y="487" fill="#7442c4" class="iconpx" style="animation-delay:1.02s"/>
-<use href="#dot" x="604" y="487" fill="#7442c4" class="iconpx" style="animation-delay:1.03s"/>
-<use href="#dot" x="580" y="493" fill="#7442c4" class="iconpx" style="animation-delay:1.00s"/>
-<use href="#dot" x="586" y="493" fill="#7442c4" class="iconpx" style="animation-delay:1.01s"/>
-<use href="#dot" x="598" y="493" fill="#7442c4" class="iconpx" style="animation-delay:1.04s"/>
-<use href="#dot" x="604" y="493" fill="#7442c4" class="iconpx" style="animation-delay:1.06s"/>
-<text x="630" y="476" font-size="20" font-weight="700" fill="#29183d">Home</text><text x="630" y="499" font-size="16" fill="#6f5888">Customize cards, tabs &amp; shortcuts</text></g>
+<g class="tile" style="animation-delay:0.24s"><rect x="32" y="285" width="508" height="69" rx="10" fill="#eeeae0" stroke="#d7d2c4"/><rect x="44" y="297" width="45" height="45" rx="10" fill="#f7f5ee" stroke="#48453d" opacity=".95"/>
+<use href="#dot" x="64" y="305" fill="#48453d" class="iconpx" style="animation-delay:0.03s"/>
+<use href="#dot" x="70" y="305" fill="#48453d" class="iconpx" style="animation-delay:0.04s"/>
+<use href="#dot" x="64" y="311" fill="#48453d" class="iconpx" style="animation-delay:0.05s"/>
+<use href="#dot" x="76" y="311" fill="#48453d" class="iconpx" style="animation-delay:0.08s"/>
+<use href="#dot" x="64" y="317" fill="#48453d" class="iconpx" style="animation-delay:0.08s"/>
+<use href="#dot" x="52" y="323" fill="#48453d" class="iconpx" style="animation-delay:0.08s"/>
+<use href="#dot" x="58" y="323" fill="#48453d" class="iconpx" style="animation-delay:0.09s"/>
+<use href="#dot" x="64" y="323" fill="#48453d" class="iconpx" style="animation-delay:0.10s"/>
+<use href="#dot" x="52" y="329" fill="#48453d" class="iconpx" style="animation-delay:0.10s"/>
+<use href="#dot" x="58" y="329" fill="#48453d" class="iconpx" style="animation-delay:0.11s"/>
+<use href="#dot" x="64" y="329" fill="#48453d" class="iconpx" style="animation-delay:0.13s"/>
+<text x="102" y="312" font-size="20" font-weight="700" fill="#292827">Music</text><text x="102" y="335" font-size="16" fill="#605d54">Media controls &amp; synced lyrics</text></g>
+<g class="tile" style="animation-delay:0.39s"><rect x="560" y="285" width="508" height="69" rx="10" fill="#eeeae0" stroke="#d7d2c4"/><rect x="572" y="297" width="45" height="45" rx="10" fill="#f7f5ee" stroke="#48453d" opacity=".95"/>
+<use href="#dot" x="592" y="305" fill="#48453d" class="iconpx" style="animation-delay:0.21s"/>
+<use href="#dot" x="586" y="311" fill="#48453d" class="iconpx" style="animation-delay:0.22s"/>
+<use href="#dot" x="592" y="311" fill="#48453d" class="iconpx" style="animation-delay:0.23s"/>
+<use href="#dot" x="598" y="311" fill="#48453d" class="iconpx" style="animation-delay:0.25s"/>
+<use href="#dot" x="580" y="317" fill="#48453d" class="iconpx" style="animation-delay:0.23s"/>
+<use href="#dot" x="586" y="317" fill="#48453d" class="iconpx" style="animation-delay:0.24s"/>
+<use href="#dot" x="592" y="317" fill="#48453d" class="iconpx" style="animation-delay:0.26s"/>
+<use href="#dot" x="598" y="317" fill="#48453d" class="iconpx" style="animation-delay:0.27s"/>
+<use href="#dot" x="604" y="317" fill="#48453d" class="iconpx" style="animation-delay:0.29s"/>
+<use href="#dot" x="586" y="323" fill="#48453d" class="iconpx" style="animation-delay:0.27s"/>
+<use href="#dot" x="592" y="323" fill="#48453d" class="iconpx" style="animation-delay:0.28s"/>
+<use href="#dot" x="598" y="323" fill="#48453d" class="iconpx" style="animation-delay:0.30s"/>
+<use href="#dot" x="592" y="329" fill="#48453d" class="iconpx" style="animation-delay:0.31s"/>
+<text x="630" y="312" font-size="20" font-weight="700" fill="#292827">Quick Wheel</text><text x="630" y="335" font-size="16" fill="#605d54">Eight actions around your cursor</text></g>
+<g class="tile" style="animation-delay:0.54s"><rect x="32" y="367" width="508" height="69" rx="10" fill="#eeeae0" stroke="#d7d2c4"/><rect x="44" y="379" width="45" height="45" rx="10" fill="#f7f5ee" stroke="#48453d" opacity=".95"/>
+<use href="#dot" x="52" y="387" fill="#48453d" class="iconpx" style="animation-delay:0.36s"/>
+<use href="#dot" x="58" y="387" fill="#48453d" class="iconpx" style="animation-delay:0.37s"/>
+<use href="#dot" x="64" y="387" fill="#48453d" class="iconpx" style="animation-delay:0.39s"/>
+<use href="#dot" x="70" y="387" fill="#48453d" class="iconpx" style="animation-delay:0.40s"/>
+<use href="#dot" x="76" y="387" fill="#48453d" class="iconpx" style="animation-delay:0.42s"/>
+<use href="#dot" x="52" y="393" fill="#48453d" class="iconpx" style="animation-delay:0.39s"/>
+<use href="#dot" x="76" y="393" fill="#48453d" class="iconpx" style="animation-delay:0.44s"/>
+<use href="#dot" x="52" y="399" fill="#48453d" class="iconpx" style="animation-delay:0.41s"/>
+<use href="#dot" x="64" y="399" fill="#48453d" class="iconpx" style="animation-delay:0.44s"/>
+<use href="#dot" x="76" y="399" fill="#48453d" class="iconpx" style="animation-delay:0.47s"/>
+<use href="#dot" x="52" y="405" fill="#48453d" class="iconpx" style="animation-delay:0.43s"/>
+<use href="#dot" x="76" y="405" fill="#48453d" class="iconpx" style="animation-delay:0.49s"/>
+<use href="#dot" x="52" y="411" fill="#48453d" class="iconpx" style="animation-delay:0.46s"/>
+<use href="#dot" x="58" y="411" fill="#48453d" class="iconpx" style="animation-delay:0.47s"/>
+<use href="#dot" x="64" y="411" fill="#48453d" class="iconpx" style="animation-delay:0.49s"/>
+<use href="#dot" x="70" y="411" fill="#48453d" class="iconpx" style="animation-delay:0.50s"/>
+<use href="#dot" x="76" y="411" fill="#48453d" class="iconpx" style="animation-delay:0.52s"/>
+<text x="102" y="394" font-size="20" font-weight="700" fill="#292827">Window Pocket</text><text x="102" y="417" font-size="16" fill="#605d54">Minimize, search &amp; restore windows</text></g>
+<g class="tile" style="animation-delay:0.69s"><rect x="560" y="367" width="508" height="69" rx="10" fill="#eeeae0" stroke="#d7d2c4"/><rect x="572" y="379" width="45" height="45" rx="10" fill="#f7f5ee" stroke="#48453d" opacity=".95"/>
+<use href="#dot" x="580" y="387" fill="#48453d" class="iconpx" style="animation-delay:0.54s"/>
+<use href="#dot" x="592" y="387" fill="#48453d" class="iconpx" style="animation-delay:0.57s"/>
+<use href="#dot" x="604" y="387" fill="#48453d" class="iconpx" style="animation-delay:0.60s"/>
+<use href="#dot" x="586" y="393" fill="#48453d" class="iconpx" style="animation-delay:0.58s"/>
+<use href="#dot" x="592" y="393" fill="#48453d" class="iconpx" style="animation-delay:0.59s"/>
+<use href="#dot" x="598" y="393" fill="#48453d" class="iconpx" style="animation-delay:0.61s"/>
+<use href="#dot" x="580" y="399" fill="#48453d" class="iconpx" style="animation-delay:0.59s"/>
+<use href="#dot" x="586" y="399" fill="#48453d" class="iconpx" style="animation-delay:0.60s"/>
+<use href="#dot" x="592" y="399" fill="#48453d" class="iconpx" style="animation-delay:0.62s"/>
+<use href="#dot" x="598" y="399" fill="#48453d" class="iconpx" style="animation-delay:0.63s"/>
+<use href="#dot" x="604" y="399" fill="#48453d" class="iconpx" style="animation-delay:0.65s"/>
+<use href="#dot" x="586" y="405" fill="#48453d" class="iconpx" style="animation-delay:0.63s"/>
+<use href="#dot" x="592" y="405" fill="#48453d" class="iconpx" style="animation-delay:0.64s"/>
+<use href="#dot" x="598" y="405" fill="#48453d" class="iconpx" style="animation-delay:0.66s"/>
+<use href="#dot" x="580" y="411" fill="#48453d" class="iconpx" style="animation-delay:0.64s"/>
+<use href="#dot" x="592" y="411" fill="#48453d" class="iconpx" style="animation-delay:0.67s"/>
+<use href="#dot" x="604" y="411" fill="#48453d" class="iconpx" style="animation-delay:0.70s"/>
+<text x="630" y="394" font-size="20" font-weight="700" fill="#292827">AI Assistant</text><text x="630" y="417" font-size="16" fill="#605d54">Ask, plan, graph &amp; review code</text></g>
+<g class="tile" style="animation-delay:0.84s"><rect x="32" y="449" width="508" height="69" rx="10" fill="#eeeae0" stroke="#d7d2c4"/><rect x="44" y="461" width="45" height="45" rx="10" fill="#f7f5ee" stroke="#48453d" opacity=".95"/>
+<use href="#dot" x="58" y="469" fill="#48453d" class="iconpx" style="animation-delay:0.73s"/>
+<use href="#dot" x="64" y="469" fill="#48453d" class="iconpx" style="animation-delay:0.75s"/>
+<use href="#dot" x="70" y="469" fill="#48453d" class="iconpx" style="animation-delay:0.76s"/>
+<use href="#dot" x="52" y="475" fill="#48453d" class="iconpx" style="animation-delay:0.74s"/>
+<use href="#dot" x="76" y="475" fill="#48453d" class="iconpx" style="animation-delay:0.80s"/>
+<use href="#dot" x="52" y="481" fill="#48453d" class="iconpx" style="animation-delay:0.77s"/>
+<use href="#dot" x="64" y="481" fill="#48453d" class="iconpx" style="animation-delay:0.80s"/>
+<use href="#dot" x="76" y="481" fill="#48453d" class="iconpx" style="animation-delay:0.83s"/>
+<use href="#dot" x="52" y="487" fill="#48453d" class="iconpx" style="animation-delay:0.79s"/>
+<use href="#dot" x="70" y="487" fill="#48453d" class="iconpx" style="animation-delay:0.84s"/>
+<use href="#dot" x="76" y="487" fill="#48453d" class="iconpx" style="animation-delay:0.85s"/>
+<use href="#dot" x="58" y="493" fill="#48453d" class="iconpx" style="animation-delay:0.83s"/>
+<use href="#dot" x="64" y="493" fill="#48453d" class="iconpx" style="animation-delay:0.85s"/>
+<use href="#dot" x="70" y="493" fill="#48453d" class="iconpx" style="animation-delay:0.86s"/>
+<text x="102" y="476" font-size="20" font-weight="700" fill="#292827">Focus</text><text x="102" y="499" font-size="16" fill="#605d54">Pomodoro, timer &amp; task management</text></g>
+<g class="tile" style="animation-delay:0.99s"><rect x="560" y="449" width="508" height="69" rx="10" fill="#eeeae0" stroke="#d7d2c4"/><rect x="572" y="461" width="45" height="45" rx="10" fill="#f7f5ee" stroke="#48453d" opacity=".95"/>
+<use href="#dot" x="592" y="469" fill="#48453d" class="iconpx" style="animation-delay:0.93s"/>
+<use href="#dot" x="586" y="475" fill="#48453d" class="iconpx" style="animation-delay:0.94s"/>
+<use href="#dot" x="592" y="475" fill="#48453d" class="iconpx" style="animation-delay:0.95s"/>
+<use href="#dot" x="598" y="475" fill="#48453d" class="iconpx" style="animation-delay:0.97s"/>
+<use href="#dot" x="580" y="481" fill="#48453d" class="iconpx" style="animation-delay:0.95s"/>
+<use href="#dot" x="586" y="481" fill="#48453d" class="iconpx" style="animation-delay:0.96s"/>
+<use href="#dot" x="592" y="481" fill="#48453d" class="iconpx" style="animation-delay:0.98s"/>
+<use href="#dot" x="598" y="481" fill="#48453d" class="iconpx" style="animation-delay:0.99s"/>
+<use href="#dot" x="604" y="481" fill="#48453d" class="iconpx" style="animation-delay:1.01s"/>
+<use href="#dot" x="580" y="487" fill="#48453d" class="iconpx" style="animation-delay:0.97s"/>
+<use href="#dot" x="586" y="487" fill="#48453d" class="iconpx" style="animation-delay:0.99s"/>
+<use href="#dot" x="598" y="487" fill="#48453d" class="iconpx" style="animation-delay:1.02s"/>
+<use href="#dot" x="604" y="487" fill="#48453d" class="iconpx" style="animation-delay:1.03s"/>
+<use href="#dot" x="580" y="493" fill="#48453d" class="iconpx" style="animation-delay:1.00s"/>
+<use href="#dot" x="586" y="493" fill="#48453d" class="iconpx" style="animation-delay:1.01s"/>
+<use href="#dot" x="598" y="493" fill="#48453d" class="iconpx" style="animation-delay:1.04s"/>
+<use href="#dot" x="604" y="493" fill="#48453d" class="iconpx" style="animation-delay:1.06s"/>
+<text x="630" y="476" font-size="20" font-weight="700" fill="#292827">Home</text><text x="630" y="499" font-size="16" fill="#605d54">Customize cards, tabs &amp; shortcuts</text></g>
 </svg>
