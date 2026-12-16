@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: asset: http://asset.localhost; media-src 'self' data: asset: http://asset.localhost blob:">
+<link rel="icon" href="data:,">
+<script src="bridge.js"></script>
+<title>HoverDock 4.0 Island</title>
+<link rel="stylesheet" href="widgets.css">
+<link rel="stylesheet" href="modules.css">
+<link rel="stylesheet" href="island.css">
+<link rel="stylesheet" href="plus.css"><link rel="stylesheet" href="dock.css"><link rel="stylesheet" href="atmosphere.css"><link rel="stylesheet" href="studio.css"></head>
+<body>
+
+  <div id="island" class="idle">
+    <div class="island-bg"><div class="ib-img"></div><i class="l1"></i><i class="l2"></i></div>
+    <div class="dot"><span></span><em class="badge" id="badge"></em></div>
+
+    <div class="v v-idlehover">
+      <span class="ih-time" id="ihTime">--:--</span>
+      <div class="glance"><b id="glanceTask"></b><span id="glanceSky"></span></div><span class="ih-chips" id="ihChips"></span>
+    </div>
+
+    <div class="v v-live">
+      <img class="live-art" alt=""><span id="liveName"></span>
+      <div class="live-eq"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="v v-peek">
+      <img class="peek-art" alt="">
+      <div class="peek-meta"><b id="peekTitle"></b><span id="peekArtist"></span><div class="peek-bar"><i id="peekFill"></i></div></div>
+      <div class="peek-ctrl">
+        <button data-m="prev" title="Previous"></button>
+        <button data-m="toggle" class="big" title="Play / Pause"></button>
+        <button data-m="next" title="Next"></button>
+      </div>
+    </div>
+
+    <button class="v v-assist" id="aiPill"></button><div class="v v-focus">
+      <svg class="pf-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><circle class="fg" cx="10" cy="10" r="8"/></svg>
+      <b id="pfTime">25:00</b>
+      <span id="pfTask"></span><button id="focusTrack" hidden><img alt=""><span></span></button>
+    </div>
+
+    <div class="v v-agent">
+      <div class="ag-face" id="agFace"></div>
+      <span class="ag-step"><b id="agTool">Working</b><span id="agLabel"></span></span>
+      <i class="ag-spin" id="agSpin"></i>
+    </div>
+
+    <div class="v v-rec" title="Click to stop and save">
+      <i class="rec-dot"></i><b id="recTime">0:00</b><span>REC</span>
+    </div>
+
+    <div class="v v-voice">
+      <div class="vo-orb"><i></i><i></i><i></i></div>
+      <div class="vo-txt"><b id="voStatus">Listening…</b><span id="voSub"></span><div class="vo-acts" id="voActs"></div></div>
+    </div>
+
+    <div class="v v-key">
+      <div class="key-cap" id="keyCap">A</div>
+      <b id="keyName">Caps Lock</b>
+      <span id="keyState">On</span>
+    </div>
+
+    <div class="v v-vol">
+      <span class="vol-ic" id="volIc"></span>
+      <div class="vol-track"><i id="volFill"></i></div>
+      <b id="volPct">50</b>
+    </div>
+
+    <div class="v v-drop">
+      <div class="drop-ic" id="dropIc"></div>
+      <div><b>Drop to add to your shelf</b><span>Files stay where they are. The shelf only keeps a link.</span></div>
+    </div>
+
+    <div class="v v-toast">
+      <div class="toast-txt">
+        <div class="toast-title"><i class="st" id="toastSt"></i><b id="toastTitle">HoverDock</b><span id="toastKind"></span></div>
+        <div class="toast-text" id="toastText"></div>
+        <div class="toast-acts" id="toastActs"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel">
+      <div class="topbar">
+        <button class="dock-mark" title="Home" aria-label="Home"><img src="../assets/icon.png" alt=""></button><div class="tabs" id="tabs" aria-label="Pages"></div>
+        <button id="editTabs" aria-expanded="false" aria-controls="tabEditor" aria-label="Edit tabs" title="Edit tabs"></button>
+        <div class="tab-title" id="tabTitle">Home</div>
+        <div class="tabs right">
+          <button class="tab" id="micActive" title="Microphone in use" hidden></button><button class="tab" id="audioMuted" title="Unmute system audio" hidden></button><button class="tab" id="askNow" title="Assistant" aria-label="Assistant"></button>
+          <button class="tab" id="btnSearch" title="Command palette (Ctrl+Alt+K)"></button>
+          <button class="tab" id="moreTools" title="More controls" aria-expanded="false" aria-controls="toolRow"></button>
+          <button class="tab" id="btnClose" title="Close (Esc)"></button>
+        </div>
+      </div>
+
+<div id="toolRow" hidden>          <button class="tab" id="btnMic" title="Talk to HoverDock"></button>
+          <button class="tab" id="quickWheel" title="Quick wheel - Tab" aria-label="Quick wheel"></button>
+        <button class="tab" id="btnAwake" title="Keep awake"></button>
+          <button class="tab" id="btnSound" title="Sounds on / off"></button>
+          <button class="tab" id="btnMenu" title="Open HoverDock 4.0"></button>
+</div>
+      <section id="tabEditor" aria-label="Edit tabs" hidden>
+        <header><strong>Edit tabs</strong><span id="tabCount"></span>
+          <button id="tabReset">Reset</button><button id="tabCancel">Cancel</button><button id="tabSave">Done</button>
+        </header>
+        <div id="widgetsPick"><b>Home widgets</b><select aria-label="Left widget"></select><select aria-label="Right widget"></select></div><div id="tabChoices"></div><div id="tabError" role="alert"></div>
+      </section>
+      <div id="shelfReturn" hidden><button>Back</button><span>Files added to Shelf</span></div><div class="body">
+        <div class="views">
+          <section class="view" data-view="home">
+            <div class="home-grid">
+              <div class="card hero" data-widget="clock"><time id="dockClock"></time>
+                <div class="hero-txt">
+                  <div class="kicker"><span id="statusLabel">Ready</span></div>
+                  <div class="greet" id="greet">Hello!</div>
+                  <div class="sub" id="clock">--:--</div>
+                  <button id="nextTask" title="Tasks"></button><div class="hero-np" id="heroNp"><span class="np-eq"><i></i><i></i><i></i></span><span id="heroNpText"></span></div>
+                  <div class="notice" id="notice">
+                    <div class="notice-t" id="noticeTitle"></div>
+                    <div class="notice-b" id="noticeText"></div>
+                    <div class="notice-actions" id="noticeActs"></div>
+                  </div>
+                </div>
+              </div>
+              
+                <div class="card mini" data-widget="weather" id="homeWeather"></div>
+                <div class="card mini today" data-widget="tasks" id="homeToday"></div>
+              <button class="card widget-song" data-widget="music"><img alt=""><span><small>Music</small><b></b><small></small></span></button>
+              <button class="card widget-time" data-widget="focus"><small>Focus</small><strong>25:00</strong><span>Start a session</span></button>
+            </div>
+            <nav id="favorites" aria-label="Dock apps"></nav>
+          </section>
+
+          <section class="view" data-view="assistant" id="assistant"></section>
+          <section class="view" data-view="music">
+            <div class="music-wrap">
+              <div id="player"></div>
+              <div class="vol-row card">
+                <button class="ib" id="muteBtn" title="Mute"></button>
+                <input type="range" min="0" max="100" id="volRange">
+                <b id="volLabel">--</b>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" data-view="agent">
+            <div class="ag-grid">
+              <div class="card ag-side">
+                <div class="ag-who"><div><b id="agProject">Claude Code</b><span id="agStatus">Idle</span></div><em id="agCount"></em></div>
+                <ul class="ag-steps" id="agSteps"></ul>
+              </div>
+              <div class="card ag-main" id="agMain">
+                <div class="ag-file"><span class="ag-chip" id="agFile">No edits yet</span><span class="ag-path" id="agPath"></span></div>
+                <pre class="ag-code" id="agCode"></pre>
+              </div>
+            </div>
+          </section>
+          <section class="view" data-view="power">
+            <div class="pw-tiles">
+              <button class="pw-tile" data-act="lock"><span data-pic="lock"></span><b>Lock</b></button>
+              <button class="pw-tile" data-act="sleep"><span data-pic="moon"></span><b>Sleep</b></button>
+              <button class="pw-tile warn" data-act="restart"><span data-pic="refresh"></span><b>Restart</b></button>
+              <button class="pw-tile warn" data-act="shutdown"><span data-pic="power"></span><b>Shut down</b></button>
+            </div>
+          </section>
+          <section class="view" data-view="wallpaper"><div class="card fill" id="wallBox"></div></section>
+          <section class="view" data-view="tasks"><div class="card fill" id="tasksBox"></div></section>
+          <section class="view" data-view="focus"><div class="card fill" id="focusBox"></div></section>
+          <section class="view" data-view="shelf"><div class="card fill" id="shelfBox"></div></section>
+          <section class="view" data-view="clipboard"><div class="card fill" id="clipBox"></div></section>
+          <section class="view" data-view="launcher"><div class="card fill" id="launchBox"></div></section>
+
+          <section class="view" data-view="system">
+            <div class="card fill sys">
+              <div class="sys-h">
+                <div class="seg" id="sysSeg"><button data-s="hw" class="on">Monitor</button><button data-s="procs">Processes</button><button data-s="ports">Ports</button></div>
+                <span id="hwUptime"></span>
+              </div>
+              <div class="sys-v" data-s="hw"><div id="hw"></div></div>
+              <div class="sys-v hide" data-s="procs"><div id="procs"></div></div>
+              <div class="sys-v hide" data-s="ports"><div id="ports"></div></div>
+            </div>
+          </section>
+
+          <section class="view" data-view="palette"><div class="card fill" id="paletteBox"></div></section>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+  
+
+  <i class="isl-ear isl-ear-l" aria-hidden="true"></i><i class="isl-ear isl-ear-r" aria-hidden="true"></i>
+  <script src="icons.js"></script>
+  <script src="tabs.js"></script>
+  <script src="theme.js"></script>
+  <script src="widgets.js"></script>
+  <script src="modules.js"></script>
+  <script src="voice-client.js"></script>
+  <script src="plus.js"></script><script src="island.js"></script><script src="tab-editor.js"></script><script src="lyrics.js"></script><script src="studio.js"></script>
+<script src="wheel-trigger.js"></script>
+</body>
+</html>

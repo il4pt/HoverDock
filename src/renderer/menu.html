@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: asset: http://asset.localhost; media-src 'self' data: asset: http://asset.localhost blob:">
+<link rel="icon" href="data:,">
+<script src="bridge.js"></script>
+<title>HoverDock 4.0</title>
+<link rel="stylesheet" href="widgets.css">
+<link rel="stylesheet" href="modules.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="rail.css">
+<link rel="stylesheet" href="plus.css"><link rel="stylesheet" href="atmosphere.css"></head>
+<body>
+  <aside class="rail" id="rail">
+    <div class="rail-top">
+      <img width="34" height="34" src="../assets/icon.png" alt="">
+      <div><strong>HoverDock 4.0</strong><small>Desktop</small></div>
+      <button class="rail-toggle" id="railToggle" title="Collapse the sidebar"></button>
+    </div>
+    <label class="rail-search" title="Search pages (Ctrl+K)"><span data-ic="search"></span><input id="sideSearch" placeholder="Search" aria-label="Search pages" spellcheck="false"><kbd>Ctrl K</kbd></label>
+    <nav id="railPages" aria-label="Pages"></nav>
+    <div class="rail-foot">
+      <button id="railFocus" title="Focus timer" aria-label="Focus timer"><span data-ic="timer"></span><b>Focus</b><small id="railTime">25:00</small></button>
+      <button id="railAbout" title="About HoverDock 4.0" aria-label="About HoverDock 4.0"><img src="../assets/icon.png" alt=""><span>HoverDock 4.0<small><i></i> Running</small></span><span data-ic="info"></span></button>
+    </div>
+    <div class="spine">
+      <button id="quickWheel" title="Quick wheel - Tab" aria-label="Quick wheel"></button>
+      <button id="awakeBtn" title="Keep awake"></button>
+      <button id="muteBtn" title="Sounds on / off"></button>
+      <button id="quitBtn" aria-label="Quit HoverDock 4.0" title="Quit HoverDock 4.0"><span data-ic="power"></span></button>
+      <span id="spineLabel"></span>
+    </div>
+  </aside>
+
+  <section class="shell">
+    <div class="shell-head">
+      <b class="shell-title" id="sideTitle">Home</b>
+      <nav id="subnav" hidden>
+      <button class="nav active" data-page="home" data-ic="home">Home</button>
+      <button class="nav" data-page="voice" data-ic="mic">Voice<em class="nav-badge soft" id="navVoice"></em></button>
+      <div class="nav-sec">Everyday</div>
+      <button class="nav" data-page="music" data-ic="music">Music</button>
+      <button class="nav" data-page="tasks" data-ic="list">Tasks<em class="nav-badge" id="navTasks"></em></button>
+      <button class="nav" data-page="focus" data-ic="timer">Focus</button>
+      <button class="nav" data-page="clipboard" data-ic="clipboard">Clipboard</button>
+      <button class="nav" data-page="shelf" data-ic="inbox">Shelf<em class="nav-badge soft" id="navShelf"></em></button>
+      <button class="nav" data-page="launcher" data-ic="grid">Launcher</button>
+      <button class="nav" data-page="clips" data-ic="film">Clips<em class="nav-badge rec-badge" id="navRec"></em></button>
+      <div class="nav-sec">System</div>
+      <button class="nav" data-page="system" data-ic="cpu">Monitor</button>
+      <button class="nav" data-page="processes" data-ic="board">Processes</button>
+      <button class="nav" data-page="optimize" data-ic="zap">Optimize</button>
+      <button class="nav" data-page="performance" data-ic="fan">Fan &amp; Power</button>
+      <button class="nav" data-page="dev" data-ic="brain">AI &amp; Developer</button>
+      <div class="nav-sec">Personalise</div>
+      <button class="nav" data-page="wallpaper" data-ic="image">Wallpaper</button>
+      <button class="nav" data-page="theme" data-ic="palette">Theme</button>
+      <button class="nav" data-page="live" data-ic="cpu">Live activity</button><button class="nav" data-page="studio" data-ic="inbox">Workspaces</button><button class="nav" data-page="rings" data-ic="grid">Quick Wheel</button><button class="nav" data-page="taskbar" data-ic="taskbar">Taskbar</button>
+      <button class="nav" data-page="settings" data-ic="settings">Settings</button>
+      <button class="nav" data-page="about" data-ic="info">About</button>
+
+      </nav>
+    </div>
+  <main>
+    <section class="page active" data-page="home">
+      <div class="home-top">
+        <div class="stage">
+          <button id="homeWheel"><i></i><strong>Quick wheel</strong><span>Tab &nbsp; / &nbsp; Ctrl + Alt + Q</span></button>
+          <div class="stage-actions">
+            <button class="btn primary" id="openIsland"><span>Open island</span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></button>
+            <button class="btn" id="openPalette"><span data-ic="search"></span>Palette<kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>K</kbd></button>
+          </div>
+        </div>
+        <div class="home-side">
+          <div class="panel-card" id="homeWeather"></div>
+          <div class="panel-card focus-mini" id="homeFocus">
+            <div class="fm-h"><span data-ic="timer"></span>Focus</div>
+            <div class="fm-time" id="fmTime">25:00</div>
+            <div class="fm-sub" id="fmSub">Ready when you are</div>
+            <div class="fm-acts"><button class="btn primary sm" id="fmStart"><span data-ic="play"></span>Start</button><button class="btn sm" id="fmOpen">Open</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="home-row">
+        <div id="homeMedia"></div>
+        <div class="panel-card" id="homeHw"></div>
+      </div>
+      <div class="home-row two">
+        <div class="panel-card">
+          <div class="h3">Up next <button class="link" id="homeAllTasks">All tasks</button></div>
+          <div id="homeTasks"></div>
+        </div>
+        <div class="panel-card">
+          <div class="h3">Recent activity</div>
+          <div id="log" class="log"><div class="empty">Nothing yet. Click the dot at the top of your screen to start.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="music">
+      <div class="page-head"><div><h1>Music</h1><p>Whatever is playing in Spotify, or in any app that uses the Windows media controls.</p></div></div>
+      <div class="music-page">
+        <div id="bigPlayer"></div>
+        <div class="music-side">
+          <div class="vol-big"><button class="ib" id="sysMute"></button><input type="range" min="0" max="100" id="sysVol"><b id="sysVolLabel">--</b></div>
+          <button class="music-lyrics-settings" id="lyricsSettings"><span data-ic="music"></span><span>Synced lyrics</span><span data-ic="right"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="tasks">
+      <div class="page-head"><div><h1>Tasks</h1><p>Priorities, due dates, a board and a calendar. Everything stays on this PC.</p></div></div>
+      <div class="panel-card tall" id="bigTasks"></div>
+    </section>
+
+    <section class="page" data-page="focus">
+      <div class="page-head"><div><h1>Focus</h1><p>Pomodoro sessions, timers and a stopwatch. The countdown lives in the notch while you work.</p></div></div>
+      <div class="panel-card focus-card" id="bigFocus"></div>
+      <div class="panel-card">
+        <div class="h3">Pomodoro settings</div>
+        <div class="focus-cfg">
+          <label>Focus <input type="number" min="1" max="180" data-f="work"> min</label>
+          <label>Short break <input type="number" min="1" max="60" data-f="short"> min</label>
+          <label>Long break <input type="number" min="1" max="90" data-f="long"> min</label>
+          <label>Long break every <input type="number" min="2" max="12" data-f="every"> sessions</label>
+          <label class="chk"><input type="checkbox" class="sw" data-f="autoStart"> Start the next phase automatically</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="clipboard">
+      <div class="page-head"><div><h1>Clipboard</h1><p>Everything you copy, searchable. Click to copy again, pin what matters. <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>V</kbd> opens it in the notch.</p></div></div>
+      <div class="panel-card tall" id="bigClip"></div>
+    </section>
+
+    <section class="page" data-page="shelf">
+      <div class="page-head"><div><h1>Shelf</h1><p>Drag files onto the notch to park them. Drag them back out, open them, or send them to your phone with a QR code.</p></div></div>
+      <div class="panel-card tall" id="bigShelf"></div>
+    </section>
+
+    <section class="page" data-page="launcher">
+      <div class="page-head"><div><h1>Launcher</h1><p>Your first three pinned apps appear on the quick wheel. The first six commands are pinned to the island’s home.</p></div>
+        <div class="row"><button class="btn ghost" id="resetCmds">Reset commands</button><button class="btn primary" id="addCmd">+ New command</button></div></div>
+      <div class="panel-card" id="bigApps"></div>
+      <div class="h3 sec-t">Commands</div>
+      <div class="cmd-list" id="cmdList"></div>
+    </section>
+
+
+    <section class="page" data-page="voice">
+      <div class="page-head"><div><h1>Voice</h1><p>Talk to your PC. Open apps, control music, add tasks, set reminders, change the wallpaper, or dictate text into any app. Turkish, English or any language you speak.</p></div></div>
+      <div class="vc-hero panel-card">
+        <div class="vc-orb"><i></i><i></i></div>
+        <div class="vc-hero-t">
+          <b>Talk to your PC</b>
+          <div class="vc-keys"><span><span class="kbds" id="vcKeyCmd"></span> Command</span><span><span class="kbds" id="vcKeyDict"></span> Dictate</span></div>
+          <span class="vc-hint">Press the shortcut, say what you need, then pause.</span>
+        </div>
+        <div class="vc-hero-acts"><button class="btn primary" id="vcChat"><span data-ic="chat"></span>Voice chat</button><button class="btn" id="vcTry"><span data-ic="mic"></span>Give a command</button></div>
+      </div>
+
+      <div class="h3 sec-t">Connect an AI <small>your voice goes only to the AI you choose, with your own key</small></div>
+      <div class="vc-steps">
+        <div class="vc-step"><em>01 · Make</em><b>Get a free key</b><span>Google AI Studio gives you a Gemini key in a minute. No card needed.</span></div>
+        <div class="vc-step"><em>02 · Paste</em><b>Add it once</b><span>It is encrypted and stored only on this PC.</span></div>
+        <div class="vc-step"><em>03 · Talk</em><b>Start talking</b><span>Everyday use stays within Google's free tier.</span></div>
+      </div>
+      <div class="vc-providers" id="vcProviders"></div>
+
+      <div class="h3 sec-t">Settings</div>
+      <div class="set-list">
+        <label class="set"><div><b>Voice commands</b><span>Turn the voice shortcuts on or off</span></div><input type="checkbox" class="sw" id="vcOn"></label>
+        <label class="set"><div><b>Speak replies</b><span>Answer commands out loud too (conversations are always spoken)</span></div><input type="checkbox" class="sw" id="vcSpeak"></label>
+        <label class="set"><div><b>Conversation mode</b><span>The command shortcut starts a chat: HoverDock answers out loud and keeps listening until you say goodbye</span></div><input type="checkbox" class="sw" id="vcConvo"></label>
+        <div class="set"><div><b>Assistant voice</b><span id="vcVoiceTxt">Made by your AI, so it sounds natural in any language</span></div><div class="vc-voice-row"><div class="seg" id="vcVoice"></div><button class="icon-btn" id="vcHear" title="Hear it"></button></div></div>
+        <div class="set"><div><b>Command shortcut</b><span>Ask a question or tell HoverDock what to do</span></div><button class="hotkey" id="vcHkCmd" data-vkey="hotkey"></button></div>
+        <div class="set"><div><b>Dictation shortcut</b><span>Speak freely; clean text is typed where your cursor is</span></div><button class="hotkey" id="vcHkDict" data-vkey="dictateHotkey"></button></div>
+      </div>
+
+      <div class="h3 sec-t">Things to say</div>
+      <div class="vc-examples">
+        <span>“Open Spotify and play the next song”</span><span>“YouTube'da lofi müzik ara”</span><span>“Remind me to call mom in 20 minutes”</span>
+        <span>“Yarın için market alışverişi görevi ekle”</span><span>“Set the volume to 30”</span><span>“Duvar kağıdını değiştir”</span>
+        <span>“Start a 25 minute focus session”</span><span>“Kediyi besle”</span><span>“Save a clip”</span><span>“Performance mode”</span>
+        <span>“What's the date today?”</span><span>“Bilgisayarı kilitle”</span>
+      </div>
+    </section>
+
+    <section class="page" data-page="clips">
+      <div class="page-head"><div><h1>Clips</h1><p>Save the last moments with one key, or record your screen. Clips stay on this PC. Copy them into a chat, drag them anywhere, or send them to your phone.</p></div>
+        <button class="btn ghost" id="recFolderBtn"><span data-ic="folder"></span>Open folder</button></div>
+      <div class="rc-top">
+        <div class="panel-card rc-card rc-replay" id="rcReplay">
+          <div class="rc-h"><span class="rc-ic" data-ic="replay"></span><div><b>Instant Replay</b><span id="rcReplayTxt">Off</span></div><input type="checkbox" class="sw" id="rcReplayOn"></div>
+          <p>Keeps the last <b id="rcSecs">30 seconds</b> of your screen in the background. Press <span class="kbds" id="rcClipKeys"></span> after something great happens and it's saved as a clip.</p>
+          <button class="btn primary" id="rcClipBtn"><span data-ic="replay"></span>Save clip now</button>
+        </div>
+        <div class="panel-card rc-card rc-record" id="rcRecord">
+          <div class="rc-h"><span class="rc-ic" data-ic="record"></span><div><b>Record</b><span id="rcRecTxt">Ready</span></div></div>
+          <p>Records your screen with sound until you stop. Press <span class="kbds" id="rcRecKeys"></span> to start and stop from anywhere, even in a game.</p>
+          <button class="btn rc-recbtn" id="rcRecBtn"><i></i><span>Start recording</span></button>
+        </div>
+      </div>
+      <div class="rc-status" id="rcStatus"></div>
+
+      <div class="h3 sec-t rc-gal-h">Your clips <small id="rcCount"></small></div>
+      <div class="rc-grid" id="rcGrid"></div>
+
+      <div class="h3 sec-t">Capture settings</div>
+      <div class="set-list">
+        <div class="set"><div><b>Instant Replay length</b><span>How much is kept and saved when you press the shortcut</span></div><div class="seg" id="rcLen"><button data-v="15">15 s</button><button data-v="30">30 s</button><button data-v="60">1 min</button><button data-v="120">2 min</button><button data-v="300">5 min</button></div></div>
+        <div class="set"><div><b>Frame rate</b><span>60 FPS is smoother for games, 30 FPS makes smaller files</span></div><div class="seg" id="rcFps"><button data-v="30">30 FPS</button><button data-v="60">60 FPS</button></div></div>
+        <div class="set"><div><b>Quality</b><span id="rcEncTxt">Encoded on your graphics card when possible, so games keep their frame rate</span></div><div class="seg" id="rcQuality"><button data-v="high">High</button><button data-v="balanced">Balanced</button><button data-v="small">Small files</button></div></div>
+        <label class="set"><div><b>Record PC sound</b><span>Games, music, calls: everything you hear</span></div><input type="checkbox" class="sw" id="rcSys"></label>
+        <div class="set"><div><b>Microphone</b><span>Add your voice to clips and recordings</span></div><select class="txt rc-mic" id="rcMic"><option value="">Off</option></select></div>
+        <label class="set"><div><b>Show the mouse pointer</b><span>Include the cursor in clips</span></div><input type="checkbox" class="sw" id="rcCursor"></label>
+        <div class="set"><div><b>Save clip shortcut</b><span>Saves the Instant Replay</span></div><button class="hotkey" id="rcHkClip" data-key="hotkeyClip"></button></div>
+        <div class="set"><div><b>Record shortcut</b><span>Starts and stops a recording</span></div><button class="hotkey" id="rcHkRec" data-key="hotkeyRecord"></button></div>
+        <div class="set"><div><b>Save to</b><span id="rcFolderTxt"></span></div><button class="btn ghost" id="rcFolderPick">Change…</button></div>
+      </div>
+    </section>
+
+    <div class="rc-modal" id="rcModal">
+      <div class="rc-player">
+        <video id="rcVideo" controls playsinline></video>
+        <div class="rc-pbar"><b id="rcPName"></b><span id="rcPMeta"></span>
+          <div class="rc-pacts"><button class="btn sm" data-a="copy"><span data-ic="copy"></span>Copy</button><button class="btn sm" data-a="qr"><span data-ic="qr"></span>To phone</button><button class="btn sm" data-a="reveal"><span data-ic="folder"></span>Show</button><button class="btn sm ghost" data-a="close"><span data-ic="x"></span>Close</button></div>
+        </div>
+        <div class="rc-qr" id="rcQr"><img alt="QR code"><b></b><p></p><button class="btn sm">Done</button></div>
+      </div>
+    </div>
+
+    <section class="page" data-page="system">
+      <div class="page-head"><div><h1>Monitor</h1><p>Live hardware usage, updated every second.</p></div><div class="uptime" id="sysUptime"></div></div>
+      <div id="bigHw"></div>
+    </section>
+
+    <section class="page" data-page="processes">
+      <div class="page-head"><div><h1>Processes</h1><p>Running apps and processes. Click “End task” twice to close one.</p></div>
+        <button class="btn ghost" id="openTaskmgr"><span data-ic="monitor"></span>Windows Task Manager</button></div>
+      <div class="panel-card tall" id="bigProcs"></div>
+    </section>
+
+    <section class="page" data-page="wallpaper">
+      <div class="page-head"><div><h1>Wallpaper</h1><p>Pick a wallpaper for your desktop, or add your own pictures. They are also one scroll away in the island's Wallpaper tab.</p></div></div>
+      <div class="panel-card" id="bigWalls"></div>
+    </section>
+
+    <section class="page" data-page="optimize">
+      <div class="page-head"><div><h1>Optimize</h1><p>Clear out junk, free up memory and choose what starts with your PC. Nothing here needs administrator rights, and files that are in use are always skipped.</p></div>
+        <button class="btn ghost" id="opRescan"><span data-ic="refresh"></span>Scan again</button></div>
+      <div class="op-hero panel-card">
+        <div class="op-hero-t"><b id="opTitle">Give your PC a quick tune-up</b><span id="opSub">Removes temporary files and crash reports, frees memory and refreshes DNS. Your files are not touched.</span></div>
+        <button class="btn primary" id="opQuick"><span data-ic="zap"></span>Optimize now</button>
+      </div>
+      <div class="op-grid">
+        <div class="panel-card op-junk">
+          <div class="h3"><span data-ic="trash"></span>Junk files <small id="opJunkTotal">Scanning…</small></div>
+          <div class="op-list" id="opJunk"></div>
+          <div class="op-acts"><button class="btn" id="opClean" disabled>Clean selected</button></div>
+        </div>
+        <div class="panel-card op-mem">
+          <div class="h3"><span data-ic="ram"></span>Memory</div>
+          <div class="op-ring" id="opRing"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" id="opRingFg"/></svg><div><b id="opMemPct">0%</b><span id="opMemTxt">in use</span></div></div>
+          <button class="btn" id="opTrim"><span data-ic="zap"></span>Free up memory</button>
+          <button class="btn ghost" id="opDns"><span data-ic="globe"></span>Refresh DNS</button>
+          <button class="btn ghost" id="opTidy"><span data-ic="broom"></span>Tidy the desktop</button>
+        </div>
+      </div>
+      <div class="h3 sec-t">Startup apps <small>What opens when you sign in. Fewer apps, faster start.</small></div>
+      <div class="panel-card op-startup" id="opStartup"><div class="pw-loading"><span class="spin"></span>Reading startup apps…</div></div>
+    </section>
+
+    <section class="page" data-page="taskbar">
+      <div class="page-head"><div><h1>Taskbar</h1><p>Give the Windows taskbar the island look: soft floating pills around your apps and the tray, with the desktop showing in between. Everything on it keeps working, and turning it off brings the normal taskbar back.</p></div></div>
+      <div class="set-list"><label class="set"><div><b>Companion bar</b><span>Centered window groups, scroll for app volume, music and desktop switching</span></div><input type="checkbox" class="sw" data-key="stripOn"></label><label class="set"><div><b>Smart opacity</b><span>Solid over maximized windows, translucent over the desktop</span></div><input type="checkbox" class="sw" data-key="stripSmart"></label><label class="set"><div><b>Auto-hide</b><span>Move to the lower screen edge to reveal the companion</span></div><input type="checkbox" class="sw" data-key="stripHide"></label></div><div class="tb-preview panel-card" id="tbPreview">
+        <div class="tb-wall"></div>
+        <div class="tb-bar"><i class="tb-pill tb-apps"><b></b><b></b><b></b><b></b><b></b><b></b></i><i class="tb-pill tb-tray"><b></b><b></b><em>12:30</em></i></div>
+      </div>
+      <div class="set-list">
+        <div class="set"><div><b>Presets</b><span>Choose a shape, then turn on Island taskbar.</span></div><div class="seg" id="tbPresets"><button>Orbit</button><button>Compact</button><button>Float</button></div></div>
+        <label class="set"><div><b>Timer progress</b><span>Show focus progress on the HoverDock taskbar button, even when minimized.</span></div><input type="checkbox" class="sw" data-key="focusProgress"></label>
+        <label class="set"><div><b>Tray shortcut</b><span>Left-click the tray icon for the quick wheel. Right-click for the full menu.</span></div><input type="checkbox" class="sw" data-key="trayWheel"></label>
+        <label class="set"><div><b>Island taskbar</b><span id="tbState">Off</span></div><input type="checkbox" class="sw" id="tbOn"></label>
+        <div class="set"><div><b>Style</b><span>Island makes a pill for each group of buttons. Floating keeps one long pill.</span></div><div class="seg" id="tbStyle"><button data-v="island">Island</button><button data-v="floating">Floating</button></div></div>
+        <div class="set"><div><b>Space around</b><span>The gap above and below the pills</span></div><input type="range" min="0" max="10" step="1" id="tbMargin"></div>
+        <div class="set"><div><b>Corners</b><span>Fully round, or a softer square</span></div><div class="seg" id="tbRadius"><button data-v="0">Round</button><button data-v="12">Soft</button><button data-v="6">Square</button></div></div>
+      </div>
+      <p class="tb-note" id="tbNote">Works on Windows 10 and 11. The shape follows your taskbar as apps open and close.</p>
+    </section>
+
+    <section class="page" data-page="performance">
+      <div class="page-head"><div><h1>Fan &amp; Power</h1><p id="pwSub">Profiles tuned for this PC: quieter fans when you work, full speed when you play.</p></div>
+        <button class="btn ghost" id="pwRefresh"><span data-ic="refresh"></span>Refresh</button></div>
+      <div class="pw-top">
+        <div class="panel-card pw-device" id="pwDevice"><div class="pw-loading"><span class="spin"></span>Reading your hardware…</div></div>
+        <div class="panel-card pw-sensors" id="pwSensors"></div>
+      </div>
+      <div class="pw-modes" id="pwModes">
+        <button class="pw-mode" data-mode="silent"><span class="pw-ic" data-ic="leaf"></span><b>Silent</b><span>Lower clocks and passive cooling. The CPU slows down before the fans speed up.</span><em>Best for work, browsing and night time</em></button>
+        <button class="pw-mode" data-mode="balanced"><span class="pw-ic" data-ic="scale"></span><b>Balanced</b><span>Windows' default. Full speed when needed, fans ramp up gradually.</span><em>Best for everyday use</em></button>
+        <button class="pw-mode" data-mode="performance"><span class="pw-ic" data-ic="rocket"></span><b>Performance</b><span>Maximum clocks and active cooling. Fans spin up early to keep everything cool.</span><em>Best for games, rendering and builds</em></button>
+      </div>
+      <label class="set pw-auto"><div><b><span data-ic="refresh"></span>Auto</b><span id="pwAutoTxt">Silent on battery, Balanced when plugged in, Performance while a game runs full screen.</span></div><input type="checkbox" class="sw" id="pwAuto"></label>
+      <div class="h3 sec-t">Fan curves</div>
+      <div class="panel-card pw-vendor" id="pwVendor"></div>
+      <div class="pw-foot"><button class="btn ghost sm" id="pwDefault">Restore Windows defaults</button><span>Changes the active power plan only. No administrator rights needed, nothing is installed.</span></div>
+    </section>
+
+    <section class="page" data-page="dev">
+      <div class="page-head"><div><h1>AI &amp; Developer</h1><p>Connect the AI you actually use: Claude Code, Codex, Gemini CLI, Aider, Copilot, a local model or your own command. Nothing here is required.</p></div></div>
+
+      <div class="panel-card">
+        <div class="h3"><span data-ic="brain"></span>AI agents <small>Add the ones you use. They appear in the launcher, the palette and the island's Home.</small></div>
+        <div class="agent-grid" id="agentGrid"></div>
+      </div>
+
+      <div class="dev-grid">
+        <div class="panel-card hooks">
+          <div class="h3"><span data-ic="bell"></span>Notifications from your AI</div>
+          <p>Get a notch alert when your agent finishes or needs you, with a button that jumps back to its terminal. Pick your tool:</p>
+          <div class="seg agent-tabs" id="notifyTabs"></div>
+          <div class="notify-body" id="notifyBody"></div>
+          <div class="h3 mt">Terminal sessions</div>
+          <label class="chk"><input type="checkbox" class="sw" data-key="notifyCommandDone"> Notify me when anything started from HoverDock finishes. Works with any command line tool, nothing to set up</label>
+        </div>
+        <div class="panel-card" id="claudeCard" hidden>
+          <div class="h3"><span class="cc-logo" data-ic="claude"></span>Claude Code usage <small>from local transcripts in ~/.claude</small></div>
+          <div id="claudeUsage"></div>
+        </div>
+        <div class="panel-card no-usage" id="noUsageCard">
+          <div class="h3"><span data-ic="chart"></span>AI usage</div>
+          <p class="muted">Token usage shows up here for tools that keep local transcripts HoverDock can read. Today that's Claude Code; if you don't use it, there's nothing to set up.</p>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="h3"><span data-ic="plug"></span>Listening ports</div>
+        <div id="bigPorts"></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="theme">
+      <div class="page-head">
+        <div><h1>Theme</h1><p>Pick a preset, build your own, or load a theme file.</p></div>
+        <div class="row">
+          <button class="btn ghost" id="themeImport"><span data-ic="upload"></span>Import</button>
+          <button class="btn ghost" id="themeExport"><span data-ic="download"></span>Export</button>
+        </div>
+      </div>
+      <div class="presets" id="presets"></div>
+
+      <div class="h3 sec-t">Island</div>
+      <div class="isl-edit">
+        <div class="isl-preview" id="islPreview">
+          <div class="isl-mock" id="islMock">
+            <div class="isl-mock-bg"><div class="img"></div><i class="l1"></i><i class="l2"></i></div>
+            <div class="isl-mock-top"><span></span><span></span><span></span><span></span><b>Home</b></div>
+            <div class="isl-mock-body"><div><b>Good evening!</b><small>Live preview of your island</small></div></div>
+          </div>
+        </div>
+        <div class="isl-controls">
+          <div class="set"><div><b>Background</b><span>What fills the open island</span></div><div class="seg" data-isl-seg="style"><button data-v="solid">Solid</button><button data-v="lights">Theme lights</button><button data-v="image">Image</button></div></div>
+          <div class="set"><div><b>Colour</b><span>Base colour of the island</span></div><div class="row"><div class="swatches" id="islSwatches"></div><label class="te-color mini"><input type="color" data-isl="bg"></label></div></div>
+          <div class="set"><div><b>Opacity</b><span>Adjust the closed notch. Open panels stay opaque.</span></div><input type="range" min="0.5" max="1" step="0.02" data-isl="opacity"></div>
+          <div class="set"><div><b>Top glow</b><span>The soft light at the top of the island</span></div><div class="row"><div class="seg" data-isl-seg="glow"><button data-v="music">Music</button><button data-v="accent">Accent</button><button data-v="custom">Custom</button><button data-v="off">Off</button></div><label class="te-color mini" id="glowPick"><input type="color" data-isl="glowColor"></label></div></div>
+          <div class="set"><div><b>Glow strength</b><span>From a hint to a halo</span></div><input type="range" min="0" max="0.8" step="0.02" data-isl="glowStrength"></div>
+          <div class="set img-set">
+            <div class="img-prev" id="islImgPrev"><span data-ic="image"></span></div>
+            <div><b>Island image</b><span>Your own picture behind the island</span></div>
+            <div class="row"><button class="btn ghost" id="islImgRemove">Remove</button><button class="btn primary" id="islImgPick"><span data-ic="image"></span>Choose image</button></div>
+          </div>
+          <div class="set isl-img-opt"><div><b>Image dimming</b><span>Keeps the island readable</span></div><input type="range" min="0" max="0.9" step="0.05" data-isl="imageDim"></div>
+          <div class="set isl-img-opt"><div><b>Image blur</b><span>Frosted look</span></div><input type="range" min="0" max="30" step="1" data-isl="imageBlur"></div>
+        </div>
+      </div>
+
+
+      <div class="h3 sec-t">Custom theme</div>
+      <div class="theme-edit">
+        <div class="te-colors">
+          <label class="te-color"><input type="color" data-t="accent"><span>Accent</span></label>
+          <label class="te-color"><input type="color" data-t="base"><span>Base</span></label>
+          <label class="te-color"><input type="color" data-t="g1"><span>Light 1</span></label>
+          <label class="te-color"><input type="color" data-t="g2"><span>Light 2</span></label>
+          <label class="te-color"><input type="color" data-t="g3"><span>Light 3</span></label>
+        </div>
+        <div class="set"><div><b>Animated background</b><span>The lights slowly drift and breathe</span></div><input type="checkbox" class="sw" data-t="animate"></div>
+        <div class="set"><div><b>Animation speed</b><span>Slow ↔ fast</span></div><input type="range" min="0.2" max="3" step="0.1" data-t="speed"></div>
+        <div class="set"><div><b>Glass notch</b><span>A translucent, frosted island instead of solid black</span></div><input type="checkbox" class="sw" data-t="glass"></div>
+        <div class="set img-set">
+          <div class="img-prev" id="imgPrev"><span data-ic="image"></span></div>
+          <div><b>Background image</b><span>Use your own wallpaper (PNG, JPG, WEBP, GIF)</span></div>
+          <div class="row"><button class="btn ghost" id="imgRemove">Remove</button><button class="btn primary" id="imgPick"><span data-ic="image"></span>Choose image</button></div>
+        </div>
+        <div class="set img-opt"><div><b>Image dimming</b><span>Keeps text readable</span></div><input type="range" min="0" max="0.9" step="0.05" data-t="imageDim"></div>
+        <div class="set img-opt"><div><b>Image blur</b><span>Frosted glass effect</span></div><input type="range" min="0" max="40" step="1" data-t="imageBlur"></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="settings">
+      <div class="page-head"><div><h1>Settings</h1><p>Make HoverDock yours.</p></div></div>
+
+      <div class="h3 sec-t">General</div>
+      <div class="set-list">
+        <label class="set"><div><b>Tab for quick wheel</b><span>Inside HoverDock, outside text fields. Use Ctrl + Alt + Q from any app on Windows.</span></div><input type="checkbox" class="sw" data-key="wheelTab"></label>
+        <label class="set"><div><b>Start with Windows</b><span>Run quietly in the background after you sign in</span></div><input type="checkbox" class="sw" data-key="autoStart"></label>
+        <label class="set"><div><b>Sounds</b><span>Open, close and notification sounds</span></div><input type="checkbox" class="sw" data-key="sounds"></label>
+        <div class="set"><div><b>Sound volume</b><span>How loud HoverDock's own sounds are</span></div><div class="vol-row"><button class="icon-btn" id="volTest" title="Test"></button><input type="range" min="0" max="1" step="0.05" data-key="volume"></div></div>
+        <label class="set"><div><b>Keep awake</b><span>Stop the PC and screen from going to sleep</span></div><input type="checkbox" class="sw" data-key="keepAwake"></label>
+        <div class="set"><div><b>Working folder</b><span>Commands open here (for example your projects folder)</span></div><input type="text" class="txt wide" data-key="workDir"></div>
+      </div>
+
+      <div class="h3 sec-t">Performance</div>
+      <div class="set-list">
+        <div class="set"><div><b>Smoothness</b><span id="perfTxt">Auto picks Light on modest PCs</span></div><div class="seg" id="perfSeg"><button data-v="auto">Auto</button><button data-v="smooth">Smooth</button><button data-v="light">Light</button></div></div>
+        <label class="set"><div><b>Use the graphics card</b><span id="gpuTxt">Turn off if your PC freezes or flickers with HoverDock. Takes effect after a restart.</span></div><input type="checkbox" class="sw" id="gpuOn"></label>
+        <div class="set" id="gpuRestartRow" hidden><div><b>Restart HoverDock</b><span>To apply the graphics change</span></div><button class="btn primary" id="gpuRestart">Restart now</button></div>
+      </div>
+
+      <div class="h3 sec-t">Notch</div>
+      <div class="set-list">
+        <label class="set"><div><b>Hide during full-screen apps</b><span>Games, videos and presentations get the whole screen. The shortcut still opens the island.</span></div><input type="checkbox" class="sw" data-key="hideInFullscreen"></label>
+        <label class="set"><div><b>Open on hover</b><span>Open the island by resting the cursor on the dot, no click needed</span></div><input type="checkbox" class="sw" data-key="openOnHover"></label>
+        <label class="set"><div><b>Show what's playing</b><span>Turn the dot into a live music bar while something plays</span></div><input type="checkbox" class="sw" data-key="showNowPlaying"></label>
+        <label class="set"><div><b>Hover to peek</b><span>Hovering the music bar shows the song and controls</span></div><input type="checkbox" class="sw" data-key="hoverPeek"></label>
+        <label class="set"><div><b>Task badge</b><span>Show how many tasks are due today next to the dot</span></div><input type="checkbox" class="sw" data-key="pillBadges"></label>
+        <div class="set"><div><b>Size</b><span>How big the open island is</span></div><div class="seg" data-seg="notchSize"><button data-v="regular">Regular</button><button data-v="compact">Compact</button></div></div>
+        <div class="set"><div><b>Animation speed</b><span>How fast the island morphs</span></div><div class="seg" data-seg="animSpeed"><button data-v="slow">Relaxed</button><button data-v="normal">Normal</button><button data-v="fast">Snappy</button></div></div>
+        <div class="set tabs-set"><div><b>Island tabs</b><span>Choose the tabs in the open island and their order. Keep at least one tab. The logo always opens Home.</span></div><div class="tab-pick" id="tabPick"></div></div>
+        <div class="set"><div><b>Notch position</b><span>Drag the notch left or right to move it. Reset puts it back in the middle.</span></div><button class="btn ghost" id="resetPos">Reset position</button></div>
+      </div>
+
+      <div class="h3 sec-t">Indicators</div>
+      <div class="set-list">
+        <label class="set"><div><b>Caps Lock / Num Lock</b><span>A short indicator in the notch when you press them</span></div><input type="checkbox" class="sw" data-key="capsIndicator"></label>
+        <label class="set"><div><b>Volume HUD</b><span>Show the volume level in the notch when it changes</span></div><input type="checkbox" class="sw" data-key="volumeHud"></label>
+      </div>
+
+      <div class="h3 sec-t">Clipboard</div>
+      <div class="set-list">
+        <label class="set"><div><b>Clipboard history</b><span>Remember what you copy</span></div><input type="checkbox" class="sw" data-key="clipboardHistory"></label>
+        <label class="set"><div><b>Keep history after restart</b><span>Off by default. Only pinned items survive a restart</span></div><input type="checkbox" class="sw" data-key="clipboardPersist"></label>
+        <label class="set"><div><b>Clean links</b><span>Strip tracking parameters (utm_, fbclid, si…) from copied links</span></div><input type="checkbox" class="sw" data-key="cleanLinks"></label>
+      </div>
+
+      <div class="h3 sec-t" id="weatherSec">Weather</div>
+      <div class="set-list">
+        <label class="set"><div><b>Show weather</b><span>Free forecast from Open-Meteo, no account needed</span></div><input type="checkbox" class="sw" id="wxOn"></label>
+        <div class="set wx-set">
+          <div><b>City</b><span id="wxCur">Not set</span></div>
+          <div class="wx-search"><input type="text" class="txt" id="wxQuery" placeholder="Search a city…"><div class="wx-results" id="wxResults"></div></div>
+        </div>
+        <div class="set"><div><b>Units</b><span>Temperature unit</span></div><div class="seg" id="wxUnit"><button data-v="c">°C</button><button data-v="f">°F</button></div></div>
+      </div>
+
+      <div class="h3 sec-t">Shortcuts</div>
+      <div class="set-list shortcuts">
+        <div class="set"><b>Open / close the island</b><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></span></div>
+        <div class="set"><b>Command palette</b><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>K</kbd></span></div>
+        <div class="set"><b>Clipboard history</b><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>V</kbd></span></div>
+        <div class="set"><b>Switch tabs in the island</b><span><kbd>Ctrl</kbd><kbd>←</kbd><kbd>→</kbd> or scroll</span></div>
+      </div>
+
+      <div class="h3 sec-t">Updates</div>
+      <div class="set-list">
+        <div class="set upd-set">
+          <div><b>HoverDock <span class="app-ver"></span></b><span id="updTxt">Checks for new versions in the background</span><div class="upd-bar" id="updBar"><i></i></div></div>
+          <div class="upd-acts"><button class="btn ghost" id="whatsNewBtn">What's new</button><button class="btn ghost" id="updCheck">Check now</button><button class="btn primary" id="updInstall" hidden>Restart &amp; update</button></div>
+        </div>
+        <label class="set"><div><b>Install updates automatically</b><span>Downloads quietly in the background and installs the next time HoverDock starts</span></div><input type="checkbox" class="sw" data-key="autoUpdate"></label>
+      </div>
+
+      <div class="h3 sec-t">Data</div>
+      <div class="set-list">
+        <div class="set"><div><b>Data folder</b><span>Settings, tasks, shelf and themes are stored only on this PC</span></div><button class="btn ghost" id="openData">Open folder</button></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="about">
+      <div class="about">
+        <div class="about-logo"><img src="../assets/icon.png" alt=""></div>
+        <h1>HoverDock 4.0</h1>
+        <p class="muted">Version <span class="app-ver">2.8.1</span> · <span id="aboutOs">Windows</span></p>
+        <p class="about-txt">A notch for your desktop. It lives quietly at the top of your screen and opens into music, tasks, a focus timer, your clipboard, a file shelf, an app launcher and a system monitor.</p>
+        <button class="btn ghost about-new" id="aboutNew"><span data-ic="sparkle"></span>What's new in this version</button>
+        <div class="chips">
+          <span>Ctrl + Alt + Space → Island</span><span>Ctrl + Alt + K → Palette</span><span>Ctrl + Alt + V → Clipboard</span><span>Drag files onto the notch → Shelf</span><span>Tab &rarr; Quick wheel</span>
+        </div>
+      </div>
+    </section>
+  <section class="page plus" data-page="live"><div class="page-head"><div><h1>Live activity</h1><p>Choose which signals reach your island. History stays in memory until you quit.</p></div></div><div class="set-list"><label class="set"><div><b>Native compact mode · restart required</b><span>Use a minimal island and text wheel. Click to open full pages. Drag files via Shelf.</span></div><input type="checkbox" class="sw" data-key="nativeCompact"></label></div><div id="signals"></div><div class="set-list"><label class="set"><div><b>Power</b><span>Low battery and charger changes</span></div><input type="checkbox" class="sw" data-key="powerAlerts"></label><label class="set"><div><b>Bluetooth</b><span>Connected devices and battery where available</span></div><input type="checkbox" class="sw" data-key="btWatch"></label><label class="set"><div><b>Microphone</b><span>Active apps on the default input device</span></div><input type="checkbox" class="sw" data-key="micWatch"></label><label class="set"><div><b>Downloads</b><span>Watch temporary files in Downloads for size and speed</span></div><input type="checkbox" class="sw" data-key="downloadWatch"></label><label class="set"><div><b>Synced lyrics</b><span>Send track title and artist to LRCLIB when music plays</span></div><input type="checkbox" class="sw" data-key="liveLyrics"></label><label class="set"><div><b>Developer status</b><span>Git in your work folder and today’s latest local Codex session</span></div><input type="checkbox" class="sw" data-key="devWatch"></label><label class="set"><div><b>Active display</b><span>Follow the foreground window</span></div><input type="checkbox" class="sw" data-key="followDisplay"></label><label class="set"><div><b>Game mode</b><span>Slow background checks and pause motion in full screen</span></div><input type="checkbox" class="sw" data-key="gameEco"></label><label class="set"><div><b>Quiet mode</b><span>Keep HoverDock notifications in history only</span></div><input type="checkbox" class="sw" data-key="streamQuiet"></label></div><div id="builds"></div><div id="mixer"></div><div id="history"></div></section><section class="page plus" data-page="studio"><div class="page-head"><div><h1>Workspaces</h1><p>Launch a setup, switch between windows or process a file from your shelf.</p></div></div><div id="profiles"></div><div id="pocket"></div><div class="set-list"><label class="set"><div><b>Window Pocket</b><span>Drag a window to the top center and release to minimize it. Restore it here.</span></div><input type="checkbox" class="sw" data-key="dropPocket"></label></div><div id="conversions"></div><div id="agenda"></div><div id="extensions"></div></section><section class="page plus" data-page="rings"><div class="page-head"><div><h1>Quick Wheel</h1><p>Drag to reorder the eight slots. Use Ctrl + Alt + Q or Tab inside HoverDock.</p></div></div><div id="editor"></div><div class="set-list"><label class="set"><div><b>Release to select</b><span>Hold the shortcut, point at a sector and release Q</span></div><input type="checkbox" class="sw" data-key="wheelRelease"></label><label class="set"><div><b>Mouse side button</b><span>Use XButton1. The original mouse action can still fire.</span></div><input type="checkbox" class="sw" data-key="mouseWheelKey"></label></div><div class="set-list"><label class="set"><div><b>Diameter (%)</b></div><input type="range" min="70" max="130" data-key="wheelSize"></label><label class="set"><div><b>Opacity (%)</b></div><input type="range" min="55" max="100" data-key="wheelOpacity"></label><label class="set"><div><b>Entry time (ms)</b></div><input type="range" min="0" max="550" data-key="wheelSpeed"></label></div></section></main>
+  </section>
+
+  <div class="modal" id="modal">
+    <form class="sheet" id="cmdForm">
+      <h2 id="modalTitle">New command</h2>
+      <div class="f-row">
+        <label class="f"><span>Name</span><input name="name" required placeholder="My AI agent" maxlength="60"></label>
+        <label class="f f-color"><span>Colour</span><input name="color" type="color" value="#9d7bff"></label>
+      </div>
+      <div class="f"><span>Icon</span><div class="icon-pick" id="iconPick"></div><input type="hidden" name="icon"></div>
+      <label class="f"><span>Command (cmd)</span><input name="cmd" required class="mono" placeholder="codex, gemini, aider, ollama run llama3.2…"></label>
+      <div class="f">
+        <span>Run as</span>
+        <div class="seg-pick">
+          <label><input type="radio" name="mode" value="terminal" checked><b>New terminal window</b></label>
+          <label><input type="radio" name="mode" value="silent"><b>In the background</b></label>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn ghost" id="cancelCmd">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal" id="quitModal">
+    <div class="sheet small">
+      <h2>Quit HoverDock 4.0?</h2>
+      <p class="muted">The notch and its shortcuts will stop until you open HoverDock again.</p>
+      <div class="sheet-actions">
+        <button class="btn ghost" id="quitNo">Cancel</button>
+        <button class="btn danger" id="quitYes">Quit</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="titlebar">
+    <div class="tb-title"><img src="../assets/icon.png" alt=""> HoverDock 4.0 <span class="tb-sub" id="tbSub"></span></div>
+    <div class="tb-btns">
+      <button id="tbMin" title="Minimise"><svg viewBox="0 0 12 12"><path d="M2 6h8" /></svg></button>
+      <button id="tbClose" class="x" title="Hide (HoverDock keeps running)"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" /></svg></button>
+    </div>
+  </header>
+  <script src="icons.js"></script>
+  <script src="tabs.js"></script>
+  <script src="theme.js"></script>
+  <script src="widgets.js"></script>
+  <script src="modules.js"></script>
+  <script src="plus.js"></script><script src="menu.js"></script><script src="lyrics.js"></script>
+<script src="wheel-trigger.js"></script>
+</body>
+</html>
