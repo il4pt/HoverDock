@@ -19,11 +19,11 @@
 </p>
 
 <p align="center">
-  <img alt="Version 4.0.8" src="https://img.shields.io/badge/version-4.0.8-9d6cff?style=flat-square">
-  <img alt="Windows x64" src="https://img.shields.io/badge/platform-Windows%20x64-352052?style=flat-square">
-  <img alt="Rust and Tauri" src="https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri-6d42ba?style=flat-square">
-  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-9d6cff?style=flat-square">
-  <a href="https://discord.gg/kwwB2J9BRv"><img alt="Discord Support Server" src="https://img.shields.io/badge/Discord-Support%20Server-5865F2?style=flat-square&amp;logo=discord&amp;logoColor=white"></a>
+  <img alt="Version 4.0.8" src="https://img.shields.io/badge/version-4.0.8-615d51?style=flat-square">
+  <img alt="Windows x64" src="https://img.shields.io/badge/platform-Windows%20x64-292827?style=flat-square">
+  <img alt="Rust and Tauri" src="https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri-54534f?style=flat-square">
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-615d51?style=flat-square">
+  <a href="https://discord.gg/kwwB2J9BRv"><img alt="Discord Support Server" src="https://img.shields.io/badge/Discord-Support%20Server-45423a?style=flat-square&amp;logo=discord&amp;logoColor=white"></a>
 </p>
 
 <picture>
