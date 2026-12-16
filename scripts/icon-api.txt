@@ -1,0 +1,12 @@
+  const PICKABLE = ['claude', 'brain', 'terminal', 'powershell', 'code', 'git', 'rocket', 'zap', 'refresh', 'wifi', 'globe', 'activity', 'info', 'cpu', 'monitor', 'trash', 'list', 'folder', 'download', 'lock', 'power', 'spotify', 'music', 'gear', 'sparkle', 'heart', 'keyboard'];
+
+  function Icon(name, cls = '') {
+    const body = Object.hasOwn(P,name) && P[name];
+    if (!body) return `<span class="txt-ico ${cls}">${String(name || '•').slice(0, 2).replace(/[<>&"]/g, '')}</span>`;
+    return `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  }
+
+  window.Icon = Icon;
+  window.Icon.has = (n) => Object.hasOwn(P,n);
+  window.Icon.PICKABLE = PICKABLE;
+})();
