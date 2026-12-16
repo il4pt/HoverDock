@@ -1,0 +1,16 @@
+{
+  "bundle": {
+    "targets": [
+      "nsis"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "displayLanguageSelector": false,
+        "template": "installer.nsi",
+        "installerHooks": "installer.nsh"
+      }
+    }
+  }
+}

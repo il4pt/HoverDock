@@ -1,0 +1,91 @@
+[package]
+name = "hoverdock"
+version = "4.0.8"
+description = "A notch for your desktop"
+authors = ["HoverDock"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "hoverdock_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = ["tray-icon", "image-png", "macos-private-api", "protocol-asset"] }
+tauri-plugin-global-shortcut = "2.4"
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-dialog = "2.8"
+tauri-plugin-opener = "2.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+parking_lot = "0.12"
+once_cell = "1"
+dirs = "6"
+base64 = "0.22"
+sysinfo = "0.40"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "multipart", "stream"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "process", "sync", "fs", "io-util"] }
+sha2 = "0.10"
+rand = "0.9"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+arboard = { version = "3", features = ["image-data"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "ico", "gif", "webp", "bmp"] }
+url = "2"
+keepawake = "0.6"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+drag = "2"
+open = "5"
+
+[target.'cfg(windows)'.dependencies]
+windows-collections = "0.3"
+aes-gcm = "0.10"
+webview2-com = "0.39"
+windows = { version = "0.62", features = [
+  "Devices_Enumeration", "Devices_Bluetooth", "Foundation",
+  "Win32_Graphics_Direct2D_Common", "Win32_Graphics_DirectWrite", "Win32_Graphics_Dxgi_Common",
+  "Win32_UI_Accessibility", "Win32_System_LibraryLoader", "Win32_System_Threading",
+  "Foundation_Collections",
+  "Media_Control",
+  "Storage_Streams",
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Media_Audio",
+  "Win32_Media_Audio_Endpoints",
+  "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_Variant",
+  "Win32_System_Performance",
+  "Win32_System_ProcessStatus",
+  "Win32_System_SystemInformation",
+  "Win32_System_Registry",
+  "Win32_System_Power",
+  "Win32_System_DataExchange",
+  "Win32_System_Memory",
+  "Win32_Security",
+  "Win32_Security_Cryptography",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_Networking_WinSock",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Shell",
+  "Win32_UI_Shell_Common",
+  "Win32_UI_HiDpi",
+  "Win32_Storage_FileSystem",
+  "Win32_Devices_FunctionDiscovery",
+  "Win32_System_Ole",
+  "Win32_System_WinRT",
+  "Win32_System_RemoteDesktop"
+] }
+
+[features]
+upstream-updates = []
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
