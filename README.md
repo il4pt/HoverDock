@@ -23,6 +23,7 @@
   <img alt="Windows x64" src="https://img.shields.io/badge/platform-Windows%20x64-352052?style=flat-square">
   <img alt="Rust and Tauri" src="https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri-6d42ba?style=flat-square">
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-9d6cff?style=flat-square">
+  <a href="https://discord.gg/kwwB2J9BRv"><img alt="Discord Support Server" src="https://img.shields.io/badge/Discord-Support%20Server-5865F2?style=flat-square&amp;logo=discord&amp;logoColor=white"></a>
 </p>
 
 <picture>
