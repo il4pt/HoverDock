@@ -1,0 +1,40 @@
+{
+  "name": "hoverdock",
+  "productName": "HoverDock 4.0",
+  "version": "4.0.8",
+  "description": "A notch for your desktop: music, clips, tasks, focus, clipboard, a file shelf and a quick wheel. Windows, macOS and Linux.",
+  "author": {
+    "name": "HoverDock",
+    "email": "hello@hoverdock.wtf"
+  },
+  "license": "MIT",
+  "homepage": "https://hoverdock.wtf",
+  "private": true,
+  "scripts": {
+    "ui": "node scripts/ui.cjs && tailwindcss -i ui/input.css -o src/renderer/elements.css --minify",
+    "prebuild": "npm run ui",
+    "test": "node --test tests/lyrics.test.cjs tests/wheel.test.cjs",
+    "test:rust": "cargo test --locked --manifest-path src-tauri/Cargo.toml --lib",
+    "predev": "npm run ui",
+    "icons": "node scripts/icons.cjs",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "@tauri-apps/cli": "2.12.4",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "diff": "9.0.0",
+    "esbuild": "0.28.2",
+    "highlight.js": "11.13.0",
+    "lucide-react": "1.93.0",
+    "lucide-static": "0.468.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "simple-icons": "16.41.0",
+    "tailwind-merge": "3.7.3",
+    "tailwindcss": "4.3.5"
+  }
+}
