@@ -1,0 +1,369 @@
+[
+  {
+    "version": "4.0.8",
+    "title": "Smoother lyrics and AI replies",
+    "items": [
+      {"icon":"music","title":"Lyrics in motion","text":"Synced lines glide into focus as the song plays or you seek back."},
+      {
+        "icon": "grid",
+        "title": "Thinking indicator",
+        "text": "A small animated grid appears while Assistant is waiting. It disappears when the reply starts and respects reduced motion."
+      }
+    ]
+  },
+  {
+    "version": "4.0.7",
+    "title": "Review code and organize windows",
+    "items": [
+      {
+        "icon": "code",
+        "title": "Code review",
+        "text": "Explore proposed files, inspect the change graph and copy the parts of a patch you keep."
+      },
+      {
+        "icon": "sparkle",
+        "title": "Plans and flows",
+        "text": "Use Plan to track steps or Graph to map a workflow in Assistant."
+      },
+      {
+        "icon": "app",
+        "title": "Window Pocket",
+        "text": "Search by title or app, filter pocketed windows and restore them in one click."
+      }
+    ]
+  },
+  {
+    "version": "4.0.6",
+    "title": "A smaller island and a new assistant",
+    "items": [
+      {
+        "icon": "sparkle",
+        "title": "Assistant",
+        "text": "Choose a provider, group chats by project and review a text file. Start a new chat to switch models."
+      },
+      {
+        "icon": "grid",
+        "title": "Make Home yours",
+        "text": "Use + to choose two widgets. See music alongside a running timer. Find extra controls under the gear."
+      },
+      {
+        "icon": "app",
+        "title": "Windows app icons",
+        "text": "Home and Launcher now use higher-resolution icons from Windows, including Calculator and Snipping Tool."
+      }
+    ]
+  },
+  {
+    "version": "4.0.5",
+    "title": "Your tabs, your order",
+    "items": [
+      {
+        "icon": "plus",
+        "title": "Edit tabs on the island",
+        "text": "Use + to add, remove or move tabs. Choose Done to save or Reset to restore the original layout."
+      },
+      {
+        "icon": "home",
+        "title": "Home is always within reach",
+        "text": "Even if you hide the Home tab, you can still click the HoverDock logo to open it."
+      },
+      {
+        "icon": "grid",
+        "title": "New icons",
+        "text": "Updated controls, brand marks and Windows app icons in search."
+      }
+    ]
+  },
+  {
+    "version": "4.0.4",
+    "title": "Music in motion",
+    "items": [
+      {
+        "icon": "music",
+        "title": "Spinning vinyl",
+        "text": "The record spins while music plays and stops when you pause."
+      },
+      {
+        "icon": "list",
+        "title": "Lyrics beside the player",
+        "text": "Enable lyrics on the Music tab to follow the current line. Untimed lyrics are scrollable."
+      }
+    ]
+  },
+  {
+    "version": "4.0.3",
+    "title": "A cleaner home screen",
+    "items": [
+      {
+        "icon": "home",
+        "title": "Simpler status",
+        "text": "Ready and Working now appear as plain text on the island."
+      },
+      {
+        "icon": "spotify",
+        "title": "A new player",
+        "text": "Drag the timeline to seek. Playback and volume now share one card, lit by your album cover."
+      },
+      {
+        "icon": "cloud-sun",
+        "title": "A changing sky",
+        "text": "The weather card follows local conditions. Select it on the island to see the five-day forecast."
+      }
+    ]
+  },
+  {
+    "version": "4.0.2",
+    "title": "Music and weather, at a glance",
+    "items": [
+      {
+        "icon": "spotify",
+        "title": "A new player",
+        "text": "Drag the timeline to seek. Playback and volume now share one card, lit by your album cover."
+      },
+      {
+        "icon": "cloud-sun",
+        "title": "A changing sky",
+        "text": "The weather card follows local conditions. Select it on the island to see the five-day forecast."
+      },
+      {
+        "icon": "list",
+        "title": "A shorter update window",
+        "text": "Expand a previous version below to see what changed."
+      }
+    ]
+  },
+  {
+    "version": "4.0.1",
+    "title": "A clearer dock",
+    "items": [
+      {
+        "icon": "grid",
+        "title": "Launcher",
+        "text": "Find apps, links and commands in one place. Press / to search."
+      },
+      {
+        "icon": "home",
+        "title": "Updated island",
+        "text": "The expanded panel stays opaque and fits the available space. Opacity still applies to the closed notch."
+      }
+    ]
+  },
+  {
+    "version": "4.0.0",
+    "title": "A wheel for every workspace",
+    "items": [
+      {
+        "icon": "grid",
+        "title": "Quick Wheel",
+        "text": "Arrange eight actions, create a folder or macro and choose layouts for games, browsers and editors."
+      },
+      {
+        "icon": "inbox",
+        "title": "Workspaces",
+        "text": "Launch apps together, pocket windows, convert shelf files and schedule reminders."
+      },
+      {
+        "icon": "cpu",
+        "title": "Live activity",
+        "text": "Manage audio sessions and opt into device alerts, downloads, lyrics and developer activity. Native compact mode is available after restart."
+      },
+      {
+        "icon": "taskbar",
+        "title": "Companion bar",
+        "text": "Group windows, adjust audio and switch desktops from a centered bar."
+      }
+    ]
+  },
+  {
+    "version": "3.1.1",
+    "title": "A lighter desktop",
+    "items": [
+      {
+        "icon": "grid",
+        "title": "New sidebar",
+        "text": "Search pages, expand groups or collapse the sidebar to icons."
+      },
+      {
+        "icon": "zap",
+        "title": "Less background work",
+        "text": "The screen-wide line is gone. Heavy panels now load on demand."
+      }
+    ]
+  },
+  {
+    "version": "3.1.0",
+    "title": "Quick wheel",
+    "items": [
+      {
+        "icon": "grid",
+        "title": "Your apps and music in one wheel",
+        "text": "Press Tab in HoverDock or Ctrl + Alt + Q on Windows. Launch apps, control playback or select Tools to take a screenshot, save a note or open a timer."
+      },
+      {
+        "icon": "taskbar",
+        "title": "Taskbar shortcuts",
+        "text": "Choose Orbit, Compact or Float, open the wheel from the tray, and track a focus session on the taskbar."
+      }
+    ]
+  },
+  {
+    "version": "3.0.0",
+    "title": "Rebuilt in Rust",
+    "items": [
+      {
+        "icon": "zap",
+        "title": "A new engine",
+        "text": "HoverDock now runs on Rust instead of Electron. It starts faster, uses far less memory and reads music, volume and system stats straight from the operating system."
+      },
+      {
+        "icon": "grid",
+        "title": "Choose your island tabs",
+        "text": "Pick which tabs the island shows and in what order, in Settings under Notch."
+      },
+      {
+        "icon": "music",
+        "title": "Calmer music changes",
+        "text": "Between two songs the music bar no longer folds away and comes back, and the cover and title simply fade over."
+      },
+      {
+        "icon": "mic",
+        "title": "Voice that knows when you stop",
+        "text": "Listening now adapts to background music and fan noise, so it stops right after you finish talking."
+      },
+      {
+        "icon": "app",
+        "title": "Simpler island",
+        "text": "Fewer tabs by default, pages fade in without blur and the island keeps one quiet colour."
+      }
+    ]
+  },
+  {
+    "version": "2.8.1",
+    "title": "One calm window",
+    "items": [
+      {
+        "icon": "app",
+        "title": "Nothing behind the window",
+        "text": "The moving colour layer and the desktop wallpaper no longer show through around the sidebar and the page."
+      },
+      {
+        "icon": "grid",
+        "title": "One sidebar, one palette",
+        "text": "The separate title bar is gone and the sidebar reaches the top. Sidebar, page and tiles now share the same quiet greys."
+      },
+      {
+        "icon": "settings",
+        "title": "Window buttons fixed",
+        "text": "Close and minimise sit in the page header and respond to every click. Drag the window by the header or the logo."
+      }
+    ]
+  },
+  {
+    "version": "2.8.0",
+    "title": "A cleaner HoverDock",
+    "items": [
+      {
+        "icon": "grid",
+        "title": "A new sidebar",
+        "text": "Sections live in a glowing capsule on the left. The one you are in flows into the page, and its pages sit as tabs along the top. Collapse it to icons with the arrow."
+      },
+      {
+        "icon": "settings",
+        "title": "Calmer settings",
+        "text": "Rows separated by fine lines, white chips for the choice that is on, and thick sliders that show their value right next to the name."
+      },
+      {
+        "icon": "zap",
+        "title": "Lighter main window",
+        "text": "No more glass blur or large soft shadows behind changing content. With the window open, HoverDock now uses a small fraction of the processor it did."
+      },
+      {
+        "icon": "app",
+        "title": "Island tabs to match",
+        "text": "The open tab in the island is a white chip too."
+      },
+      {
+        "icon": "code",
+        "title": "Open source",
+        "text": "The full source code is available, so anyone can read, build and improve HoverDock."
+      }
+    ]
+  },
+  {
+    "version": "2.7.0",
+    "title": "Lighter, steadier, kinder to your PC",
+    "items": [
+      {
+        "icon": "zap",
+        "title": "Much lighter",
+        "text": "Nothing redraws on its own any more while HoverDock sits idle. With the cat out and the island open it uses a fraction of the processor and graphics card it did before."
+      },
+      {
+        "icon": "lock",
+        "title": "Steady as a rock",
+        "text": "Ctrl+W, Ctrl+R, zoom keys and Alt+F4 no longer close, reload or break parts of HoverDock. A page that ever crashes comes back on its own."
+      },
+      {
+        "icon": "leaf",
+        "title": "Light mode for older PCs",
+        "text": "Turns off blur and motion effects. It switches on by itself on computers with 4 cores or less than 8 GB of memory, and you can choose it in Settings."
+      },
+      {
+        "icon": "gpu",
+        "title": "Graphics safety net",
+        "text": "If the graphics driver crashes, HoverDock starts drawing without the graphics card instead of taking the PC down with it."
+      },
+      {
+        "icon": "ram",
+        "title": "A gentler Optimize",
+        "text": "Free up memory now asks only a few big background apps to give memory back, one at a time, so the PC never stalls."
+      },
+      {
+        "icon": "taskbar",
+        "title": "Quieter island taskbar",
+        "text": "The taskbar shape is only recalculated when your apps change, not several times a second."
+      },
+      {
+        "icon": "sparkle",
+        "title": "This window",
+        "text": "After every update you will see what changed. Find it again any time in Settings → Updates."
+      }
+    ]
+  },
+  {
+    "version": "2.6.0",
+    "title": "Paws, conversations and tidy-ups",
+    "items": [
+      {
+        "icon": "heart",
+        "title": "Your cat has paws",
+        "text": "The desktop pet now walks on four little paws."
+      },
+      {
+        "icon": "chat",
+        "title": "Talk with your cat",
+        "text": "A spoken conversation in a sweet voice. Click the pet to start."
+      },
+      {
+        "icon": "broom",
+        "title": "Tidy the desktop",
+        "text": "Say \"tidy my desktop\" and the cat carries your files into folders."
+      },
+      {
+        "icon": "taskbar",
+        "title": "Island taskbar",
+        "text": "Floating pills around your apps and the tray."
+      },
+      {
+        "icon": "zap",
+        "title": "Optimize",
+        "text": "Junk files, memory, startup apps and DNS on one page."
+      },
+      {
+        "icon": "globe",
+        "title": "macOS and Linux",
+        "text": "HoverDock now runs beyond Windows."
+      }
+    ]
+  }
+]
