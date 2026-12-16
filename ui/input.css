@@ -1,0 +1,19 @@
+@import "tailwindcss/theme.css" layer(theme);
+@source "./elements";
+@source "./main.tsx";
+@custom-variant dark (&:where(.dark,.dark *));
+@theme {
+ --color-background:#16171b;
+ --color-popover:#222329;
+ --color-foreground:#f3f4f7;
+ --color-border:#44464f;
+ --color-muted:#2b2c35;
+ --color-input:#464751;
+ --color-muted-foreground:#afb0bf;
+ --color-destructive:#ff9494;
+ --color-ring:#99d5de;
+}
+@scope (.hd-ui) {
+ :where(*,::before,::after){border:0 solid var(--color-border)}
+ @tailwind utilities source(none);
+}
