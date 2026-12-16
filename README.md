@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/6e9cbd86-713d-44c8-a566-40b50017f702" alt="HoverDock logo" width="88" height="88">
+  <img src="src/assets/icon.png" alt="HoverDock logo" width="88" height="88">
 </p>
 
 <h1 align="center">HoverDock</h1>
@@ -25,23 +25,44 @@
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-9d6cff?style=flat-square">
 </p>
 
-<img src="https://github.com/user-attachments/assets/96479ab3-9a5a-4d11-8d41-d6a08556581f" width="100%" alt="HoverDock features">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/features-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/features-light.svg">
+  <img src="docs/images/features-dark.svg" width="100%" alt="HoverDock features: Music, Quick Wheel, Window Pocket, AI Assistant, Focus and Home">
+</picture>
 
-![Music controls and synced lyrics on the island](https://github.com/user-attachments/assets/9d4525fe-b8a5-4cbc-9fed-46a802a32971)
+![Music controls and synced lyrics on the island](docs/images/island-music.webp)
 
 ## What's new
 
-<img src="https://github.com/user-attachments/assets/5280c950-92f4-49ea-afaa-ca6df0b7caf6" width="100%" alt="Release history">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/history-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/history-light.svg">
+  <img src="docs/images/history-dark.svg" width="100%" alt="Recent releases from 4.0.6 to 4.0.8. See the changelog for details.">
+</picture>
 
 ## Try it
 
-<img src="https://github.com/user-attachments/assets/9009a830-d88c-481a-a32e-bb51b190ede8" width="100%" alt="Keyboard shortcuts">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/keys-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/keys-light.svg">
+  <img src="docs/images/keys-dark.svg" width="100%" alt="Ctrl + Alt + Space opens the island. Ctrl + Alt + Q opens the quick wheel. Ctrl + Alt + K opens the command palette.">
+</picture>
 
 - **Home** lets you choose two cards, rearrange tabs and pin apps. A focus timer stays visible when the island closes.
 - **Quick Wheel** puts eight actions around your pointer. Choose a different layout for your editor, browser or game.
 - **Window Pocket** minimises a window and lists it under Pocketed. Search by app or title to restore it.
 - **Assistant** supports Codex CLI, Claude Code, Ollama, OpenAI, Gemini and Groq. Attach a UTF-8 file up to 24 KB. Review proposed changes and copy the hunks you keep. You apply the patch yourself.
 - **Music** uses Windows media controls. Enable synced lyrics to follow the current line as you play or seek.
+
+<details>
+<summary>Home, Assistant and Window Pocket screenshots</summary>
+
+![Home](docs/images/home.png)
+![Assistant](docs/images/island-ai.webp)
+![Window Pocket](docs/images/pocket.webp)
+
+</details>
 
 ## Build on Windows
 
