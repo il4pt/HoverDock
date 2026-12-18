@@ -51,7 +51,7 @@ const palette = Modules.palette($('#paletteBox'), {
   actions: () => [
     ...ALL_TABS.map((t) => ({ icon: t.icon, title: `Open ${t.title}`, sub: 'Island tab', run: () => switchTab(t.id) })),
     { icon: 'timer', title: 'Start a 25 minute focus session', sub: 'Pomodoro', run: () => { hd.focusStart({ mode: 'pomodoro' }); switchTab('focus'); } },
-    { icon: 'coffee', title: state.settings.keepAwake ? 'Turn off Keep Awake' : 'Keep the PC awake', sub: 'Prevents sleep and screen off', run: () => hd.saveSettings({ keepAwake: !state.settings.keepAwake }) },
+    { icon: 'coffee', title: state.settings.keepAwake ? 'Turn off Keep Awake' : hd.platform === 'darwin' ? 'Keep the Mac awake' : 'Keep the PC awake', sub: 'Prevents sleep and screen off', run: () => hd.saveSettings({ keepAwake: !state.settings.keepAwake }) },
     { icon: state.settings.sounds ? 'mute' : 'volume', title: state.settings.sounds ? 'Mute HoverDock sounds' : 'Unmute HoverDock sounds', run: () => hd.saveSettings({ sounds: !state.settings.sounds }) },
     { icon: 'volume', title: 'Mute / unmute system volume', run: () => hd.toggleMute() },
     { icon: 'replay', title: 'Save clip (Instant Replay)', sub: 'Saves the last moments of your screen', run: () => hd.recClip() },
@@ -113,24 +113,31 @@ function overIsland(x, y) {
   return x >= r.left - pad && x <= r.right + pad && y <= r.bottom + pad;
 }
 let lastMove = null;
-window.addEventListener('mousemove', (e) => {
+function pointerAt(x, y) {
   const now = performance.now();
-  const speed = lastMove ? Math.abs(e.clientX - lastMove.x) / Math.max(1, now - lastMove.t) : 0;
-  lastMove = { x: e.clientX, t: now };
+  const speed = lastMove ? Math.abs(x - lastMove.x) / Math.max(1, now - lastMove.t) : 0;
+  lastMove = { x, t: now };
   if (moving) return;
-  let over = overIsland(e.clientX, e.clientY);
-  if (over && !ui.hovering && !ui.open && speed > 1.6 && e.clientY < 30) {
+  let over = overIsland(x, y);
+  if (over && !ui.hovering && !ui.open && speed > 1.6 && y < 30) {
     passBy();
     over = false;
   }
   if (ui.passing) over = false;
   setInteractive(over);
   setHover(over);
-});
-document.addEventListener('mouseleave', () => {
+}
+function pointerOut() {
   setInteractive(false);
   setHover(false);
-});
+}
+if (hd.platform === 'darwin') {
+  // Reported by the app: WebKit sends no mouse moves while another app is in front.
+  hd.onPointer((p) => { if (p.inside) pointerAt(p.x, p.y); else { lastMove = null; if (!moving) pointerOut(); } });
+} else {
+  window.addEventListener('mousemove', (e) => pointerAt(e.clientX, e.clientY));
+  document.addEventListener('mouseleave', pointerOut);
+}
 function passBy() {
   ui.passing = true;
   island.classList.add('passing');
@@ -318,7 +325,7 @@ $('#heroNp').addEventListener('click', (e) => { e.stopPropagation(); switchTab('
 document.addEventListener('keydown', (e) => {
   if (e.defaultPrevented) return;
   if (e.key==='Escape' && !$('#toolRow').hidden){hideTools();refit();return;}
-  if (e.target.closest('#assistant') && e.key!=='Escape' && !e.ctrlKey)return;
+  if (e.target.closest('#assistant') && e.key!=='Escape' && !e.ctrlKey && !e.metaKey)return;
   if (!$('#tabEditor').hidden) {
     if (e.key === 'Escape') { e.preventDefault(); closeTabEditor(true); }
     return;
@@ -330,8 +337,8 @@ document.addEventListener('keydown', (e) => {
     if (tab === 'palette') palette.el.querySelector('input').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     else collapse();
   }
-  if (ui.open && e.ctrlKey && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) step(e.key === 'ArrowRight' ? 1 : -1);
-  if (ui.open && e.ctrlKey && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(false); }
+  if (ui.open && (e.ctrlKey || e.metaKey) && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) step(e.key === 'ArrowRight' ? 1 : -1);
+  if (ui.open && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(false); }
 });
 
 hd.onToggle((arg) => {

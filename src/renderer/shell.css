@@ -121,3 +121,11 @@ body[data-single="1"] .subnav { -webkit-app-region: drag; }
 .tp-item button:hover:not([disabled]) { opacity: 1; background: rgba(255,255,255,.08); }
 .tp-item button[disabled] { opacity: .2; cursor: default; }
 .tp-item button .ico { width: 13px; height: 13px; }
+
+/* macOS draws its own window buttons over the top left of the sidebar. */
+html.os-darwin .titlebar { display: none; }
+html.os-darwin .shell-head { padding-right: 22px; }
+html.os-darwin .rail-top { box-sizing: border-box; height: 75px; padding-top: 34px; }
+html.os-darwin .rail-mini .rail-top { height: auto; }
+html.os-darwin .rail-top, html.os-darwin .shell-head { cursor: default; user-select: none; -webkit-user-select: none; }
+#opTrim[hidden], #opStartup[hidden], .sec-t[hidden], #gpuRestartRow[hidden] { display: none !important; }

@@ -51,6 +51,27 @@ pub fn which(cmd: &str) -> bool {
     })
 }
 
+/// Apps opened from Finder get a short PATH without Homebrew, npm or user installs.
+pub fn extend_path() {
+    if !cfg!(target_os = "macos") {
+        return;
+    }
+    let home = dirs::home_dir().unwrap_or_default();
+    let mut all: Vec<std::path::PathBuf> = std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default()).collect();
+    for d in ["/opt/homebrew/bin", "/usr/local/bin"] {
+        all.push(d.into());
+    }
+    for d in [".local/bin", ".local/node/bin", ".cargo/bin", ".bun/bin", ".volta/bin", ".npm-global/bin", ".claude/local"] {
+        all.push(home.join(d));
+    }
+    all.push("/Applications/Ollama.app/Contents/Resources".into());
+    let mut seen = std::collections::HashSet::new();
+    all.retain(|p| p.is_dir() && seen.insert(p.clone()));
+    if let Ok(v) = std::env::join_paths(all) {
+        std::env::set_var("PATH", v);
+    }
+}
+
 #[cfg_attr(windows, allow(dead_code))]
 pub fn osa(script: &str) -> Option<String> {
     run("osascript", &["-e", script], 5).filter(|r| r.0 == 0).map(|r| r.1)
@@ -256,7 +277,9 @@ pub fn apply_autostart(on: bool) {
         let file = dir.join("com.hoverdock.app.plist");
         if on {
             let _ = std::fs::create_dir_all(&dir);
-            let app = exe.split(".app/").next().map(|s| format!("{s}.app")).unwrap_or(exe.clone());
+            // Only an installed app bundle has a path that still works at the next login.
+            let Some((root, _)) = exe.split_once(".app/").filter(|_| !exe.starts_with("/Volumes/") && !exe.contains("/AppTranslocation/")) else { return };
+            let app = format!("{root}.app").replace('&', "&amp;").replace('<', "&lt;");
             let plist = format!("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\"><dict><key>Label</key><string>com.hoverdock.app</string><key>ProgramArguments</key><array><string>/usr/bin/open</string><string>-a</string><string>{app}</string><string>--args</string><string>--hidden</string></array><key>RunAtLoad</key><true/></dict></plist>\n");
             let _ = std::fs::write(file, plist);
         } else {

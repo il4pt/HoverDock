@@ -136,9 +136,12 @@ pub fn start(c: &Arc<Core>) {
         while crate::sys::running() {
             let mut v = json!({});
             let slow = c.setting_b("gameEco") && GAME.load(Ordering::Relaxed);
-            #[cfg(windows)]
+            #[cfg(any(windows, target_os = "macos"))]
             {
+                #[cfg(windows)]
                 use crate::desktop::*;
+                #[cfg(target_os = "macos")]
+                use crate::sys::mac::power;
                 if c.setting_b("powerAlerts") {
                     if let Some((pct, ac)) = power() {
                         v["power"] = json!({"pct":pct,"ac":ac});
@@ -161,6 +164,7 @@ pub fn start(c: &Arc<Core>) {
                         }
                     }
                 }
+                #[cfg(windows)]
                 if c.setting_b("micWatch") {
                     let rows = audio(true, &Value::Null).unwrap_or(json!([]));
                     let mic = rows
@@ -178,7 +182,11 @@ pub fn start(c: &Arc<Core>) {
                 if c.setting_b("btWatch") {
                     v["bt"] = old["bt"].clone();
                     if tick % 5 == 0 || v["bt"].is_null() {
-                        if let Ok(list) = bluetooth() {
+                        #[cfg(target_os = "macos")]
+                        let found = crate::sys::mac::bluetooth();
+                        #[cfg(windows)]
+                        let found = bluetooth().ok();
+                        if let Some(list) = found {
                             if let Some(prev) = old["bt"].as_array() {
                                 for dev in &list {
                                     if !prev.iter().any(|s| {
@@ -313,7 +321,7 @@ fn convert(c: &Arc<Core>, a: &Value) -> Result<Value, String> {
         rand::random::<u32>()
     ));
     let mut cmd = if ext == "zip" {
-        let mut cmd = platform::hidden("tar.exe");
+        let mut cmd = platform::hidden(if cfg!(windows) { "tar.exe" } else { "tar" });
         cmd.arg("-a")
             .arg("-cf")
             .arg(&dest)
@@ -364,6 +372,7 @@ static CONVERT: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 pub async fn workspace(c: &Arc<Core>, name: &str) -> Result<Value, String> {
     let defaults = match name {
         "Gaming" => "Discord, Steam",
+        "Development" if cfg!(target_os = "macos") => "Visual Studio Code, Terminal",
         "Development" => "Visual Studio Code, Windows Terminal, Git Bash",
         "Study" => "Spotify",
         "Streaming" => "OBS Studio",
@@ -420,7 +429,7 @@ pub async fn handle(c: &Arc<Core>, ch: &str, a: Value, label: &str) -> Result<Va
             HISTORY.lock().clear();
             Ok(Value::Null)
         }
-        #[cfg(windows)]
+        #[cfg(any(windows, target_os = "macos"))]
         "plus:foreground" => Ok(json!(crate::wheel::FOREGROUND.lock().clone())),
         #[cfg(windows)]
         "plus:windows" => tokio::task::spawn_blocking(|| crate::desktop::window_list(true)).await.map_err(|e| e.to_string()),
@@ -437,6 +446,19 @@ pub async fn handle(c: &Arc<Core>, ch: &str, a: Value, label: &str) -> Result<Va
         }
         #[cfg(windows)]
         "plus:audio" => crate::desktop::audio(false, &a).map_err(|e| e.to_string()),
+        #[cfg(target_os = "macos")]
+        "plus:windows" => tokio::task::spawn_blocking(crate::sys::mac::window_list).await.map_err(|e| e.to_string())?,
+        #[cfg(target_os = "macos")]
+        "plus:window" => tokio::task::spawn_blocking(move || crate::sys::mac::window(&a)).await.map_err(|e| e.to_string())?,
+        #[cfg(target_os = "macos")]
+        "plus:desktop" => {
+            let _ = tokio::task::spawn_blocking(move || crate::sys::mac::desktop(a == true)).await;
+            Ok(Value::Null)
+        }
+        #[cfg(target_os = "macos")]
+        "plus:mic" if label == "menu" && a["mute"].is_boolean() => {
+            tokio::task::spawn_blocking(move || crate::sys::mac::mute_mic(a["mute"] == true)).await.map_err(|e| e.to_string())?
+        }
         "plus:convert" if label == "menu" => {
             let _guard = CONVERT
                 .try_lock()

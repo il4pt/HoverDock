@@ -62,6 +62,16 @@ impl Store {
         let v = self.data.lock().clone();
         let _ = write_json(&self.path, &v);
     }
+
+    /// Like `flush`, for files with secrets. Only this account may read the result.
+    pub fn flush_private(&self) {
+        self.flush();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let _ = std::fs::set_permissions(&self.path, std::fs::Permissions::from_mode(0o600));
+        }
+    }
 }
 
 pub fn arg(args: &[Value], i: usize) -> Value {

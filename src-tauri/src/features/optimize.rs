@@ -41,13 +41,15 @@ fn places() -> Vec<Place> {
         }
     } else if cfg!(target_os = "macos") {
         browsers.push(home.join("Library/Caches/Google/Chrome"));
+        browsers.push(home.join("Library/Caches/BraveSoftware/Brave-Browser"));
+        browsers.push(home.join("Library/Caches/Microsoft Edge"));
         browsers.push(home.join("Library/Caches/Firefox"));
     } else {
         browsers.push(home.join(".cache/google-chrome"));
         browsers.push(home.join(".cache/mozilla/firefox"));
         browsers.push(home.join(".cache/chromium"));
     }
-    let mut out = vec![Place { id: "temp", name: "Temporary files", desc: "Left behind by installers and apps", dirs: vec![std::env::temp_dir()], min_age: DAY, safe: true }];
+    let mut out = vec![Place { id: "temp", name: "Temporary files", desc: "Left behind by installers and apps", dirs: vec![std::env::temp_dir()], min_age: if cfg!(windows) { DAY } else { 7 * DAY }, safe: true }];
     if cfg!(windows) {
         let local = dirs::data_local_dir().unwrap_or_default();
         out.push(Place { id: "wintemp", name: "Windows temp", desc: "The shared temp folder", dirs: vec![PathBuf::from(std::env::var("SystemRoot").unwrap_or_else(|_| "C:\\Windows".into())).join("Temp")], min_age: DAY, safe: true });
@@ -311,7 +313,7 @@ pub async fn quick(core: &Arc<Core>) -> Value {
     let r = tokio::task::spawn_blocking(|| {
         let safe: Vec<String> = places().iter().filter(|p| p.safe).map(|p| p.id.to_string()).collect();
         let disk = clean(&safe);
-        let m = trim_memory();
+        let m = if cfg!(windows) { trim_memory() } else { json!({ "freed": 0, "mem": memory() }) };
         flush_dns();
         json!({ "freedDisk": disk, "freedMem": m["freed"], "mem": m["mem"] })
     }).await.unwrap_or(Value::Null);

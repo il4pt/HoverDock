@@ -16,7 +16,7 @@
   function getStatus(t){
     if(!ready)return 'Checking providers…';
     if(isCloud(t.provider))return ready.keys.includes(t.provider)?'Cloud API · uses your key':'Add a key in Voice settings';
-    if(t.provider==='ollama')return models.length?'Local · on this PC':'Start Ollama or install a model';
+    if(t.provider==='ollama')return models.length?'Local · on this computer':'Start Ollama or install a model';
     return ready[t.provider]?'Uses your CLI sign-in':'Install and sign in to '+providers[t.provider];
   }
   function showPill(text){
@@ -195,7 +195,7 @@
     if(loaded){draw();refresh();return}
     loaded=true;
     host.innerHTML=`<div class="aiDesk"><aside><button id="aiNew">${Icon('plus')} New chat</button><input id="aiProject" placeholder="Project name" maxlength="40" aria-label="Project name"><div id="aiThreads"></div>
-    <label title="Save messages on this PC, unencrypted"><input id="rememberAI" type="checkbox">Save on this PC</label><button id="aiDelete">Delete</button></aside>
+    <label title="Save messages on this computer, unencrypted"><input id="rememberAI" type="checkbox">Save on this computer</label><button id="aiDelete">Delete</button></aside>
     <main><div class="aiBar"><select id="aiProvider" aria-label="Provider"></select><input id="aiModel" aria-label="Model" placeholder="Default model" maxlength="128"><select id="aiModels" aria-label="Local model"></select><button id="aiStart">Start Ollama</button><button id="aiSetup">API keys</button><small id="aiState"></small></div>
     <div id="aiLog"></div><div id="aiError" role="alert"></div><button id="aiFileName" hidden></button>
     <input type="file" id="aiFile" hidden><div id="aiComposer" class="hd-ui dark"></div>
@@ -214,7 +214,7 @@
       threads=threads.filter(t=>t!==active);if(!threads.length)threads.push(fresh(active.provider,active.model));active=threads[0];draw();persist();
     };
     $('#rememberAI').onchange=persist;
-    document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='n'&&ui.open&&tab==='assistant'&&$('#tabEditor').hidden){e.preventDefault();$('#aiNew').click()}});
+    document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='n'&&ui.open&&tab==='assistant'&&$('#tabEditor').hidden){e.preventDefault();$('#aiNew').click()}});
     $('#aiProvider').onchange=e=>{active.provider=e.target.value;active.model='';active.error='';draw();refresh()};
     $('#aiStart').onclick=()=>{active.error='';refresh(true)};
     $('#aiSetup').onclick=()=>hd.openMenu('voice');

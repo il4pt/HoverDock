@@ -87,7 +87,7 @@ html:root #island #tabs .tab.hide { display:none }
 .dock-search:focus-within { border-color:#686877;background:#212126 }
 #panel .dock-search input { flex:1;font:inherit;font-size:14px;color:#f5f5f7;outline:0;border:none;background:none }
 .dock-search input::placeholder { color:#9e9eaa }
-.dock-search kbd { font:12px 'Segoe UI';text-align:center;width:22px;line-height:20px;background:#2b2b31;border-radius:6px }
+.dock-search kbd { font:12px 'Segoe UI',system-ui,sans-serif;text-align:center;width:22px;line-height:20px;background:#2b2b31;border-radius:6px }
 .dock-search button { display:grid;place-items:center }
 #launchBox .ln-sec { min-width:0;padding:13px 14px 12px;background:var(--tile);border:1px solid var(--stroke);border-radius:19px }
 #launchBox .dock-links { grid-area:links }

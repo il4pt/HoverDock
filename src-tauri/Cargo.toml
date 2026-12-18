@@ -81,6 +81,14 @@ windows = { version = "0.62", features = [
   "Win32_System_RemoteDesktop"
 ] }
 
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSData", "NSDictionary", "NSEnumerator", "NSGeometry", "NSString"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+  "std", "NSBitmapImageRep", "NSEvent", "NSGraphics", "NSGraphicsContext", "NSImage", "NSImageRep",
+  "NSPasteboard", "NSResponder", "NSRunningApplication", "NSScreen", "NSWindow", "NSWorkspace"
+] }
+
 [features]
 upstream-updates = []
 

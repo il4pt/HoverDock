@@ -157,7 +157,7 @@ fn set_key(p: &str, key: &str) {
             v["keys"][p] = stored;
         }
     });
-    s.flush();
+    s.flush_private();
 }
 
 fn masked(k: &str) -> String {

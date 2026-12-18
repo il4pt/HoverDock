@@ -1,12 +1,14 @@
 (() => {
  const call=(name,...args)=>window.__TAURI__.core.invoke('hd',{ch:'plus:'+name,args});
  const $=id=>document.getElementById(id);
- const presets={Gaming:'Discord, Steam',Development:'Visual Studio Code, Windows Terminal, Git Bash',Study:'Spotify',Streaming:'OBS Studio'};
+ const mac=/Mac/.test(window.navigator?.userAgent||'');
+ const presets={Gaming:'Discord, Steam',Development:mac?'Visual Studio Code, Terminal':'Visual Studio Code, Windows Terminal, Git Bash',Study:'Spotify',Streaming:'OBS Studio'};
  const groups=['Default','Browser','Editor','Game','Folder'];
  const actions={launcher:'Apps',note:'Quick note',clipboard:'Clipboard',focus:'Timer',palette:'Search',settings:'Settings',tools:'Tools',shelf:'File shelf',shot:'Screenshot',awake:'Caffeine',taskbar:'Taskbar',music:'Music',live:'Live activity',studio:'Workspaces',folder:'Folder',back:'Back'};
+ if(mac)delete actions.taskbar;
  const defaults=Object.keys(actions).slice(0,8);
  const profileFor=(app,s)=>{const n=app.toLowerCase();if((s.gameApps||'steam,valorant,cs2,robloxplayerbeta').toLowerCase().split(',').map(x=>x.trim()).includes(n))return 'Game';
- if(/^(chrome|msedge|firefox|brave|opera|vivaldi)$/.test(n))return 'Browser';if(/^(code|cursor|devenv|idea64|zed|windsurf)$/.test(n))return 'Editor';return 'Default'};
+ if(/^(chrome|msedge|firefox|brave|opera|vivaldi|safari|arc|google chrome|microsoft edge|brave browser)$/.test(n))return 'Browser';if(/^(code|cursor|devenv|idea64|zed|windsurf|xcode|visual studio code|intellij idea)$/.test(n))return 'Editor';return 'Default'};
  async function profile(name){return call('workspace',name)}
  window.Plus={call,profileFor,actions,profile,open};
  if(!$('signals'))return;
@@ -35,7 +37,7 @@
  async function mixer(){
  const mic=async mute=>feedback(await call('mic',{mute})?'Default microphone muted':'Default microphone unmuted');
  const n=heading('mixer','App volume',button('Mute mic',()=>mic(true)),button('Unmute mic',()=>mic(false)),button('Refresh',mixer));
- const rows=await call('audio').catch(()=>[]);if(!rows.length)n.append(line('No audio sessions on the default output.'));
+ const rows=await call('audio').catch(()=>[]);if(!rows.length)n.append(line(mac?'macOS has no volume control for single apps.':'No audio sessions on the default output.'));
  for(const v of rows){let r=field(Math.round(v.level*100),'range'),value=line(r.value+'%');r.setAttribute('aria-label',v.name);
  r.oninput=()=>value.textContent=r.value+'%';r.onchange=()=>call('audio',{pid:v.pid,level:r.value/100}).catch(e=>feedback(String(e)));n.append(row(el('b',v.name),r,value))}
  }
@@ -81,7 +83,7 @@
    }
    search.oninput=()=>{query=search.value;render()};
    try{rows=(await call('windows')||[]).sort((a,b)=>Number(b.saved)-Number(a.saved));if(revision===pocketRevision)render()}
-   catch{list.replaceChildren(line('Could not load windows. Try Refresh.'))}
+   catch(e){list.replaceChildren(line(mac&&e?String(e):'Could not load windows. Try Refresh.'))}
  }
  async function conversions(){
  const items=await hd.shelf();const n=heading('conversions','File tools',button('Add to shelf',()=>hd.shelfPick()),button('Shelf & QR',()=>go('shelf')));
@@ -104,7 +106,7 @@
  for(const p of Object.keys(presets))choices['profile:'+p]='Workspace · '+p;
  for(const m of s.macros||[])choices['macro:'+m.name]='Macro · '+m.name;
  const choose=select(Object.fromEntries(groups.map(k=>[k,k])),ring);choose.onchange=()=>{ring=choose.value;editor()};
- const slots=[...(s.rings?.[ring]||(ring==='Folder'?['shot','music','awake','live','back','taskbar','studio','launcher']:defaults))];
+ const slots=[...(s.rings?.[ring]||(ring==='Folder'?['shot','music','awake','live','back',mac?'palette':'taskbar','studio','launcher']:defaults))];
  const save=async()=>{const rings={...state.settings.rings,[ring]:slots};await hd.saveSettings({rings});state.settings.rings=rings;editor()};
  const n=heading('editor','Wheel layout',choose,button('Reset',async()=>{const rings={...s.rings};delete rings[ring];await hd.saveSettings({rings});state.settings.rings=rings;editor()}));
  n.append(line('Starts at twelve o’clock, clockwise. Unedited profiles inherit your default wheel. Default initially follows pinned apps.'));
@@ -147,7 +149,7 @@
     if(!card||typeof card.name!=='string'||!card.name.trim()||card.name.length>48||!Array.isArray(card.actions)||!card.actions.length||card.actions.length>8||!card.actions.every(a=>typeof a==='string'&&/^(app|cmd):[a-zA-Z0-9_.-]{1,100}$/.test(a)))throw Error('Expected a name and 1–8 registered app or command IDs');
     await save([...cards.filter(x=>x.name!==card.name),{name:card.name,actions:card.actions}].slice(-16));
   })));
-  n.append(line('Import a card of saved actions. Example  {"name":"Git","actions":["cmd:git","app:explorer"]}'));
+  n.append(line('Import a card of saved actions. Example  {"name":"Git","actions":["cmd:git","app:'+(mac?'finder':'explorer')+'"]}'));
   for(const card of cards){const r=row(el('b',card.name));for(const a of card.actions){const id=a.slice(4);const cmd=state.commands.find(c=>c.id===id);r.append(button(a.startsWith('app:')?id:cmd?.name||id,()=>a.startsWith('app:')?hd.appLaunch(id):call('command',id)))}r.append(button('Remove',()=>save(cards.filter(x=>x!==card))));r.style.flexWrap='wrap';n.append(r)}
  }
  function open(p){active=p;if(p==='live'){signals(status);call('status').then(v=>signals(status=v));builds();mixer();history()}if(p==='studio'){profiles();pocket();conversions();agenda();extensions()}if(p==='rings')editor()}

@@ -842,7 +842,7 @@
     el.innerHTML = '<div class="cu-loading">Reading Claude Code transcripts…</div>';
     function render(u) {
       if (!u || !u.available) {
-        el.innerHTML = `<div class="cu-none">${Icon('claude')}<b>No Claude Code data found</b><span>Usage appears here after you use Claude Code on this PC.</span></div>`;
+        el.innerHTML = `<div class="cu-none">${Icon('claude')}<b>No Claude Code data found</b><span>Usage appears here after you use Claude Code on this computer.</span></div>`;
         return;
       }
       const max = Math.max(1, ...u.week.map((d) => d.total));

@@ -6,8 +6,8 @@ use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent}
 
 fn build(core: &Core) -> tauri::Result<Menu<tauri::Wry>> {
     let app = &core.app;
-    let open_key = if cfg!(target_os = "macos") { "Cmd+Alt+Space" } else { "Ctrl+Alt+Space" };
-    let pal_key = if cfg!(target_os = "macos") { "Cmd+Alt+K" } else { "Ctrl+Alt+K" };
+    let open_key = if cfg!(target_os = "macos") { "⌃⌥Space" } else { "Ctrl+Alt+Space" };
+    let pal_key = if cfg!(target_os = "macos") { "⌃⌥K" } else { "Ctrl+Alt+K" };
     Menu::with_items(app, &[
         &MenuItem::with_id(app, "open", "Open HoverDock 4.0", true, None::<&str>)?,
         &MenuItem::with_id(app, "wheel", "Quick wheel", true, None::<&str>)?,

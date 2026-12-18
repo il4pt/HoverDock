@@ -160,3 +160,8 @@
 .tm.compact .tm-seg[data-g=filter] { display: none; }
 .tm.compact .tm-list { max-height: 252px; }
 .tm.compact .tm-kill { height: 28px; font-size: 11.5px; }
+
+/* WebKit lays the page out again on every frame of a width transition. These bars change
+   every second, which kept it busy for as long as the page was open. */
+html.os-darwin .hw-meter > div { transition: background .3s; }
+html.os-darwin .tm-cpu u { transition: none; }
