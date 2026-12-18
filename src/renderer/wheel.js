@@ -9,10 +9,11 @@
     ['focus','Timer','timer'],['palette','Search','search'],['settings','Settings','settings'],
     ['tools','Tools','tools'],['shelf','File shelf','library']
   ];
+  const mac = /Mac/.test(window.navigator?.userAgent||'');
   const tools = [
     ['shot','Screenshot','scissors'],['note','Quick note','note'],['clipboard','Clipboard','clipboard'],
     ['focus','Timer','timer'],['back','Back','back'],['awake','Caffeine','zap'],
-    ['taskbar','Taskbar','taskbar'],['launcher','All apps','grid']
+    mac?['live','Live activity','cpu']:['taskbar','Taskbar','taskbar'],['launcher','All apps','grid']
   ];
 
   const point = (a,r) => [Math.sin(a*Math.PI/180)*r,-Math.cos(a*Math.PI/180)*r];
@@ -20,7 +21,7 @@
   let items=base, selected=-1, awake=false, windows=true, busy=false, media={}, art, timer, visible=true;
   let config={},apps=[],profile='Default',current=base,openedAt=0;
   function layout(folder=false){
-    const list=folder?(config.rings?.Folder||['shot','music','awake','live','back','taskbar','studio','launcher']):(config.rings?.[profile]||config.rings?.Default);
+    const list=folder?(config.rings?.Folder||['shot','music','awake','live','back',mac?'palette':'taskbar','studio','launcher']):(config.rings?.[profile]||config.rings?.Default);
     if(!Array.isArray(list)||list.length!==8)return base;
     return list.map(id=>{
       const app=apps.find(a=>'app:'+a.id===id);
@@ -126,7 +127,7 @@
     const available=(data?.apps||[]).filter(a=>a.exists!==false);
     const pinned=available.filter(a=>!a.builtin);
     const used=new Set();
-    ['edge','claude','vscode','explorer'].forEach((id,i)=>{
+    (mac?['terminal','notes','calc','finder']:['edge','claude','vscode','explorer']).forEach((id,i)=>{
       const app=(i===3?null:pinned[i])||available.find(a=>a.id===id&&!used.has(id));
       if(app){
         used.add(app.id);

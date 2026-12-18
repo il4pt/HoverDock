@@ -4,6 +4,11 @@
       "app",
       "dmg"
     ],
-    "resources": {}
+    "resources": {},
+    "macOS": {
+      "minimumSystemVersion": "13.3",
+      "signingIdentity": "-",
+      "entitlements": "Entitlements.plist"
+    }
   }
 }

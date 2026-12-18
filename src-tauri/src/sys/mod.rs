@@ -2,6 +2,8 @@
 pub mod win;
 #[cfg(windows)]
 pub use win::*;
+#[cfg(target_os = "macos")]
+pub mod mac;
 #[cfg(not(windows))]
 mod unix;
 #[cfg(not(windows))]

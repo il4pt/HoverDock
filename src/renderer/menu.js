@@ -40,6 +40,16 @@ const GROUPS = {
 if (hd.platform !== 'win32') {
   for (const g of Object.values(GROUPS)) g.pages = g.pages.filter((p) => !['performance', 'taskbar', 'clips'].includes(p));
   document.documentElement.classList.add('not-win', 'os-' + hd.platform);
+  // These settings drive Windows-only code.
+  const unused = ['micWatch', 'followDisplay', 'dropPocket', 'mouseWheelKey', 'nativeCompact', 'gameEco', 'autoUpdate', 'focusProgress'];
+  if (hd.platform !== 'darwin') unused.push('capsIndicator', 'btWatch', 'powerAlerts');
+  for (const k of unused) document.querySelectorAll(`[data-key="${k}"]`).forEach((i) => {
+    const row = i.closest('.set'), box = row.parentElement;
+    row.remove();
+    if (!box.children.length) box.remove();
+  });
+  for (const id of ['gpuOn', 'gpuRestartRow']) { const n = document.getElementById(id); (n.closest('.set') || n).remove(); n.hidden = true; document.body.append(n); }
+  for (const id of ['opTrim', 'opStartup']) { const n = document.getElementById(id); if (id === 'opStartup') n.previousElementSibling.hidden = true; n.hidden = true; }
 }
 const groupOf = (p) => Object.keys(GROUPS).find((g) => GROUPS[g].pages.includes(p)) || 'home';
 const lastPage = {};
@@ -267,7 +277,7 @@ function fillFocusCfg() {
 $('#openTaskmgr').onclick = () => hd.openApp('taskmgr');
 hd.onStats((s) => {
   const d = Math.floor(s.uptime / 86400), h = Math.floor((s.uptime % 86400) / 3600), m = Math.floor((s.uptime % 3600) / 60);
-  $('#sysUptime').textContent = `PC up for ${d ? d + 'd ' : ''}${h}h ${m}m`;
+  $('#sysUptime').textContent = `${hd.platform === 'darwin' ? 'Mac' : 'PC'} up for ${d ? d + 'd ' : ''}${h}h ${m}m`;
 });
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -395,7 +405,8 @@ $('#pwAuto').onchange = (e) => hd.powerAuto(e.target.checked);
 $('#pwDefault').onclick = () => hd.powerApply('default');
 $('#pwRefresh').onclick = () => { pwFanApps = null; hd.powerRefresh(); };
 
-const keysHtml = (acc) => (acc ? acc.split('+').map((k) => `<kbd>${esc(k)}</kbd>`).join('') : '<em>no shortcut</em>');
+const MAC_KEYS = hd.platform === 'darwin' ? { Ctrl: '⌃', Alt: '⌥', Shift: '⇧', Super: '⌘' } : {};
+const keysHtml = (acc) => (acc ? acc.split('+').map((k) => `<kbd>${esc(MAC_KEYS[k] || k)}</kbd>`).join('') : '<em>no shortcut</em>');
 const fmtDur = (s) => { s = Math.round(s || 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const fmtMB = (b) => (b >= 1073741824 ? (b / 1073741824).toFixed(2) + ' GB' : (b / 1048576).toFixed(1) + ' MB');
 let recState = null, recTimer = null, clipList = [], micsLoaded = false;
@@ -599,11 +610,11 @@ function renderVoice(v) {
   $('#vcOn').checked = !!v.enabled;
   $('#vcSpeak').checked = !!v.speak;
   $('#vcConvo').checked = !!v.conversation;
-  const opts = [...(v.catVoices || []), { id: 'windows', name: 'Windows' }];
+  const opts = [...(v.catVoices || []), { id: 'windows', name: hd.platform === 'darwin' ? 'macOS' : 'Windows' }];
   $('#vcVoice').innerHTML = opts.map((o) => `<button data-v="${o.id}" class="${(v.catVoice || 'sweet') === o.id ? 'on' : ''}">${esc(o.name)}</button>`).join('');
   $$('#vcVoice button').forEach((b) => (b.onclick = () => hd.voiceSettings({ catVoice: b.dataset.v }).then((r) => { renderVoice(r); hearVoice(); })));
-  $('#vcVoiceTxt').textContent = v.catVoice === 'windows' ? 'A voice installed on this PC, pitched up a little'
-    : v.aiVoice === false ? 'Groq has no voice of its own, so a Windows voice is used'
+  $('#vcVoiceTxt').textContent = v.catVoice === 'windows' ? `A voice installed on this ${hd.platform === 'darwin' ? 'Mac' : 'PC'}, pitched up a little`
+    : v.aiVoice === false ? `Groq has no voice of its own, so a ${hd.platform === 'darwin' ? 'macOS' : 'Windows'} voice is used`
     : 'Made by your AI, so it sounds natural in any language';
   $('#navVoice').textContent = v.ready ? '' : 'Set up';
   const box = $('#vcProviders');
@@ -1120,8 +1131,8 @@ function renderPerf(st) {
   const perf = s.performance || 'auto';
   $$('#perfSeg button').forEach((b) => b.classList.toggle('on', b.dataset.v === perf));
   $('#perfTxt').textContent = perf === 'light' ? 'No blur or decorative motion. Easiest on the processor and graphics card'
-    : perf === 'smooth' ? 'Every effect on, even on a modest PC'
-    : rt.lite ? `Auto: Light on this PC${rt.lowEnd ? ' (4 cores or less, or under 8 GB of memory)' : rt.softwareRendering ? ' (drawing without the graphics card)' : ''}` : 'Auto: Smooth on this PC';
+    : perf === 'smooth' ? 'Every effect on, even on a modest computer'
+    : rt.lite ? `Auto: Light on this computer${rt.lowEnd ? ' (4 cores or less, or under 8 GB of memory)' : rt.softwareRendering ? ' (drawing without the graphics card)' : ''}` : 'Auto: Smooth on this computer';
   $('#gpuOn').checked = !rt.softwareRendering;
   $('#gpuTxt').textContent = rt.gpuSafe && rt.softwareRendering ? 'Turned off after the graphics driver crashed. Switch it on to try again.' : 'Turn off if your PC freezes or flickers with HoverDock. Takes effect after a restart.';
 }
@@ -1211,9 +1222,9 @@ $('#opQuick').onclick = async () => {
   if (opBusy) return;
   opBusy = true;
   $('#opQuick').disabled = true;
-  opSay('Tuning up…', 'Clearing junk, freeing memory and refreshing DNS.');
+  opSay('Tuning up…', hd.platform === 'win32' ? 'Clearing junk, freeing memory and refreshing DNS.' : 'Clearing junk and refreshing DNS.');
   const r = await hd.optQuick();
-  opSay('All done', `Freed ${fmtBytes(r.freedDisk)} of disk space and ${fmtBytes(r.freedMem)} of memory.`);
+  opSay('All done', `Freed ${fmtBytes(r.freedDisk)} of disk space${hd.platform === 'win32' ? ` and ${fmtBytes(r.freedMem)} of memory` : ''}.`);
   $('#opQuick').disabled = false;
   opBusy = false;
   opScan();

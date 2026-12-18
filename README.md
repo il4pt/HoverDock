@@ -88,7 +88,9 @@ Look under `src-tauri/target/release/bundle/nsis/`. Both npm commands generate t
 
 **Updates** are disabled in source builds by default. The optional Cargo feature `upstream-updates` targets the original HoverDock feed in Windows release builds. Leave it off for forks.
 
-**Other platforms** have experimental build configurations for macOS and Linux. Windows-specific features include Window Pocket, taskbar integration and recording. Only Windows x64 was checked for this source package.
+**macOS** has its own [build and usage notes](MACOS.md).
+
+**Linux** has an experimental build configuration. Windows-specific features include Window Pocket, taskbar integration and recording. Only Windows x64 was checked for this source package.
 
 ## Tests
 

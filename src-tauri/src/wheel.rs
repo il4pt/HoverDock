@@ -38,6 +38,10 @@ fn show(core: &Core) -> tauri::Result<()> {
     {
         *FOREGROUND.lock() = crate::desktop::foreground();
     }
+    #[cfg(target_os = "macos")]
+    {
+        *FOREGROUND.lock() = crate::sys::mac::foreground();
+    }
     let w = if let Some(w) = app.get_webview_window("wheel") {
         if w.is_visible()? {
             wins::memory_target(&w, true);
@@ -91,7 +95,7 @@ fn show(core: &Core) -> tauri::Result<()> {
 pub fn action(core: &Arc<Core>, a: &Value) -> Result<Value, String> {
     let id = a.as_str().unwrap_or("");
     if id == "state" {
-        return Ok(json!({"awake":core.setting_b("keepAwake"),"windows":cfg!(windows)}));
+        return Ok(json!({"awake":core.setting_b("keepAwake"),"windows":cfg!(any(windows, target_os = "macos"))}));
     }
     if id == "awake" {
         let on = !core.setting_b("keepAwake");
@@ -110,7 +114,10 @@ pub fn action(core: &Arc<Core>, a: &Value) -> Result<Value, String> {
         "clipboard" | "focus" | "music" | "launcher" | "shelf" => {
             core.toggle_island(json!({"tab":id,"force":true}))
         }
-        "shot" if cfg!(windows) => {
+        #[cfg(target_os = "macos")]
+        "shot" => crate::sys::mac::screenshot(),
+        #[cfg(windows)]
+        "shot" => {
             open::that("ms-screenclip:").map_err(|e| e.to_string())?;
         }
         _ => return Err("Unavailable action".into()),

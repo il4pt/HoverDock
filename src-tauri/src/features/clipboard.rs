@@ -144,13 +144,22 @@ fn seq() -> u32 {
     unsafe { windows::Win32::System::DataExchange::GetClipboardSequenceNumber() }
 }
 
-#[cfg(not(windows))]
+#[cfg(target_os = "macos")]
+fn seq() -> u32 {
+    crate::sys::mac::clipboard_seq()
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
 fn seq() -> u32 {
     0
 }
 
 fn poll(core: &Core, cb: &mut arboard::Clipboard) {
     if PAUSED.load(Ordering::SeqCst) || !core.setting_b("clipboardHistory") {
+        return;
+    }
+    #[cfg(target_os = "macos")]
+    if crate::sys::mac::clipboard_private() {
         return;
     }
     let text = cb.get_text().unwrap_or_default();
@@ -248,7 +257,7 @@ pub fn start(core: &Arc<Core>) {
         while RUNNING.load(Ordering::SeqCst) {
             std::thread::sleep(std::time::Duration::from_millis(700));
             let s = seq();
-            if cfg!(windows) && s == last_seq {
+            if cfg!(any(windows, target_os = "macos")) && s == last_seq {
                 continue;
             }
             last_seq = s;

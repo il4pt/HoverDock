@@ -107,6 +107,9 @@ fn on_battery() -> bool {
             return s.ACLineStatus == 0;
         }
     }
+    #[cfg(target_os = "macos")]
+    return crate::sys::mac::power().is_some_and(|(_, ac)| !ac);
+    #[cfg(not(target_os = "macos"))]
     false
 }
 

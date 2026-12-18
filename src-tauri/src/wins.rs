@@ -15,6 +15,22 @@ pub struct Rect {
     pub h: f64,
 }
 
+static ISLAND: parking_lot::Mutex<Rect> = parking_lot::Mutex::new(Rect { x: 0.0, y: 0.0, w: 0.0, h: 0.0 });
+
+/// Last position given to the island, in points.
+#[cfg(target_os = "macos")]
+pub fn island_rect() -> Rect {
+    *ISLAND.lock()
+}
+
+/// Top edge for the island. Below the camera housing on notched MacBooks.
+fn top(b: Rect) -> f64 {
+    #[cfg(target_os = "macos")]
+    return b.y + crate::sys::mac::top_inset();
+    #[cfg(not(target_os = "macos"))]
+    b.y
+}
+
 pub fn primary(app: &tauri::AppHandle) -> (Rect, f64) {
     #[cfg(windows)] let active=crate::desktop::monitor(app);
     #[cfg(not(windows))] let active=None;
@@ -31,6 +47,11 @@ pub fn show_inactive(w: &WebviewWindow) {
     if w.is_visible().unwrap_or(false) {
         return;
     }
+    #[cfg(target_os = "macos")]
+    if w.label() != "menu" {
+        crate::sys::mac::elevate(w, over_fullscreen(w), true);
+        return;
+    }
     let refocus = matches!(w.label(), "island" | "menu");
     if refocus {
         let _ = w.set_focusable(false);
@@ -38,6 +59,18 @@ pub fn show_inactive(w: &WebviewWindow) {
     let _ = w.show();
     if refocus {
         let _ = w.set_focusable(true);
+    }
+}
+
+#[cfg(target_os = "macos")]
+fn over_fullscreen(w: &WebviewWindow) -> bool {
+    use std::sync::Arc;
+    let Some(core) = w.app_handle().try_state::<Arc<Core>>() else { return false };
+    let open = core.win.lock().panel_open;
+    match w.label() {
+        "wheel" => true,
+        "island" | "hotzone" => open || core.setting("hideInFullscreen").as_bool() == Some(false),
+        _ => false,
     }
 }
 
@@ -51,7 +84,9 @@ pub fn raise_top(w: &WebviewWindow) {
             }
         }
     }
-    #[cfg(not(windows))]
+    #[cfg(target_os = "macos")]
+    crate::sys::mac::elevate(w, over_fullscreen(w), false);
+    #[cfg(not(any(windows, target_os = "macos")))]
     {
         let _ = w.set_always_on_top(true);
     }
@@ -73,8 +108,12 @@ pub(crate) fn overlay(app: &tauri::AppHandle, label: &str, page: &str, r: Rect, 
         .focusable(focusable)
         .visible_on_all_workspaces(true)
         .position(r.x, r.y)
+        .accept_first_mouse(true)
         .inner_size(r.w, r.h);
-    b.build()
+    let w = b.build()?;
+    #[cfg(target_os = "macos")]
+    raise_top(&w);
+    Ok(w)
 }
 
 pub fn island_place(core: &Core) -> (Rect, f64) {
@@ -83,7 +122,9 @@ pub fn island_place(core: &Core) -> (Rect, f64) {
     let off = core.setting_f("notchOffset", 0.0);
     let want = b.x + b.w / 2.0 + off - w / 2.0;
     let x = want.min(b.x + b.w - w).max(b.x).round();
-    (Rect { x, y: b.y, w, h: ISLAND_H }, (want - x).round())
+    let r = Rect { x, y: top(b), w, h: ISLAND_H };
+    *ISLAND.lock() = r;
+    (r, (want - x).round())
 }
 
 pub fn place_island(core: &Core) {
@@ -124,8 +165,10 @@ pub fn create_all(core: &Arc<Core>) {
         let mut last = (0.0, 0.0, 0.0, 0.0);
         loop {
             std::thread::sleep(Duration::from_secs(3));
+            #[cfg(target_os = "macos")]
+            crate::sys::mac::refresh_inset(&c.app);
             let (b, _) = primary(&c.app);
-            let now = (b.x, b.y, b.w, b.h);
+            let now = (b.x, top(b), b.w, b.h);
             if now != last {
                 last = now;
                 place_island(&c);
@@ -155,7 +198,7 @@ pub fn place_hotzone(core: &Core) {
     let x = (ix + r["x"].as_f64().unwrap_or(0.0)).round();
     let w = r["w"].as_f64().unwrap_or(80.0).round().max(20.0);
     let h = r["h"].as_f64().unwrap_or(16.0).round().max(8.0);
-    let _ = hot.set_position(LogicalPosition::new(x, b.y));
+    let _ = hot.set_position(LogicalPosition::new(x, top(b)));
     let _ = hot.set_size(LogicalSize::new(w, h));
     if !hot.is_visible().unwrap_or(false) {
         show_inactive(&hot);
@@ -174,6 +217,8 @@ pub fn refresh_island(core: &Core) {
         } else if !hide && !vis {
             show_inactive(&w);
         }
+        #[cfg(target_os = "macos")]
+        raise_top(&w);
     }
     place_hotzone(core);
 }
@@ -201,9 +246,13 @@ pub fn menu_window(app: &tauri::AppHandle) -> Option<WebviewWindow> {
     if let Some(w) = app.get_webview_window("menu") {
         return Some(w);
     }
-    WebviewWindowBuilder::new(app, "menu", WebviewUrl::App("renderer/menu.html".into()))
-        .title("HoverDock 4.0")
-        .decorations(false)
+    let b = WebviewWindowBuilder::new(app, "menu", WebviewUrl::App("renderer/menu.html".into())).title("HoverDock 4.0");
+    // Native window buttons and corners, drawn over the page.
+    #[cfg(target_os = "macos")]
+    let b = b.title_bar_style(tauri::TitleBarStyle::Overlay).hidden_title(true).traffic_light_position(LogicalPosition::new(22.0, 26.0));
+    #[cfg(not(target_os = "macos"))]
+    let b = b.decorations(false);
+    b
         .inner_size(1120.0, 740.0)
         .min_inner_size(940.0, 600.0)
         .center()

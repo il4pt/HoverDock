@@ -32,9 +32,56 @@ html.lite .dot span, html.lite .s-glow { box-shadow: none !important; }
   T.event.listen('state', (e) => applyLite(e.payload));
 
   const win = T.webviewWindow.getCurrentWebviewWindow();
+
+  const MAC = /Mac/.test(navigator.userAgent);
+  if (MAC) {
+    document.documentElement.classList.add('os-darwin');
+    // WebKit has no -webkit-app-region, so the header areas start a window drag here.
+    document.addEventListener('mousedown', (e) => {
+      if (e.button !== 0 || !e.target.closest || win.label !== 'menu') return;
+      const zone = e.target.closest('.shell-head, .rail-top, body[data-single="1"] .subnav');
+      if (!zone || e.target.closest('button, input, label, select, a')) return;
+      const nav = e.target.closest('.subnav');
+      if (nav && nav !== zone) return;
+      e.preventDefault();
+      win.startDragging().catch(() => {});
+    });
+    const WORDS = [
+      [/Whatever is playing in Spotify, or in any app that uses the Windows media controls\./, 'Whatever is playing in Spotify or Apple Music.'],
+      [/It is encrypted and stored only on this PC\./, 'It is stored only on this Mac, in a file only your account can read.'],
+      [/free up memory and choose what starts with your PC\. Nothing here needs administrator rights, and files that are in use are always skipped\./, 'and refresh DNS. Nothing here needs administrator rights. Temporary files from the last 7 days are kept.'],
+      [/Clear out junk,/, 'Clear out junk'],
+      [/Removes temporary files and crash reports, frees memory and refreshes DNS\./, 'Removes temporary files older than 7 days and refreshes DNS.'],
+      [/ from any app on Windows\./, ' from any app.'],
+      [/Start with Windows/, 'Start at login'],
+      [/Windows Task Manager/, 'Activity Monitor'],
+      [/Caps Lock \/ Num Lock/, 'Caps Lock'], [/when you press them/, 'when you press it'],
+      [/Command \(cmd\)/, 'Command (shell)'],
+      [/Stop the PC/, 'Stop the Mac'], [/\b(this|your|the) PC\b/g, '$1 Mac'],
+      [/Ctrl \+ Alt/g, 'Control + Option'], [/Ctrl\+K/, 'Command+K'], [/Ctrl K/, '⌘K']
+    ];
+    const KEYS = { Ctrl: '⌃', Alt: '⌥', Shift: '⇧', Super: '⌘' };
+    const translate = (t) => WORDS.reduce((s, [a, b]) => s.replace(a, b), t);
+    // Runs once on the page's own markup, before any user content is loaded into it.
+    window.addEventListener('DOMContentLoaded', () => {
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) {
+        const n = walk.currentNode;
+        if (n.parentElement.closest('script, style, textarea')) continue;
+        if (n.parentElement.tagName === 'KBD' && KEYS[n.data]) { n.data = KEYS[n.data]; continue; }
+        const next = translate(n.data);
+        if (next !== n.data) n.data = next;
+      }
+      for (const el of document.querySelectorAll('[title], [placeholder]')) {
+        for (const k of ['title', 'placeholder']) if (el.hasAttribute(k)) el.setAttribute(k, translate(el.getAttribute(k)).replace('Control + Option+K', '⌃⌥K').replace('Ctrl+Alt+K', '⌃⌥K'));
+      }
+    });
+  }
+  // macOS reports drag positions in points, other systems in pixels.
+  const dragRatio = () => (/Mac/.test(navigator.userAgent) ? 1 : window.devicePixelRatio || 1);
   let dragTarget = null;
   const fire = (type, x, y, paths) => {
-    const ratio = window.devicePixelRatio || 1;
+    const ratio = dragRatio();
     const el = document.elementFromPoint(x / ratio, y / ratio) || document.body;
     const files = (paths || []).map((p) => ({ path: p, name: p.split(/[\\/]/).pop() }));
     const dt = { types: ['Files'], files, dropEffect: 'copy', effectAllowed: 'all', getData: () => '', setData() {} };
@@ -49,7 +96,7 @@ html.lite .dot span, html.lite .s-glow { box-shadow: none !important; }
     const p = e.payload, pos = p.position || { x: 0, y: 0 };
     if (p.type === 'enter') { dragTarget = fire('dragenter', pos.x, pos.y, p.paths); fire('dragover', pos.x, pos.y, p.paths); }
     else if (p.type === 'over') {
-      const ratio = window.devicePixelRatio || 1;
+      const ratio = dragRatio();
       const el = document.elementFromPoint(pos.x / ratio, pos.y / ratio);
       if (el !== dragTarget) { if (dragTarget) dragTarget.dispatchEvent(Object.assign(new Event('dragleave', { bubbles: true }), {})); dragTarget = fire('dragenter', pos.x, pos.y, []); }
       fire('dragover', pos.x, pos.y, []);
@@ -94,6 +141,7 @@ html.lite .dot span, html.lite .s-glow { box-shadow: none !important; }
     onToggle: on('island:toggle'),
     onCollapse: on('island:collapse'),
     onCursor: on('island:cursor'),
+    onPointer: on('island:pointer'),
     onNx: on('island:nx'),
     islandOffset: send('island:offset'),
     onNotify: on('notify'),

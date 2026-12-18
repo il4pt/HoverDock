@@ -18,6 +18,9 @@ impl Gpu {
 }
 
 pub fn window_titles() -> HashMap<u32, String> {
+    #[cfg(target_os = "macos")]
+    return super::mac::apps();
+    #[cfg(not(target_os = "macos"))]
     HashMap::new()
 }
 
@@ -51,18 +54,19 @@ pub fn activate(needles: &[String]) -> String {
 }
 
 fn mac_player() -> Option<String> {
-    let out = osa("tell application \"System Events\" to get name of every process whose background only is false")?;
-    let names: Vec<String> = out.split(',').map(|s| s.trim().to_string()).collect();
-    ["Spotify", "Music"].iter().find(|a| names.iter().any(|n| n == *a)).map(|s| s.to_string())
+    #[cfg(target_os = "macos")]
+    return super::mac::player();
+    #[cfg(not(target_os = "macos"))]
+    None
 }
 
 fn now_playing() -> (Value, String) {
     if cfg!(target_os = "macos") {
         let Some(app) = mac_player() else { return (json!({ "has": false }), String::new()) };
-        let artwork = if app == "Spotify" { " & \"|\" & artwork url of current track" } else { "" };
-        let script = format!("tell application \"{app}\"\nif player state is stopped then return \"stopped\"\nreturn (player state as text) & \"|\" & name of current track & \"|\" & artist of current track & \"|\" & album of current track & \"|\" & (player position as text) & \"|\" & ((duration of current track) as text){artwork}\nend tell");
+        let artwork = if app == "Spotify" { " & sep & artwork url of current track" } else { "" };
+        let script = format!("set sep to character id 31\ntell application \"{app}\"\nif player state is stopped then return \"stopped\"\nreturn (player state as text) & sep & name of current track & sep & artist of current track & sep & album of current track & sep & (player position as text) & sep & ((duration of current track) as text){artwork}\nend tell");
         let Some(out) = osa(&script) else { return (json!({ "has": false }), String::new()) };
-        let p: Vec<&str> = out.trim().split('|').collect();
+        let p: Vec<&str> = out.trim_end_matches('\n').split('\u{1f}').collect();
         if p.first() == Some(&"stopped") || p.len() < 6 {
             return (json!({ "has": false }), String::new());
         }
@@ -118,12 +122,14 @@ mod fetch {
 }
 
 fn get_volume() -> Option<(f64, bool)> {
-    if cfg!(target_os = "macos") {
-        let out = osa("set s to get volume settings\nreturn (output volume of s as text) & \"|\" & (output muted of s as text)")?;
-        let mut it = out.trim().split('|');
-        let v: f64 = it.next()?.parse().ok()?;
-        return Some((v, it.next() == Some("true")));
-    }
+    #[cfg(target_os = "macos")]
+    return super::mac::volume();
+    #[cfg(not(target_os = "macos"))]
+    linux_volume()
+}
+
+#[cfg(not(target_os = "macos"))]
+fn linux_volume() -> Option<(f64, bool)> {
     if which("pactl") {
         if let Some((0, v, _)) = run("pactl", &["get-sink-volume", "@DEFAULT_SINK@"], 3) {
             let pct = v.split('%').next().and_then(|s| s.rsplit(|c: char| !c.is_ascii_digit()).next()).and_then(|n| n.parse::<f64>().ok());
@@ -144,6 +150,10 @@ fn get_volume() -> Option<(f64, bool)> {
 
 pub fn set_volume(v: f64) {
     std::thread::spawn(move || {
+        #[cfg(target_os = "macos")]
+        if super::mac::set_volume(v) {
+            return;
+        }
         let pct = (v * 100.0).round() as i64;
         if cfg!(target_os = "macos") {
             osa(&format!("set volume output volume {pct}"));
@@ -156,6 +166,10 @@ pub fn set_volume(v: f64) {
 
 pub fn toggle_mute() {
     std::thread::spawn(|| {
+        #[cfg(target_os = "macos")]
+        if super::mac::toggle_mute() {
+            return;
+        }
         if cfg!(target_os = "macos") {
             osa("set volume output muted not (output muted of (get volume settings))");
             return;
@@ -265,6 +279,12 @@ pub fn paste() {
     first(&[("xdotool", &["key", "--clearmodifiers", "ctrl+v"]), ("wtype", &["-M", "ctrl", "v", "-m", "ctrl"]), ("ydotool", &["key", "29:1", "47:1", "47:0", "29:0"])]);
 }
 
-pub fn file_icon_png(_p: &std::path::Path) -> Option<Vec<u8>> {
-    None
+pub fn file_icon_png(p: &std::path::Path) -> Option<Vec<u8>> {
+    #[cfg(target_os = "macos")]
+    return super::mac::file_icon_png(p);
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = p;
+        None
+    }
 }
