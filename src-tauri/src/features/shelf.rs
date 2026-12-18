@@ -177,6 +177,8 @@ pub fn start_drag(core: &Arc<Core>, label: &str, files: Vec<PathBuf>) {
     let _ = core.app.run_on_main_thread(move || {
         use tauri::Manager;
         if let Some(w) = app.get_webview_window(&label) {
+            #[cfg(target_os = "linux")]
+            let Ok(w) = w.gtk_window() else { return };
             let _ = drag::start_drag(&w, drag::DragItem::Files(files), drag::Image::Raw(icon), |_, _| {}, drag::Options::default());
         }
     });
