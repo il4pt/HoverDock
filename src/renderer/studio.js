@@ -43,7 +43,7 @@
     for(const [name,items] of grouped){
       const label=document.createElement('small');label.textContent=name;list.append(label);
       for(const t of items){
-      const b=button(t.messages[0]?.content.slice(0,54)||'New chat',()=>{active=t;draw()});
+      const b=button(t.messages[0]?.content.slice(0,54)||window.t('New chat'),()=>{active=t;draw()});
       b.classList.toggle('chosen',active===t);
       const sub=document.createElement('small');sub.textContent=providers[t.provider]+(job?.thread===t?' · Working':t.error?' · Check reply':'');
       const name=document.createElement('span');name.textContent=b.textContent;b.replaceChildren(name,sub);list.append(b);

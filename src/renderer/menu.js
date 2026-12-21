@@ -41,7 +41,7 @@ if (hd.platform !== 'win32') {
   for (const g of Object.values(GROUPS)) g.pages = g.pages.filter((p) => !['performance', 'taskbar', 'clips'].includes(p));
   document.documentElement.classList.add('not-win', 'os-' + hd.platform);
   // These settings drive Windows-only code.
-  const unused = ['micWatch', 'followDisplay', 'dropPocket', 'mouseWheelKey', 'nativeCompact', 'gameEco', 'autoUpdate', 'focusProgress'];
+  const unused = ['micWatch', 'followDisplay', 'dropPocket', 'mouseWheelKey', 'nativeCompact', 'gameEco', 'autoUpdate', 'focusProgress', 'brightnessHud'];
   if (hd.platform !== 'darwin') unused.push('capsIndicator', 'btWatch', 'powerAlerts');
   for (const k of unused) document.querySelectorAll(`[data-key="${k}"]`).forEach((i) => {
     const row = i.closest('.set'), box = row.parentElement;
@@ -98,11 +98,11 @@ function showGroup(g) {
   for (const [id,{button,block,children}] of groups) {
     const group = GROUPS[id];
     const active = id === g;
-    const match = group.title.toLowerCase().includes(query);
+    const match = (group.title + ' ' + t(group.title)).toLowerCase().includes(query);
     let found = false;
     for (const name of group.pages) {
       const link = pageButtons.get(name);
-      link.hidden = !match && !link.dataset.title.toLowerCase().includes(query);
+      link.hidden = !match && !(link.dataset.title + ' ' + t(link.dataset.title)).toLowerCase().includes(query);
       link.classList.toggle('active',name === page);
       if (!link.hidden) found = true;
     }
@@ -233,6 +233,7 @@ hd.onNotify((n) => {
   log.querySelector('.empty')?.remove();
   const row = document.createElement('div');
   row.className = 'log-item';
+  row.toggleAttribute('data-raw', !!n.raw);
   row.innerHTML = '<i></i><b></b><span></span><time></time>';
   row.querySelector('i').className = n.kind;
   row.querySelector('b').textContent = n.title;
@@ -573,28 +574,7 @@ $('#rcSys').onchange = (e) => recSet({ systemAudio: e.target.checked });
 $('#rcCursor').onchange = (e) => recSet({ cursor: e.target.checked });
 $('#rcMic').onchange = (e) => recSet({ mic: e.target.value });
 
-const KEY_NAMES = { ' ': 'Space', ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left', ArrowRight: 'Right', '+': 'Plus' };
-$$('.hotkey').forEach((btn) => (btn.onclick = () => {
-  btn.classList.add('listening');
-  btn.innerHTML = 'Press keys…';
-  const onKey = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (['Control', 'Alt', 'Shift', 'Meta'].includes(e.key)) return;
-    window.removeEventListener('keydown', onKey, true);
-    btn.classList.remove('listening');
-    if (e.key === 'Escape') return renderRec(recState);
-    if (e.key === 'Backspace' || e.key === 'Delete') return recSet({ [btn.dataset.key]: '' });
-    const mods = [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', e.metaKey && 'Super'].filter(Boolean);
-    let key = KEY_NAMES[e.key] || (e.key.length === 1 ? e.key.toUpperCase() : e.key);
-    if (/^F\d{1,2}$/.test(e.code)) key = e.code;
-    else if (/^Key[A-Z]$/.test(e.code)) key = e.code.slice(3);
-    else if (/^Digit\d$/.test(e.code)) key = e.code.slice(5);
-    if (!mods.length && !/^F\d{1,2}$/.test(key)) { renderRec(recState); return alert('Use a modifier like Alt or Ctrl, or an F key.'); }
-    recSet({ [btn.dataset.key]: [...mods, key].join('+') });
-  };
-  window.addEventListener('keydown', onKey, true);
-}));
+$$('.hotkey[data-key]').forEach((btn) => (btn.onclick = () => captureKeys(btn, () => renderRec(recState), (keys) => recSet({ [btn.dataset.key]: keys }))));
 hd.rec().then(renderRec);
 hd.onRec(renderRec);
 hd.recClips().then(renderClips);
@@ -678,29 +658,10 @@ async function hearVoice() {
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
 }
-$$('[data-vkey]').forEach((btn) => (btn.onclick = () => {
-  btn.classList.add('listening');
-  btn.innerHTML = 'Press keys…';
-  const onKey = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (['Control', 'Alt', 'Shift', 'Meta'].includes(e.key)) return;
-    window.removeEventListener('keydown', onKey, true);
-    btn.classList.remove('listening');
-    if (e.key === 'Escape') return renderVoice(vcState);
-    const mods = [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', e.metaKey && 'Super'].filter(Boolean);
-    let key = e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toUpperCase() : e.key;
-    if (/^F\d{1,2}$/.test(e.code)) key = e.code;
-    else if (/^Key[A-Z]$/.test(e.code)) key = e.code.slice(3);
-    else if (/^Digit\d$/.test(e.code)) key = e.code.slice(5);
-    if (!mods.length && !/^F\d{1,2}$/.test(key)) { renderVoice(vcState); return alert('Use a modifier like Ctrl or Alt, or an F key.'); }
-    hd.voiceSettings({ [btn.dataset.vkey]: [...mods, key].join('+') }).then((r) => {
-      renderVoice(r);
-      if (r.failedHotkeys && r.failedHotkeys.length) alert(`${r.failedHotkeys.join(', ')} is already used by another app. Pick a different shortcut.`);
-    });
-  };
-  window.addEventListener('keydown', onKey, true);
-}));
+$$('.hotkey[data-vkey]').forEach((btn) => (btn.onclick = () => captureKeys(btn, () => renderVoice(vcState), (keys) => hd.voiceSettings({ [btn.dataset.vkey]: keys }).then((r) => {
+  renderVoice(r);
+  if (r.failedHotkeys && r.failedHotkeys.length) alert(`${r.failedHotkeys.join(', ')} is already used by another app. Pick a different shortcut.`);
+}))));
 
 
 function renderUpdate(u) {
@@ -715,13 +676,17 @@ function renderUpdate(u) {
     ready: `Version ${u.available && u.available.version} is ready to install`,
     error: `Could not check for updates: ${u.error}`
   }[u.status] || '';
-  $('#updTxt').textContent = txt;
+  // The Store updates packaged copies, so there is nothing to check here.
+  const store = !!state.runtime?.packaged;
+  $('#updCheck').hidden = store;
+  $('[data-key="autoUpdate"]')?.closest('.set').toggleAttribute('hidden', store);
+  $('#updTxt').textContent = store ? 'Microsoft Store keeps this version up to date' : txt;
   $('#updBar').classList.toggle('show', u.status === 'downloading');
   $('#updBar i').style.width = (u.progress || 0) + '%';
   $('#updInstall').hidden = u.status !== 'ready';
   $('#updCheck').disabled = u.status === 'checking' || u.status === 'downloading';
 }
-hd.update().then(renderUpdate);
+Promise.all([hd.update(), hd.getState()]).then(([u, s]) => { state.runtime ??= s?.runtime; renderUpdate(u); });
 hd.onUpdate(renderUpdate);
 $('#updCheck').onclick = () => hd.updateCheck().then(renderUpdate);
 $('#updInstall').onclick = () => hd.updateInstall();
@@ -777,7 +742,13 @@ async function renderNotify() {
     body.innerHTML = `<p>HoverDock can add its hooks to Claude Code for you. Your existing hooks are kept and a backup is made.</p>
       <div class="hook-status" id="hookStatus"><i></i><span>Checking…</span></div>
       <div class="row"><button class="btn primary" id="hookInstall">Enable</button><button class="btn ghost" id="hookRemove">Disable</button></div>
+      <div class="hook-extra">
+        <label class="chk"><input type="checkbox" class="sw" id="hookApproval"> <span>Answer permission requests in the island<small>Read the command, then allow or deny it. Without an answer in one minute, Claude Code asks in the terminal.</small></span></label>
+        <label class="chk"><input type="checkbox" class="sw" id="hookLimits"> <span>Show my Claude limits<small>Runs in front of your status line and keeps it as it is. Needs a Pro or Max plan.</small></span></label>
+      </div>
       <small class="muted" id="hookPath"></small>`;
+    $('#hookApproval').onchange = async (e) => loadHooks(await hd.claudeApproval(e.target.checked));
+    $('#hookLimits').onchange = async (e) => loadHooks(await hd.claudeLimits(e.target.checked));
     $('#hookInstall').onclick = async () => { await loadHooks(await hd.claudeInstallHooks()); loadHooks();  };
     $('#hookRemove').onclick = async () => { await loadHooks(await hd.claudeRemoveHooks()); loadHooks(); };
     loadHooks();
@@ -808,10 +779,13 @@ async function loadHooks(r) {
   if (!$('#hookStatus')) return;
   r = r || (await hd.claudeHooks());
   const st = $('#hookStatus');
+  if (!st) return;
   st.classList.toggle('on', !!r.installed);
   st.querySelector('span').textContent = r.error ? r.error : r.installed ? 'Enabled. The notch tells you when Claude Code is done or needs you' : 'Not enabled';
   $('#hookInstall').disabled = !!r.installed;
   $('#hookRemove').disabled = !r.installed;
+  $('#hookApproval').checked = !!r.approval;
+  $('#hookLimits').checked = !!r.limits;
   if (r.path) $('#hookPath').textContent = 'Writes hooks to ' + r.path + ' (a backup is kept next to it).';
 }
 
@@ -925,10 +899,13 @@ function fillSettings() {
     const v = state.settings[el.dataset.key];
     if (el.type === 'checkbox') el.checked = !!v;
     else el.value = v ?? '';
+    if (el.type === 'range') paintRange(el);
   });
   $$('[data-seg]').forEach((seg) => seg.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === state.settings[seg.dataset.seg])));
   const w = state.settings.weather || {};
+  window.Extras?.settings(state.settings);
   $('#wxOn').checked = !!w.enabled;
+  $('#wxCur').toggleAttribute('data-raw', !!w.name);
   $('#wxCur').textContent = w.name ? w.name : 'Not set yet';
   $$('#wxUnit button').forEach((b) => b.classList.toggle('on', b.dataset.v === (w.unit || 'c')));
 }
@@ -1347,3 +1324,30 @@ function renderTabPick(st) {
 }
 hd.onState(renderTabPick);
 hd.getState().then(renderTabPick);
+
+/* Settings: links to each section, the visible one is marked */
+(() => {
+  const nav = $('#setNav'), scroller = $('.shell main') || $('main');
+  const heads = $$('.page[data-page="settings"] .sec-t');
+  const links = heads.map((head) => {
+    const b = document.createElement('button');
+    b.textContent = head.firstChild.data.trim();
+    b.onclick = () => scroller.scrollBy({ top: head.getBoundingClientRect().top - nav.getBoundingClientRect().bottom - 14, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    nav.append(b);
+    return b;
+  });
+  const mark = () => {
+    if (!nav.offsetParent) return;
+    const line = nav.getBoundingClientRect().bottom + 40;
+    const shown = heads.map((h, i) => (h.offsetParent ? i : -1)).filter((i) => i >= 0);
+    links.forEach((b, i) => (b.hidden = !shown.includes(i)));
+    const end = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4;
+    const at = end ? shown[shown.length - 1] : shown.filter((i) => heads[i].getBoundingClientRect().top <= line).pop() ?? shown[0];
+    links.forEach((b, i) => {
+      if (b.classList.toggle('on', i === at)) nav.scrollLeft = b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2;
+    });
+  };
+  scroller.addEventListener('scroll', mark, { passive: true });
+  new ResizeObserver(mark).observe(nav);
+  mark();
+})();

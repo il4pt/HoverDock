@@ -5,7 +5,7 @@ const panel = $('#panel');
 let state = { commands: [], settings: {} };
 
 const ui = {
-  open: false, voice: null, toast: null, drop: false, hud: null, rec: null, agent: null, focus: null, music: null,
+  open: false, voice: null, toast: null, drop: false, hud: null, asks: [], rec: null, agent: null, focus: null, music: null,
   hovering: false, passing: false, view: ''
 };
 let toastTimer = null, hudTimer = null, hoverTimer = null, passTimer = null;
@@ -46,6 +46,10 @@ const tabSetup = new Map([
   ['launcher', () => Modules.launcher($('#launchBox'), { compact: true, onLaunch: () => setTimeout(collapse, 250) })]
 ]);
 Modules.weather($('#homeWeather'), { compact: true });
+let ocrKeys = '';
+const readKeys = (list) => { if (Array.isArray(list)) ocrKeys = list.find((k) => k.id === 'ocr')?.keys || ''; };
+hd.keys().then(readKeys);
+hd.onKeys(readKeys);
 const palette = Modules.palette($('#paletteBox'), {
   state: () => state,
   actions: () => [
@@ -58,6 +62,8 @@ const palette = Modules.palette($('#paletteBox'), {
     { icon: 'record', title: ui.rec ? 'Stop recording' : 'Start screen recording', sub: 'Screen + sound', run: () => hd.recRecord() },
     { icon: 'film', title: 'Open clips', sub: 'Opens HoverDock', run: () => hd.openMenu('clips') },
     { icon: 'fan', title: 'Fan & power profiles', sub: 'Opens HoverDock', run: () => hd.openMenu('performance') },
+    ...(hd.platform === 'win32' ? [{ icon: 'text', title: 'Copy text from the screen', sub: ocrKeys, run: () => { collapse(); hd.ocrStart(); } }] : []),
+    { icon: 'play', title: 'Open the prompter', sub: 'Scrolls your text under the camera', run: () => { collapse(); hd.prompterOpen(); } },
     { icon: 'palette', title: 'Change theme', sub: 'Opens HoverDock', run: () => hd.openMenu('theme') },
     { icon: 'settings', title: 'Settings', sub: 'Opens HoverDock', run: () => hd.openMenu('settings') }
   ],
@@ -109,7 +115,7 @@ function setInteractive(on) {
 }
 function overIsland(x, y) {
   const r = island.getBoundingClientRect();
-  const pad = ui.open || ui.toast ? 0 : 14;
+  const pad = ui.open || ui.toast || ui.asks.length ? 0 : 14;
   return x >= r.left - pad && x <= r.right + pad && y <= r.bottom + pad;
 }
 let lastMove = null;
@@ -119,7 +125,7 @@ function pointerAt(x, y) {
   lastMove = { x, t: now };
   if (moving) return;
   let over = overIsland(x, y);
-  if (over && !ui.hovering && !ui.open && speed > 1.6 && y < 30) {
+  if (over && !ui.hovering && !ui.open && !ui.asks.length && speed > 1.6 && y < 30) {
     passBy();
     over = false;
   }
@@ -164,7 +170,7 @@ hd.onHz((m) => {
 
 let moving = false, moveStart = null;
 island.addEventListener('mousedown', (e) => {
-  if (ui.open || e.button !== 0 || e.target.closest('button')) return;
+  if (ui.open || e.button !== 0 || e.target.closest('button, .v-ask')) return;
   moveStart = { x: e.screenX, off: state.settings.notchOffset || 0, moved: false };
 });
 window.addEventListener('mousemove', (e) => {
@@ -188,13 +194,14 @@ window.addEventListener('mouseup', () => {
   setTimeout(() => (moveStart = null), 0);
 });
 
-const DIMS = { assist:[238,32], voice: [470, 96], agent: [300, 30], idle: [56, 12], live: [210, 28], peek: [400, 70], focus: [230, 30], rec: [150, 28], key: [200, 40], vol: [260, 40], drop: [460, 110], toast: [460, 104] };
+const DIMS = { assist:[238,32], voice: [470, 96], ask: [540, 210], agent: [300, 30], idle: [56, 12], live: [210, 28], peek: [400, 70], focus: [230, 30], rec: [150, 28], key: [200, 40], vol: [260, 40], drop: [460, 110], toast: [460, 104] };
 function currentView() {
   if (ui.open) return 'open';
+  if (ui.asks.length) return 'ask';
   if (ui.voice) return 'voice';
   if (ui.toast) return 'toast';
   if (ui.drop) return 'drop';
-  if (ui.hud) return ui.hud.kind === 'volume' ? 'vol' : 'key';
+  if (ui.hud) return ['volume', 'brightness'].includes(ui.hud.kind) ? 'vol' : 'key';
   if (ui.rec) return 'rec';
   if (ui.agent) return 'agent';
   if (ui.assist) return 'assist';
@@ -213,9 +220,9 @@ function render() {
   ui.view = view;
   island.classList.toggle('hovering', ui.hovering);
   if (view !== prev) {
-    island.classList.remove('assist','agent', 'voice', 'idle', 'live', 'peek', 'focus', 'rec', 'key', 'vol', 'drop', 'toast', 'open', 'closing');
+    island.classList.remove('ask','assist','agent', 'voice', 'idle', 'live', 'peek', 'focus', 'rec', 'key', 'vol', 'drop', 'toast', 'open', 'closing');
     island.classList.add(view);
-    if (prev === 'open' || prev === 'toast' || prev === 'peek' || prev === 'drop' || prev === 'voice') island.classList.add('closing');
+    if (prev === 'open' || prev === 'ask' || prev === 'toast' || prev === 'peek' || prev === 'drop' || prev === 'voice') island.classList.add('closing');
   }
   island.style.height = view === 'open' ? panelHeight() + 'px' : '';
   clearTimeout(settleTimer);
@@ -295,7 +302,7 @@ let trimTimer = null;
 island.addEventListener('click', (e) => {
   if (ui.open) return;
   if (moveStart && moveStart.suppressClick) return;
-  if (e.target.closest('.peek-ctrl, .toast-acts')) return;
+  if (e.target.closest('.peek-ctrl, .toast-acts, .v-ask')) return;
   e.stopPropagation();
   if (ui.view === 'assist') { open('assistant'); return; }
   if (ui.view === 'rec') { hd.recRecord(); return; }
@@ -306,7 +313,7 @@ island.addEventListener('click', (e) => {
   open(v === 'live' || v === 'peek' ? 'music' : v === 'focus' ? 'focus' : v === 'drop' ? 'shelf' : undefined);
 });
 island.addEventListener('wheel', (e) => {
-  if (ui.open) return;
+  if (ui.open || ui.view === 'ask') return;
   const cur = (volume && volume.v) ?? 50;
   hd.setVolume(Math.max(0, Math.min(100, cur + (e.deltaY < 0 ? 4 : -4))) / 100);
 }, { passive: true });
@@ -491,7 +498,8 @@ function updateBadge() {
   $('#ihChips').innerHTML = chips.join('');
 }
 
-const KIND = { ok: 'started', done: 'done', busy: 'running', error: 'error', attention: 'needs you' };
+const KIND = { message: '', upcoming: 'starts soon', ok: 'started', done: 'done', busy: 'running', error: 'error', attention: 'needs you' };
+const KIND_ICON = { message: 'bell', upcoming: 'calendar', ok: 'play', done: 'check', busy: 'refresh', error: 'info', attention: 'bell' };
 function actionButtons(container, n) {
   container.innerHTML = '';
   (n.actions || []).forEach((a, i) => {
@@ -518,8 +526,10 @@ function actionButtons(container, n) {
 }
 hd.onNotify((n) => showNotify(n));
 function showNotify(n) {
-  $('#noticeTitle').textContent = `${n.title} · ${KIND[n.kind] || ''}`;
+  $('#noticeTitle').textContent = [n.title, KIND[n.kind]].filter(Boolean).join(' · ');
   $('#noticeText').textContent = n.text;
+  // Text from other apps and people is shown as it is.
+  for (const id of ['#toastTitle', '#toastText', '#noticeTitle', '#noticeText']) $(id).toggleAttribute('data-raw', !!n.raw);
   actionButtons($('#noticeActs'), n);
   if (!n.actions || !n.actions.length) {
     const ok = document.createElement('button');
@@ -537,6 +547,8 @@ function showNotify(n) {
     $('#toastKind').textContent = KIND[n.kind] || '';
     $('#toastText').textContent = n.text;
     $('#toastSt').className = 'st ' + n.kind;
+    $('#toastIc').className = 'v-tile k-' + n.kind;
+    $('#toastIc').innerHTML = Icon(KIND_ICON[n.kind] || 'bell');
     actionButtons($('#toastActs'), n);
     island.classList.toggle('with-acts', !!(n.actions && n.actions.length));
     island.classList.toggle('attention', n.kind === 'attention');
@@ -556,11 +568,12 @@ island.addEventListener('mouseleave', () => {
 
 let volume = null;
 hd.onHud((h) => {
-  if (h.kind === 'volume') {
-    $('#volIc').innerHTML = Icon(h.muted || h.v === 0 ? 'mute' : 'volume');
+  if (h.kind === 'volume' || h.kind === 'brightness') {
+    $('#volIc').innerHTML = Icon(h.kind === 'brightness' ? 'sun' : h.muted || h.v === 0 ? 'mute' : 'volume');
+    document.querySelector('.v-vol').classList.toggle('bright', h.kind === 'brightness');
     $('#volFill').style.width = (h.muted ? 0 : h.v) + '%';
     $('#volPct').textContent = h.muted ? '—' : h.v;
-    document.querySelector('.v-vol').classList.toggle('muted', h.muted);
+    document.querySelector('.v-vol').classList.toggle('muted', !!h.muted);
   } else {
     $('#keyCap').textContent = h.kind === 'caps' ? 'A' : '1';
     $('#keyName').textContent = h.kind === 'caps' ? 'Caps Lock' : 'Num Lock';
@@ -816,6 +829,63 @@ function renderActivity(a) {
     $('#agCode').textContent = '';
   }
 }
+
+/* Claude Code permission requests */
+let askShown = '';
+function renderAsks(list) {
+  const before = ui.asks.length;
+  ui.asks = Array.isArray(list) ? list : [];
+  const a = ui.asks[0];
+  $('#askBar').hidden = !a;
+  if (a) {
+    $('#askTitle').textContent = 'Claude Code wants to use ' + a.tool;
+    $('#askMeta').textContent = a.project;
+    $('#askIc').innerHTML = Icon(/^(Bash|PowerShell)$/.test(a.tool) ? 'terminal' : /Edit|Write/.test(a.tool) ? 'edit' : /^Web/.test(a.tool) ? 'globe' : 'claude');
+    $('#askMeta').title = a.cwd;
+    $('#askDetail').textContent = a.detail;
+    $('#askCount').textContent = ui.asks.length > 1 ? `1 of ${ui.asks.length}` : '';
+    if (a.id !== askShown) {
+      askShown = a.id;
+      $('#askDetail').scrollTop = 0;
+      $('#askHint').textContent = '';
+      // A click meant for something else must not answer a new question.
+      const buttons = document.querySelectorAll('.ask-acts button');
+      buttons.forEach((b) => (b.disabled = true));
+      setTimeout(() => { if (askShown === a.id) lockUnread(); }, 500);
+    }
+  } else askShown = '';
+  if (ui.asks.length > before) sound('chime', true);
+  refit();
+  render();
+}
+/** Allow stays off until a long request has been scrolled to its end. */
+function lockUnread() {
+  const d = $('#askDetail');
+  const read = d.scrollTop + d.clientHeight >= d.scrollHeight - 4;
+  document.querySelectorAll('.ask-acts button').forEach((b) => (b.disabled = false));
+  if (!read && askShown !== lockUnread.done) { $('#askAllow').disabled = true; $('#askHint').textContent = 'Scroll to the end first'; }
+  else { lockUnread.done = askShown; $('#askHint').textContent = ''; }
+}
+$('#askDetail').addEventListener('scroll', () => { if (!$('#askDeny').disabled) lockUnread(); });
+for (const [id, answer] of Object.entries({ askAllow: 'allow', askDeny: 'deny', askTerminal: '' })) {
+  $('#' + id).addEventListener('click', (e) => {
+    e.stopPropagation();
+    const a = ui.asks[0];
+    if (!a || a.id !== askShown) return;
+    hd.approvalAnswer({ id: a.id, answer });
+    renderAsks(ui.asks.slice(1));
+  });
+}
+$('#askBar').addEventListener('click', (e) => { e.stopPropagation(); collapse(); });
+hd.onApprovals(renderAsks);
+hd.approvals().then(renderAsks);
+
+function renderQuota(q) {
+  $('#ihQuota').innerHTML = Quota.rings(q);
+}
+hd.onQuota(renderQuota);
+hd.quota().then(renderQuota);
+
 function esc(s) { return String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
 hd.onActivity(renderActivity);
 hd.activity().then(renderActivity);

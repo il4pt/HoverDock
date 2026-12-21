@@ -13,6 +13,7 @@ Press **+** at the end of the tab row. Add or remove tabs, change their order an
 | Ctrl + Alt + Space | Toggle the island |
 | Ctrl + Alt + Q | Open the quick wheel |
 | Ctrl + Alt + K | Open the command palette |
+| Alt + Shift + T | Copy text from the screen (Windows) |
 | / in Launcher | Search apps and links |
 | Ctrl + N in Assistant | Start a chat |
 | Esc | Go back or close |
@@ -37,6 +38,38 @@ Choose a provider before sending the first message. Start a new chat to change p
 - **Review** lets you inspect suggested edits. Attach a UTF-8 file up to 24 KB, describe the change, then choose **Keep** or **Discard** for each part. **Copy patch** copies selected changes for one file. Review the patch before applying it yourself.
 
 These views depend on the format of the model’s reply. Other responses appear as text or code. Saving chats on this PC is optional and unencrypted. Read [Security and privacy](../SECURITY.md) before attaching files.
+
+## Claude Code and AI limits
+
+Under **AI & Developer**, enable the Claude Code hooks, then turn on **Answer permission requests in the island**. The notch shows the tool and the full command or change. **Allow** stays off until you have scrolled to the end of a long request. Without an answer in one minute, Claude Code asks in the terminal as usual. Requests that are too long to show, questions and plans always go to the terminal.
+
+**Show my Claude limits** reads the limits Claude Code gives to its status line. Your own status line keeps working. Codex limits come from its local session files.
+
+## Calendars
+
+Open **Workspace → Workspaces → Live calendars** and paste a secret iCal link. Google Calendar has it under Settings, your calendar, *Secret address in iCal format*. In Outlook, publish the calendar under Shared calendars and copy the ICS link. HoverDock refreshes it in the background and reminds you five minutes before an event. **Join** appears when the event has a meeting link.
+
+## App notifications
+
+**Settings → App notifications** shows Windows notifications in the notch. Windows asks for access once. **Mute app** hides one app. You can also hide the message text.
+
+## Prompter and text from the screen
+
+Write your text under **Workspaces → Prompter** and open it. Space plays and pauses, the arrow keys change the speed. It is hidden from screen sharing unless you turn that off.
+
+Press Alt + Shift + T, drag over an area and Windows copies the text in it. **Translate** in the notification uses the AI key from **Voice**.
+
+## Backup
+
+**Settings → Backup** exports your settings, commands, tasks and pinned apps to one file. API keys, calendar links and clipboard history are not included. Importing replaces the current settings and restarts the app.
+
+## Change a shortcut
+
+Open **Settings → Shortcuts**, click a shortcut and press the new keys. Backspace removes it and Esc cancels. HoverDock warns when another app already uses the keys, or when they also type a character on your keyboard (AltGr counts as Ctrl + Alt). Clips and Voice have their own shortcuts on their pages.
+
+## Language
+
+HoverDock follows the system language. Choose English, German, Spanish, French, Russian or Turkish under **Settings → General**.
 
 ## Recording
 

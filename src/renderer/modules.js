@@ -40,22 +40,29 @@
     { label: 'High', color: '#fb7185' }
   ];
 
+  // Quick-add words work in English and in the interface language.
+  const words = (list, own) => [...list, ...own.map((w) => t(w).replace(/^!/, '').toLowerCase())];
+  const QUICK = {
+    high: words(['high', 'h', '3'], ['!high']), medium: words(['medium', 'med', 'm', '2'], ['!medium']), low: words(['low', 'l', '1'], ['!low']),
+    today: words(['today', 'tod'], ['today']), tomorrow: words(['tomorrow', 'tmr', 'tom'], ['tomorrow']), week: words(['next week'], ['next week'])
+  };
+
   function parseQuick(text) {
     let title = ' ' + text + ' ';
     let priority = 0, due = null;
-    const pm = title.match(/\s!(high|h|3|medium|med|m|2|low|l|1)\s/i);
+    const pm = title.match(new RegExp(`\\s!(${[...QUICK.high, ...QUICK.medium, ...QUICK.low].join('|')})\\s`, 'i'));
     if (pm) {
       const v = pm[1].toLowerCase();
-      priority = /^(high|h|3)$/.test(v) ? 3 : /^(medium|med|m|2)$/.test(v) ? 2 : 1;
+      priority = QUICK.high.includes(v) ? 3 : QUICK.medium.includes(v) ? 2 : 1;
       title = title.replace(pm[0], ' ');
     }
     const wd = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-    const dm = title.match(/\s(today|tod|tomorrow|tmr|tom|next week|(mon|tue|wed|thu|fri|sat|sun)[a-z]*|\d{4}-\d{2}-\d{2})\s/i);
+    const dm = title.match(new RegExp(`\\s(${[...QUICK.today, ...QUICK.tomorrow, ...QUICK.week].join('|')}|(mon|tue|wed|thu|fri|sat|sun)[a-z]*|\\d{4}-\\d{2}-\\d{2})\\s`, 'i'));
     if (dm) {
       const v = dm[1].toLowerCase();
-      if (/^(today|tod)$/.test(v)) due = today();
-      else if (/^(tomorrow|tmr|tom)$/.test(v)) due = ymd(addDays(new Date(), 1));
-      else if (v === 'next week') due = ymd(addDays(new Date(), 7));
+      if (QUICK.today.includes(v)) due = today();
+      else if (QUICK.tomorrow.includes(v)) due = ymd(addDays(new Date(), 1));
+      else if (QUICK.week.includes(v)) due = ymd(addDays(new Date(), 7));
       else if (/^\d{4}-\d{2}-\d{2}$/.test(v)) due = v;
       else {
         const target = wd.indexOf(v.slice(0, 3));
@@ -550,7 +557,7 @@
         const row = h(`
           <div class="cb-item ${it.pinned ? 'pinned' : ''} t-${it.type}" style="--i:${Math.min(i, 12)}">
             <div class="cb-ic">${it.type === 'image' ? `<img src="${it.thumb}" alt="">` : Icon(it.type === 'link' ? 'link' : 'text')}</div>
-            <div class="cb-txt">${it.type === 'image' ? `<b>Image</b><span>${it.w} × ${it.h}</span>` : `<b>${esc(it.text.slice(0, 400))}</b>`}<small>${ago(it.at)}${it.pinned ? ' · pinned' : ''}</small></div>
+            <div class="cb-txt">${it.type === 'image' ? `<b>Image</b><span>${it.w} × ${it.h}</span>` : `<b data-raw>${esc(it.text.slice(0, 400))}</b>`}<small>${ago(it.at)}${it.pinned ? ' · pinned' : ''}</small></div>
             <div class="cb-acts">
               <button data-a="pin" title="${it.pinned ? 'Unpin' : 'Pin'}" class="${it.pinned ? 'on' : ''}">${Icon('pin')}</button>
               <button data-a="del" title="Delete">${Icon('x')}</button>
@@ -1009,7 +1016,7 @@
     function items(q) {
       const out = [];
       const state = opts.state();
-      const add = (group, icon, title, sub, run, extra = 0, image = null) => out.push({ group, icon, title, sub, run, extra, image });
+      const add = (group, icon, title, sub, run, extra = 0, image = null, alt = '') => out.push({ group, icon, title, sub, run, extra, image, alt });
       const raw = q.trim();
       const ql = raw.toLowerCase();
       const c = raw && calc(raw);
@@ -1017,7 +1024,7 @@
       const cv = raw && convert(raw);
       if (cv) add('Convert', 'move', cv, raw + ' · Enter copies the result', () => navigator.clipboard.writeText(cv), 1000);
 
-      for (const a of opts.actions()) add('Actions', a.icon, a.title, a.sub || '', a.run);
+      for (const a of opts.actions()) add('Actions', a.icon, t(a.title), t(a.sub || ''), a.run, 0, null, a.title);
       for (const cm of state.commands) add('Commands', cm.icon, cm.name, cm.cmd, () => hd.run(cm.id));
       for (const a of sources.apps) add('Apps', a.glyph || 'app', a.name, 'Open app', () => hd.appLaunch(a.id), 0, a.icon);
       for (const t of sources.tasks.filter((x) => x.status !== 'done')) add('Tasks', 'flag', t.title, t.due ? 'Due ' + dueLabel(t.due) : 'Open task', () => opts.openTab('tasks'));
@@ -1025,7 +1032,7 @@
 
       let scored;
       if (!ql) scored = out.filter((x) => ['Actions', 'Commands'].includes(x.group)).map((x) => ({ ...x, s: 0 }));
-      else scored = out.map((x) => ({ ...x, s: x.extra >= 1000 ? 1000 : Math.max(score(x.title, ql), score(x.sub || '', ql) - 30) })).filter((x) => x.s >= 0).sort((a, b) => b.s - a.s);
+      else scored = out.map((x) => ({ ...x, s: x.extra >= 1000 ? 1000 : Math.max(score(x.title, ql), x.alt ? score(x.alt, ql) : -1, score(x.sub || '', ql) - 30) })).filter((x) => x.s >= 0).sort((a, b) => b.s - a.s);
       scored = scored.slice(0, 40);
       if (raw) {
         const quick = parseQuick(raw);
@@ -1042,7 +1049,7 @@
       let group = '';
       results.forEach((r, i) => {
         if (r.group !== group) { group = r.group; list.appendChild(h(`<div class="pl-group">${esc(group)}</div>`)); }
-        const row = h(`<button class="pl-item ${i === sel ? 'sel' : ''}" data-i="${i}"><span class="pl-ic">${r.image ? `<img src="${esc(r.image)}" alt="">` : Icon(r.icon)}</span><span class="pl-t"><b>${esc(r.title)}</b><small>${esc(r.sub || '')}</small></span><kbd>↵</kbd></button>`);
+        const row = h(`<button class="pl-item ${i === sel ? 'sel' : ''}" data-i="${i}"><span class="pl-ic">${r.image ? `<img src="${esc(r.image)}" alt="">` : Icon(r.icon)}</span><span class="pl-t"><b${['Actions', 'Create'].includes(r.group) ? '' : ' data-raw'}>${esc(r.title)}</b><small${r.group === 'Commands' ? ' data-raw' : ''}>${esc(r.sub || '')}</small></span><kbd>↵</kbd></button>`);
         row.addEventListener('mousemove', () => { if (sel !== i) { sel = i; mark(); } });
         row.addEventListener('click', (e) => { e.stopPropagation(); exec(i); });
         list.appendChild(row);

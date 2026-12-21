@@ -1,16 +1,24 @@
 pub mod activity;
+pub mod approval;
+pub mod backup;
+pub mod calendar;
 pub mod claude;
 pub mod clipboard;
+pub mod keys;
 pub mod launcher;
+pub mod ocr;
 pub mod optimize;
 pub mod power;
 pub mod productivity;
+pub mod prompter;
+pub mod quota;
 pub mod recorder;
 pub mod shelf;
 pub mod shell;
 pub mod siteicon;
 pub mod theme;
 pub mod tidy;
+pub mod toasts;
 pub mod updater;
 pub mod voice;
 pub mod wallpaper;
@@ -24,8 +32,11 @@ use std::sync::Arc;
 macro_rules! each {
     ($f:ident, $c:expr) => {
         activity::$f($c);
+        approval::$f($c);
+        backup::$f($c);
         claude::$f($c);
         clipboard::$f($c);
+        keys::$f($c);
         launcher::$f($c);
         optimize::$f($c);
         power::$f($c);
@@ -37,6 +48,11 @@ macro_rules! each {
         tidy::$f($c);
         updater::$f($c);
         voice::$f($c);
+        calendar::$f($c);
+        ocr::$f($c);
+        prompter::$f($c);
+        quota::$f($c);
+        toasts::$f($c);
         wallpaper::$f($c);
         weather::$f($c);
         whatsnew::$f($c);
@@ -114,18 +130,8 @@ pub fn migrate(core: &Arc<Core>) {
 }
 
 pub fn shortcut(core: &Arc<Core>, sc: &tauri_plugin_global_shortcut::Shortcut) {
-    use tauri_plugin_global_shortcut::{Code, Modifiers};
     if !voice::on_shortcut(core, sc) && !recorder::on_shortcut(core, sc) {
-        let alt = sc.mods.contains(Modifiers::ALT);
-        if alt && sc.key == Code::KeyQ {
-            crate::wheel::toggle(core);
-        } else if alt && sc.key == Code::Space {
-            core.toggle_island(Value::Null);
-        } else if alt && sc.key == Code::KeyK {
-            core.toggle_island(serde_json::json!({ "palette": true }));
-        } else if alt && sc.key == Code::KeyV {
-            core.toggle_island(serde_json::json!({ "tab": "clipboard" }));
-        }
+        keys::on_shortcut(core, sc);
     }
 }
 
@@ -133,10 +139,34 @@ pub async fn dispatch(core: &Arc<Core>, ch: &str, args: &[Value], label: &str) -
     if let Some(r) = activity::handle(core, ch, args, label).await {
         return r;
     }
+    if let Some(r) = approval::handle(core, ch, args, label).await {
+        return r;
+    }
+    if let Some(r) = backup::handle(core, ch, args, label).await {
+        return r;
+    }
+    if let Some(r) = calendar::handle(core, ch, args, label).await {
+        return r;
+    }
+    if let Some(r) = ocr::handle(core, ch, args, label).await {
+        return r;
+    }
+    if let Some(r) = prompter::handle(core, ch, args, label).await {
+        return r;
+    }
+    if let Some(r) = quota::handle(core, ch, args, label).await {
+        return r;
+    }
+    if let Some(r) = toasts::handle(core, ch, args, label).await {
+        return r;
+    }
     if let Some(r) = claude::handle(core, ch, args, label).await {
         return r;
     }
     if let Some(r) = clipboard::handle(core, ch, args, label).await {
+        return r;
+    }
+    if let Some(r) = keys::handle(core, ch, args, label).await {
         return r;
     }
     if let Some(r) = launcher::handle(core, ch, args, label).await {

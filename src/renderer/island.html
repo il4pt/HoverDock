@@ -5,11 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: asset: http://asset.localhost; media-src 'self' data: asset: http://asset.localhost blob:">
 <link rel="icon" href="data:,">
 <script src="bridge.js"></script>
-<title>HoverDock 4.0 Island</title>
+<script src="i18n.js"></script>
+<title>HoverDock Island</title>
 <link rel="stylesheet" href="widgets.css">
 <link rel="stylesheet" href="modules.css">
 <link rel="stylesheet" href="island.css">
-<link rel="stylesheet" href="plus.css"><link rel="stylesheet" href="dock.css"><link rel="stylesheet" href="atmosphere.css"><link rel="stylesheet" href="studio.css"></head>
+<link rel="stylesheet" href="plus.css"><link rel="stylesheet" href="dock.css"><link rel="stylesheet" href="atmosphere.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="extras.css"><link rel="stylesheet" href="look.css"></head>
 <body>
 
   <div id="island" class="idle">
@@ -18,7 +19,7 @@
 
     <div class="v v-idlehover">
       <span class="ih-time" id="ihTime">--:--</span>
-      <div class="glance"><b id="glanceTask"></b><span id="glanceSky"></span></div><span class="ih-chips" id="ihChips"></span>
+      <div class="glance"><b id="glanceTask"></b><span id="glanceSky"></span></div><span class="ih-quota" id="ihQuota"></span><span class="ih-chips" id="ihChips"></span>
     </div>
 
     <div class="v v-live">
@@ -75,11 +76,18 @@
     </div>
 
     <div class="v v-toast">
+      <span class="v-tile" id="toastIc"></span>
       <div class="toast-txt">
         <div class="toast-title"><i class="st" id="toastSt"></i><b id="toastTitle">HoverDock</b><span id="toastKind"></span></div>
         <div class="toast-text" id="toastText"></div>
         <div class="toast-acts" id="toastActs"></div>
       </div>
+    </div>
+
+    <div class="v v-ask" role="alertdialog" aria-labelledby="askTitle" aria-describedby="askDetail">
+      <div class="ask-head"><span class="v-tile" id="askIc"></span><div><b id="askTitle"></b><span id="askMeta" data-raw></span></div><em id="askCount"></em></div>
+      <pre id="askDetail" tabindex="0"></pre>
+      <div class="ask-acts"><button class="primary" id="askAllow">Allow</button><button id="askDeny">Deny</button><button id="askTerminal">Answer in terminal</button><span id="askHint"></span></div>
     </div>
 
     <div class="panel" id="panel">
@@ -89,7 +97,7 @@
         <div class="tab-title" id="tabTitle">Home</div>
         <div class="tabs right">
           <button class="tab" id="micActive" title="Microphone in use" hidden></button><button class="tab" id="audioMuted" title="Unmute system audio" hidden></button><button class="tab" id="askNow" title="Assistant" aria-label="Assistant"></button>
-          <button class="tab" id="btnSearch" title="Command palette (Ctrl+Alt+K)"></button>
+          <button class="tab" id="btnSearch" title="Command palette"></button>
           <button class="tab" id="moreTools" title="More controls" aria-expanded="false" aria-controls="toolRow"></button>
           <button class="tab" id="btnClose" title="Close (Esc)"></button>
         </div>
@@ -99,7 +107,7 @@
           <button class="tab" id="quickWheel" title="Quick wheel - Tab" aria-label="Quick wheel"></button>
         <button class="tab" id="btnAwake" title="Keep awake"></button>
           <button class="tab" id="btnSound" title="Sounds on / off"></button>
-          <button class="tab" id="btnMenu" title="Open HoverDock 4.0"></button>
+          <button class="tab" id="btnMenu" title="Open HoverDock"></button>
 </div>
       <section id="tabEditor" aria-label="Edit tabs" hidden>
         <header><strong>Edit tabs</strong><span id="tabCount"></span>
@@ -107,6 +115,7 @@
         </header>
         <div id="widgetsPick"><b>Home widgets</b><select aria-label="Left widget"></select><select aria-label="Right widget"></select></div><div id="tabChoices"></div><div id="tabError" role="alert"></div>
       </section>
+      <button id="askBar" hidden><i class="st attention"></i><span>Claude Code needs your permission</span><b>Review</b></button>
       <div id="shelfReturn" hidden><button>Back</button><span>Files added to Shelf</span></div><div class="body">
         <div class="views">
           <section class="view" data-view="home">
@@ -197,6 +206,7 @@
   <script src="tabs.js"></script>
   <script src="theme.js"></script>
   <script src="widgets.js"></script>
+  <script src="extras.js"></script>
   <script src="modules.js"></script>
   <script src="voice-client.js"></script>
   <script src="plus.js"></script><script src="island.js"></script><script src="tab-editor.js"></script><script src="lyrics.js"></script><script src="studio.js"></script>

@@ -18,9 +18,7 @@ use serde_json::{json, Value};
 use std::sync::{Arc,atomic::Ordering};
 use tauri::Manager;
 
-// Control + Option on a Mac: Command + Option + Space and V already belong to Finder.
-const SHORTCUTS: [&str; 4] = ["Control+Alt+Space", "Control+Alt+K", "Control+Alt+V", "Control+Alt+Q"];
-use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
+use tauri_plugin_global_shortcut::ShortcutState;
 
 #[tauri::command]
 async fn hd(app: tauri::AppHandle, window: tauri::WebviewWindow, ch: String, args: Vec<Value>) -> Result<Value, String> {
@@ -41,8 +39,15 @@ pub fn run() {
         platform::apply_autostart(false);
         return;
     }
+    // Claude Code runs these often and waits for them, so they skip the app entirely.
+    if argv.iter().any(|a| a == features::approval::FLAG) {
+        return features::approval::client();
+    }
+    if argv.iter().any(|a| a == features::quota::FLAG) {
+        return features::quota::client();
+    }
     let event = Core::args_event(&argv);
-    let start_hidden = argv.iter().any(|a| a == "--hidden");
+    let start_hidden = argv.iter().any(|a| a == "--hidden") || platform::started_at_sign_in();
     let builder = tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(move |app, args, _cwd| {
             let core = app.state::<Arc<Core>>().inner().clone();
@@ -59,11 +64,10 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_global_shortcut::Builder::new().with_handler(|app, sc, ev| {
-            if ev.state() != ShortcutState::Pressed {
-                if sc.key==tauri_plugin_global_shortcut::Code::KeyQ { plus::RELEASE.store(true,Ordering::Relaxed); use tauri::Emitter; let _=app.emit_to("wheel","wheel:release",()); }
-                return;
-            }
             let core = app.state::<Arc<Core>>().inner().clone();
+            if ev.state() != ShortcutState::Pressed {
+                return features::keys::on_release(&core, sc);
+            }
             features::shortcut(&core, sc);
         }).build())
         .on_window_event(|w, e| {
@@ -94,10 +98,7 @@ pub fn run() {
             sys::mac::track_pointer(core.clone());
             tray::create(&core);
             core.apply_keep_awake();
-            let gs = app.global_shortcut();
-            for k in SHORTCUTS {
-                let _ = gs.register(k);
-            }
+            features::keys::register(&core);
             features::voice::register_hotkeys(&core);
             if !start_hidden {
                 core.show_menu(None);

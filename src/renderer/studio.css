@@ -37,7 +37,7 @@ html:root #island.idle.hovering{width:min(440px,95vw);height:112px;background:#1
 #panel #nextTask{font-size:12px;color:#c1d3dc;margin-top:12px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
 #panel .hero:has(.notice.show) :is(#nextTask,.hero-np){display:none}
 #panel .hero-np{margin-top:5px;font-size:11px}
-#panel #homeWeather.wx.compact .sky-face{min-height:145px;padding:18px}
+#panel #homeWeather.wx.compact .sky-face{min-height:max(145px,100%);padding:18px}
 #panel #homeWeather.wx.compact .sky-face[aria-expanded=true]{min-height:100px}
 #panel .sky-main span{max-width:145px}
 #panel .home-grid:has(.sky-face[aria-expanded=true]:not([hidden])) .hero{align-items:center}

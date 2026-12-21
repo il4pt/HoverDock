@@ -13,7 +13,7 @@ pub static HISTORY: Mutex<Vec<Value>> = Mutex::new(Vec::new());
 static STATUS: Mutex<Value> = Mutex::new(Value::Null);
 pub fn remember(n: &Value) {
     let mut h = HISTORY.lock();
-    h.insert(0,json!({"title":n["title"],"text":n["text"].as_str().unwrap_or("").chars().take(240).collect::<String>(),"at":n["at"],"kind":n["kind"]}));
+    h.insert(0,json!({"title":n["title"],"text":n["text"].as_str().unwrap_or("").chars().take(240).collect::<String>(),"at":n["at"],"kind":n["kind"],"raw":n["raw"]}));
     h.truncate(60)
 }
 
@@ -251,6 +251,11 @@ pub fn start(c: &Arc<Core>) {
                     .min_by_key(|e| e["at"].as_i64())
                     .cloned()
                     .unwrap_or(Value::Null);
+                if let Some(next) = crate::features::calendar::next() {
+                    if v["meeting"].is_null() || next["at"].as_i64() < v["meeting"]["at"].as_i64() {
+                        v["meeting"] = next;
+                    }
+                }
                 for e in events.iter().take(100) {
                     if let Some(at) = e["at"].as_i64() {
                         if (0..=300000).contains(&(at - now_ms()))

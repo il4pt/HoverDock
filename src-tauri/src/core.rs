@@ -50,6 +50,7 @@ impl Core {
     pub fn new(app: AppHandle) -> Arc<Core> {
         let data = config::data_dir();
         let _ = std::fs::create_dir_all(&data);
+        crate::features::backup::apply_pending(&data);
         let config_path = data.join("config.json");
         let had_config = config_path.exists();
         let cfg = config::load(&config_path);
@@ -94,7 +95,7 @@ impl Core {
         let mut v = self.config.lock().clone();
         let perf = v["settings"]["performance"].as_str().unwrap_or("auto").to_string();
         let lite = perf == "light" || (perf == "auto" && (self.runtime.low_end || self.runtime.software));
-        v["runtime"] = json!({ "lite": lite, "lowEnd": self.runtime.low_end, "softwareRendering": self.runtime.software, "gpuSafe": self.runtime.gpu_safe, "platform": platform() });
+        v["runtime"] = json!({ "lite": lite, "lowEnd": self.runtime.low_end, "softwareRendering": self.runtime.software, "gpuSafe": self.runtime.gpu_safe, "platform": platform(), "language": crate::platform::language(&v["settings"]), "packaged": crate::platform::package_alias().is_some() });
         v
     }
 
@@ -268,6 +269,8 @@ impl Core {
             }
             "claude-stop" => self.notify(json!({ "title": "Claude Code", "text": if folder.is_empty() { "Finished its task".to_string() } else { format!("Finished in {folder}") }, "kind": "done", "sound": "chime",
                 "actions": [{ "type": "activate", "label": "Open terminal", "needles": ["✳", folder, "claude"] }] })),
+            // The island is already asking the same question.
+            "claude-notify" if crate::features::approval::waiting() => {}
             "claude-notify" => self.notify(json!({ "title": "Claude Code", "text": if message.is_empty() { "Needs your attention".to_string() } else { message }, "kind": "attention", "sound": "chime", "sticky": true,
                 "actions": [{ "type": "activate", "label": "Open terminal", "needles": ["✳", folder, "claude"] }] })),
             _ => {}
@@ -358,6 +361,7 @@ pub async fn dispatch(core: &Arc<Core>, ch: &str, args: &[Value], label: &str) -
             core.save_config();
             crate::platform::apply_autostart(core.setting_b("autoStart"));
             core.apply_keep_awake();
+            if rest.get("language").is_some() { crate::tray::update(core); }
             if rest.get("focusProgress").is_some() { crate::features::productivity::refresh_progress(core); }
             if rest.get("weather").is_some() {
                 crate::features::weather::refresh(core);
@@ -544,6 +548,12 @@ async fn notify_action(core: &Arc<Core>, a: &Value) -> Value {
         "open-page" => {
             core.show_menu(Some(a["page"].as_str().unwrap_or("").to_string()));
             json!(true)
+        }
+        "open-app" | "mute-app" => json!(crate::features::toasts::action(core, a)),
+        "ocr-translate" => json!(crate::features::ocr::translate(core).await),
+        "join" => {
+            let u = a["url"].as_str().unwrap_or("");
+            json!(crate::features::calendar::joinable(u) && open::that_detached(u).is_ok())
         }
         "tidy-undo" => json!(crate::features::tidy::undo(core) > 0),
         "tidy-open" => {

@@ -644,14 +644,18 @@ fn to_shortcut(s: &str) -> String {
     }).collect::<Vec<_>>().join("+")
 }
 
-fn register_hotkeys(core: &Arc<Core>) -> Vec<String> {
+pub fn release_hotkeys(core: &Core) {
+    for (k, _) in REGISTERED.lock().drain(..) {
+        let _ = core.app.global_shortcut().unregister(k.as_str());
+    }
+}
+
+pub fn register_hotkeys(core: &Arc<Core>) -> Vec<String> {
     if !cfg!(windows) {
         return vec![];
     }
     let gs = core.app.global_shortcut();
-    for (k, _) in REGISTERED.lock().drain(..) {
-        let _ = gs.unregister(k.as_str());
-    }
+    release_hotkeys(core);
     let c = cfg(core);
     let mut failed = Vec::new();
     for (key, what) in [(c["hotkeyClip"].as_str().unwrap_or(""), "clip"), (c["hotkeyRecord"].as_str().unwrap_or(""), "record")] {
@@ -719,10 +723,7 @@ pub fn start(core: &Arc<Core>) {
 }
 
 pub fn stop(core: &Core) {
-    let gs = core.app.global_shortcut();
-    for (k, _) in REGISTERED.lock().drain(..) {
-        let _ = gs.unregister(k.as_str());
-    }
+    release_hotkeys(core);
     stop_engine();
     if let Some(s) = STORE.get() {
         s.flush();

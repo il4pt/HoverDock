@@ -19,6 +19,7 @@ pub fn default_settings() -> Value {
     json!({
         "autoStart": true, "openOnHover": false, "hoverPeek": true, "sounds": true, "volume": 0.6,
         "workDir": home, "showNowPlaying": true, "capsIndicator": true, "volumeHud": true,
+        "language": "auto", "shortcuts": {}, "brightnessHud": true, "toastMirror": false, "toastPreview": true, "toastMuted": [],
         "pillBadges": true, "notifyCommandDone": true, "clipboardHistory": true, "clipboardPersist": false, "cleanLinks": true,
         "wheelSize": 100, "wheelOpacity": 98, "wheelSpeed": 240, "wheelTab": true, "trayWheel": false, "focusProgress": true, "keepAwake": false, "hideInFullscreen": true, "powerAuto": false, "catPersona": "calm",
         "taskbar": { "on": false, "style": "island", "margin": 5, "radius": 0 },

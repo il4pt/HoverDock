@@ -244,7 +244,7 @@ text{font-family:"JetBrains Mono",Consolas,"Liberation Mono",monospace}
 <use href="#px" x="1005" y="133" fill="#48453d" class="pixel" style="animation-delay:1.02s"/>
 
 <text x="433" y="177" font-size="23" font-weight="700" fill="#292827">Your desktop, in reach.</text>
-<text x="433" y="204" font-size="15" fill="#605d54">Windows 10/11  ·  Rust + Tauri  ·  v4.0.8</text>
+<text x="433" y="204" font-size="15" fill="#605d54">Windows 10/11  ·  Rust + Tauri  ·  v4.1.0</text>
 <path d="M32 236H1068" stroke="#d7d2c4" stroke-width="2"/>
 <text x="32" y="267" font-size="17" fill="#605d54">~/il4pt/HoverDock $ features --list</text>
 <rect class="cursor" x="394" y="254" width="8" height="16" rx="1" fill="#48453d"/>

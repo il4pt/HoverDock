@@ -64,7 +64,8 @@
         }
         try {
           const u = new SpeechSynthesisUtterance(text);
-          u.lang = /[çğıöşüÇĞİÖŞÜ]/.test(text) ? 'tr-TR' : 'en-US';
+          const page = document.documentElement.lang;
+          u.lang = /[а-я]/i.test(text) ? 'ru-RU' : /[ğışĞİŞ]/.test(text) ? 'tr-TR' : page && page !== 'en' && page !== 'ru' ? page : 'en-US';
           const all = speechSynthesis.getVoices();
           const chosen = (v.voiceName && all.find((x) => x.name === v.voiceName)) || all.find((x) => x.lang.toLowerCase().startsWith(u.lang.slice(0, 2)));
           if (chosen) { u.voice = chosen; u.lang = chosen.lang; }

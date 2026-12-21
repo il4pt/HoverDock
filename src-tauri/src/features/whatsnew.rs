@@ -39,7 +39,7 @@ pub fn open(core: &Core) {
         return;
     }
     let _ = WebviewWindowBuilder::new(&core.app, "whatsnew", WebviewUrl::App("renderer/whatsnew.html".into()))
-        .title("What's new in HoverDock 4.0")
+        .title("What's new in HoverDock")
         .inner_size(560.0, 660.0)
         .center()
         .decorations(false)

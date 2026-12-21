@@ -252,8 +252,48 @@ fn run_cmd(mgr: &Manager, cmd: &str, arg: Option<f64>) {
     };
 }
 
+/// Windows reports the brightness of the built-in screen, whichever way it was changed.
+/// Computers without one never send a change.
+fn watch_brightness(core: &Arc<Core>) {
+    use windows::core::GUID;
+    use windows::Win32::Foundation::HANDLE;
+    use windows::Win32::System::Power::{PowerSettingRegisterNotification, DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS, POWERBROADCAST_SETTING};
+    const CURRENT_BRIGHTNESS: GUID = GUID::from_u128(0x8ffee2c6_2d01_46be_adb9_398addc5b4ff);
+    static CORE: once_cell::sync::OnceCell<Arc<Core>> = once_cell::sync::OnceCell::new();
+    static LAST: parking_lot::Mutex<Option<u32>> = parking_lot::Mutex::new(None);
+    unsafe extern "system" fn changed(_: *const core::ffi::c_void, kind: u32, data: *const core::ffi::c_void) -> u32 {
+        const PBT_POWERSETTINGCHANGE: u32 = 0x8013;
+        if kind != PBT_POWERSETTINGCHANGE || data.is_null() {
+            return 0;
+        }
+        let s = &*(data as *const POWERBROADCAST_SETTING);
+        if s.PowerSetting != CURRENT_BRIGHTNESS || s.DataLength < 4 {
+            return 0;
+        }
+        let v = (s.Data.as_ptr() as *const u32).read_unaligned().min(100);
+        // The first report is the current level, not a change.
+        let before = LAST.lock().replace(v);
+        if let (Some(core), Some(b)) = (CORE.get(), before) {
+            if b != v && core.setting("brightnessHud") != false {
+                core.broadcast("hud", json!({ "kind": "brightness", "v": v }));
+            }
+        }
+        0
+    }
+    if CORE.set(core.clone()).is_err() {
+        return;
+    }
+    // Both live as long as the app, because the subscription does too.
+    let params = Box::leak(Box::new(DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS { Callback: Some(changed), Context: std::ptr::null_mut() }));
+    let mut handle = std::ptr::null_mut();
+    unsafe {
+        let _ = PowerSettingRegisterNotification(&CURRENT_BRIGHTNESS, DEVICE_NOTIFY_CALLBACK, HANDLE(params as *mut _ as *mut _), &mut handle);
+    }
+}
+
 pub fn native_loop(core: Arc<Core>) {
     com();
+    watch_brightness(&core);
     let mgr = Manager::RequestAsync().ok().and_then(|o| o.join().ok());
     let mut vol_ep = endpoint();
     let mut last_key = String::new();

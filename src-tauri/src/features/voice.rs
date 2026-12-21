@@ -136,7 +136,7 @@ pub(crate) fn get_key(core: &Core, p: &str) -> String {
     String::from_utf8(raw).ok().filter(|s| s.chars().all(|c| !c.is_control())).unwrap_or_default()
 }
 
-fn set_key(p: &str, key: &str) {
+pub(crate) fn set_key(p: &str, key: &str) {
     let Some(s) = STORE.get() else { return };
     let stored = if key.is_empty() {
         Value::Null
@@ -732,7 +732,7 @@ async fn test_key(core: &Core, p: &str, key: &str) -> Value {
     }
 }
 
-fn to_shortcut(s: &str) -> String {
+pub(crate) fn to_shortcut(s: &str) -> String {
     s.split('+').map(|p| match p.trim().to_lowercase().as_str() {
         "ctrl" | "control" => "Control".to_string(),
         "cmd" | "command" | "meta" | "super" => "Super".to_string(),
@@ -743,11 +743,15 @@ fn to_shortcut(s: &str) -> String {
     }).collect::<Vec<_>>().join("+")
 }
 
+pub fn release_hotkeys(core: &Core) {
+    for (k, _) in REGISTERED.lock().drain(..) {
+        let _ = core.app.global_shortcut().unregister(k.as_str());
+    }
+}
+
 pub fn register_hotkeys(core: &Arc<Core>) -> Vec<String> {
     let gs = core.app.global_shortcut();
-    for (k, _) in REGISTERED.lock().drain(..) {
-        let _ = gs.unregister(k.as_str());
-    }
+    release_hotkeys(core);
     let c = cfg(core);
     let mut failed = Vec::new();
     if c["enabled"].as_bool() == Some(false) {
@@ -787,10 +791,7 @@ pub fn start(core: &Arc<Core>) {
 }
 
 pub fn stop(core: &Core) {
-    let gs = core.app.global_shortcut();
-    for (k, _) in REGISTERED.lock().drain(..) {
-        let _ = gs.unregister(k.as_str());
-    }
+    release_hotkeys(core);
     if let Some(s) = STORE.get() {
         s.flush();
     }
