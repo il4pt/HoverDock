@@ -1,4 +1,15 @@
-# HoverDock 4.0 (4.0.8) · Windows x64
+# HoverDock 4.1.0 · Windows x64
+
+## 4.1.0
+- **Dil:** Settings → General altında Otomatik ya da altı dilden birini (İngilizce, Almanca, İspanyolca, Fransızca, Rusça, Türkçe) seç. Otomatik, sistem dilini kullanır. Bu kılavuzdaki İngilizce menü adları Türkçe arayüzde çevrilmiş görünür.
+- **Claude Code izinleri:** Yapay zeka ve geliştirici sayfasında kancaları aç, sonra izin isteklerini adadan yanıtlamayı etkinleştir. Uzun isteklerde İzin ver düğmesi metnin sonuna kaydırınca açılır. Bir dakika yanıt vermezsen Claude Code terminalde sorar.
+- **Limit halkaları:** Claude ve Codex limitlerinin kalanı ana sayfada halka olarak görünür.
+- **Uygulama bildirimleri:** Ayarlar → Uygulama bildirimleri ile Windows bildirimlerini çentikte göster. Varsayılan olarak kapalıdır.
+- **Canlı takvimler:** Çalışma alanları sayfasına Google veya Outlook iCal bağlantısını yapıştır. Toplantıdan beş dakika önce Katıl düğmesiyle hatırlatır.
+- **Kısayollar:** Settings → Shortcuts altında bir kısayola tıkla ve yeni tuşlara bas. Backspace kaldırır, Esc vazgeçer. AltGr, Ctrl + Alt sayılır: Ctrl + Alt + Q açıkken Türkçe Q klavyede AltGr + Q ile @ yazılamaz. Böyle bir çakışmada HoverDock uyarır.
+- **Ekrandan metin:** Alt + Shift + T'ye bas ve alanı seç. Metin kopyalanır. Çevir düğmesi Ses sayfasındaki yapay zeka anahtarını kullanır.
+- **Prompter:** Metnini Çalışma alanları sayfasında yaz. Boşluk oynatır, oklar hızı değiştirir. Ekran paylaşımında görünmez.
+- **Yedek:** Ayarlar → Yedek ile dışa ve içe aktar. API anahtarları ve takvim bağlantıları yedeğe girmez.
 
 ## 4.0.8
 Zamanlı şarkı sözleri, oynatma yönüne göre yumuşak geçişle değişir.
@@ -59,7 +70,7 @@ Window Pocket'ta Pocket ile küçült, Restore ile geri al. Sürükleme seçene�
 
 File tools için dosyayı rafa ekle. Kaynağı ve biçimi seçip Convert düğmesine bas. WebP, 1280 piksel kutuya sığan PNG, MP3, H.264 MP4 ve ZIP çıktıları asıl dosyanın yanına farklı adla eklenir. ZIP için Windows tar.exe kullanılır. Çıktı rafta görünür. Yerel ağ üzerinden QR paylaşımını ayrıca başlatabilirsin.
 
-Upcoming meetings, elle girilen veya .ics dosyasından alınan yerel saatli ve UTC etkinliklerini hatırlatır. Adlandırılmış saat dilimleri, yineleme kuralları ve sürekli takvim eşitlemesi desteklenmez. Uygulama açıkken beş dakika önce hatırlatır.
+Upcoming meetings, elle girilen veya .ics dosyasından alınan yerel saatli ve UTC etkinliklerini hatırlatır. Yinelenen etkinlikler ve sürekli eşitleme için Live calendars kullan. Uygulama açıkken beş dakika önce hatırlatır.
 
 Action extensions bölümünde mevcut komutlara ve uygulamalara düğmeler ekleyen JSON dosyaları içe aktarılabilir. Her kart en fazla sekiz eylem içerir. İçe aktarma işlemi komut çalıştırmaz. Bir örnek aşağıda.
 

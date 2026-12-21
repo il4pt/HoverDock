@@ -63,7 +63,7 @@ impl Surface {
         let h = CreateWindowExW(
             WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_LAYERED,
             w!("HoverDock.Native"),
-            w!("HoverDock 4.0"),
+            w!("HoverDock"),
             WS_POPUP,
             0,
             0,
@@ -405,7 +405,7 @@ unsafe fn run(c: &Arc<Core>, lean: bool) -> windows::core::Result<()> {
                     .to_string();
                 if title.is_empty() {
                     title = format!(
-                        "HoverDock 4.0   ·     {}",
+                        "HoverDock   ·     {}",
                         chrono::Local::now().format("%H:%M")
                     )
                 }

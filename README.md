@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 4.0.8" src="https://img.shields.io/badge/version-4.0.8-615d51?style=flat-square">
+  <img alt="Version 4.1.0" src="https://img.shields.io/badge/version-4.1.0-615d51?style=flat-square">
   <img alt="Windows x64" src="https://img.shields.io/badge/platform-Windows%20x64-292827?style=flat-square">
   <img alt="Rust and Tauri" src="https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri-54534f?style=flat-square">
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-615d51?style=flat-square">
@@ -39,7 +39,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/history-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/images/history-light.svg">
-  <img src="docs/images/history-dark.svg" width="100%" alt="Recent releases from 4.0.6 to 4.0.8. See the changelog for details.">
+  <img src="docs/images/history-dark.svg" width="100%" alt="Recent releases from 4.0.7 to 4.1.0. See the changelog for details.">
 </picture>
 
 ## Try it
@@ -88,6 +88,8 @@ Look under `src-tauri/target/release/bundle/nsis/`. Both npm commands generate t
 
 **Updates** are disabled in source builds by default. The optional Cargo feature `upstream-updates` targets the original HoverDock feed in Windows release builds. Leave it off for forks.
 
+**Microsoft Store**: `npm run build:msix` packs the release build as an MSIX. [Store steps](src-tauri/msix/README.md).
+
 **macOS** has its own [build and usage notes](MACOS.md).
 
 **Linux** has an experimental build configuration. Windows-specific features include Window Pocket, taskbar integration and recording. Only Windows x64 was checked for this source package.
@@ -109,8 +111,9 @@ See [Contributing](CONTRIBUTING.md) for browser tests and isolated development s
 | `src-tauri/src/` | Rust backend, settings, windows, platform integrations and feature handlers |
 | `src-tauri/helper/` | PowerShell and C# helpers for Windows |
 | `src/renderer/` | HTML, CSS and JavaScript for each window |
+| `src/renderer/lang/` | One dictionary per interface language, `English\|translation` per line |
 | `ui/` | React components for Assistant, built with esbuild and Tailwind and loaded when the tab opens |
-| `scripts/` | Icon generation and UI build scripts |
+| `scripts/` | Icon generation, UI build, update signing and MSIX scripts |
 | `tests/` | JavaScript tests and the dock layout fixture |
 
 ## Privacy

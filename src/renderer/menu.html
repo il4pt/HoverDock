@@ -5,32 +5,33 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: asset: http://asset.localhost; media-src 'self' data: asset: http://asset.localhost blob:">
 <link rel="icon" href="data:,">
 <script src="bridge.js"></script>
-<title>HoverDock 4.0</title>
+<script src="i18n.js"></script>
+<title>HoverDock</title>
 <link rel="stylesheet" href="widgets.css">
 <link rel="stylesheet" href="modules.css">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="menu.css">
 <link rel="stylesheet" href="shell.css">
 <link rel="stylesheet" href="rail.css">
-<link rel="stylesheet" href="plus.css"><link rel="stylesheet" href="atmosphere.css"></head>
+<link rel="stylesheet" href="plus.css"><link rel="stylesheet" href="atmosphere.css"><link rel="stylesheet" href="extras.css"><link rel="stylesheet" href="look.css"></head>
 <body>
   <aside class="rail" id="rail">
     <div class="rail-top">
       <img width="34" height="34" src="../assets/icon.png" alt="">
-      <div><strong>HoverDock 4.0</strong><small>Desktop</small></div>
+      <div><strong>HoverDock</strong><small>Desktop</small></div>
       <button class="rail-toggle" id="railToggle" title="Collapse the sidebar"></button>
     </div>
     <label class="rail-search" title="Search pages (Ctrl+K)"><span data-ic="search"></span><input id="sideSearch" placeholder="Search" aria-label="Search pages" spellcheck="false"><kbd>Ctrl K</kbd></label>
     <nav id="railPages" aria-label="Pages"></nav>
     <div class="rail-foot">
       <button id="railFocus" title="Focus timer" aria-label="Focus timer"><span data-ic="timer"></span><b>Focus</b><small id="railTime">25:00</small></button>
-      <button id="railAbout" title="About HoverDock 4.0" aria-label="About HoverDock 4.0"><img src="../assets/icon.png" alt=""><span>HoverDock 4.0<small><i></i> Running</small></span><span data-ic="info"></span></button>
+      <button id="railAbout" title="About HoverDock" aria-label="About HoverDock"><img src="../assets/icon.png" alt=""><span>HoverDock<small><i></i> Running</small></span><span data-ic="info"></span></button>
     </div>
     <div class="spine">
       <button id="quickWheel" title="Quick wheel - Tab" aria-label="Quick wheel"></button>
       <button id="awakeBtn" title="Keep awake"></button>
       <button id="muteBtn" title="Sounds on / off"></button>
-      <button id="quitBtn" aria-label="Quit HoverDock 4.0" title="Quit HoverDock 4.0"><span data-ic="power"></span></button>
+      <button id="quitBtn" aria-label="Quit HoverDock" title="Quit HoverDock"><span data-ic="power"></span></button>
       <span id="spineLabel"></span>
     </div>
   </aside>
@@ -68,10 +69,10 @@
     <section class="page active" data-page="home">
       <div class="home-top">
         <div class="stage">
-          <button id="homeWheel"><i></i><strong>Quick wheel</strong><span>Tab &nbsp; / &nbsp; Ctrl + Alt + Q</span></button>
+          <button id="homeWheel"><i></i><strong>Quick wheel</strong><span class="kbds"><kbd>Tab</kbd><em data-keys="wheel"></em></span></button>
           <div class="stage-actions">
-            <button class="btn primary" id="openIsland"><span>Open island</span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></button>
-            <button class="btn" id="openPalette"><span data-ic="search"></span>Palette<kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>K</kbd></button>
+            <button class="btn primary" id="openIsland"><span>Open island</span><em data-keys="island"></em></button>
+            <button class="btn" id="openPalette"><span data-ic="search"></span>Palette<em data-keys="palette"></em></button>
           </div>
         </div>
         <div class="home-side">
@@ -132,7 +133,7 @@
     </section>
 
     <section class="page" data-page="clipboard">
-      <div class="page-head"><div><h1>Clipboard</h1><p>Everything you copy, searchable. Click to copy again, pin what matters. <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>V</kbd> opens it in the notch.</p></div></div>
+      <div class="page-head"><div><h1>Clipboard</h1><p>Everything you copy, searchable. Click to copy again, pin what matters.</p><p class="key-chip kbds"><em data-keys="clipboard"></em> <span>opens it in the notch.</span></p></div></div>
       <div class="panel-card tall" id="bigClip"></div>
     </section>
 
@@ -318,6 +319,8 @@
         <div class="agent-grid" id="agentGrid"></div>
       </div>
 
+      <div id="quotaCard"></div>
+
       <div class="dev-grid">
         <div class="panel-card hooks">
           <div class="h3"><span data-ic="bell"></span>Notifications from your AI</div>
@@ -403,10 +406,12 @@
 
     <section class="page" data-page="settings">
       <div class="page-head"><div><h1>Settings</h1><p>Make HoverDock yours.</p></div></div>
+      <nav class="set-nav" id="setNav" aria-label="Sections"></nav>
 
       <div class="h3 sec-t">General</div>
       <div class="set-list">
-        <label class="set"><div><b>Tab for quick wheel</b><span>Inside HoverDock, outside text fields. Use Ctrl + Alt + Q from any app on Windows.</span></div><input type="checkbox" class="sw" data-key="wheelTab"></label>
+        <div class="set"><div><b>Language</b><span>Automatic follows your system</span></div><select class="txt" data-key="language" aria-label="Language"><option value="auto">Automatic</option><option value="en" data-raw>English</option><option value="de" data-raw>Deutsch</option><option value="es" data-raw>Español</option><option value="fr" data-raw>Français</option><option value="ru" data-raw>Русский</option><option value="tr" data-raw>Türkçe</option></select></div>
+        <label class="set"><div><b>Tab for quick wheel</b><span>Inside HoverDock, outside text fields. The wheel shortcut works in every app.</span></div><input type="checkbox" class="sw" data-key="wheelTab"></label>
         <label class="set"><div><b>Start with Windows</b><span>Run quietly in the background after you sign in</span></div><input type="checkbox" class="sw" data-key="autoStart"></label>
         <label class="set"><div><b>Sounds</b><span>Open, close and notification sounds</span></div><input type="checkbox" class="sw" data-key="sounds"></label>
         <div class="set"><div><b>Sound volume</b><span>How loud HoverDock's own sounds are</span></div><div class="vol-row"><button class="icon-btn" id="volTest" title="Test"></button><input type="range" min="0" max="1" step="0.05" data-key="volume"></div></div>
@@ -438,6 +443,14 @@
       <div class="set-list">
         <label class="set"><div><b>Caps Lock / Num Lock</b><span>A short indicator in the notch when you press them</span></div><input type="checkbox" class="sw" data-key="capsIndicator"></label>
         <label class="set"><div><b>Volume HUD</b><span>Show the volume level in the notch when it changes</span></div><input type="checkbox" class="sw" data-key="volumeHud"></label>
+        <label class="set"><div><b>Brightness HUD</b><span>Show the brightness of a built-in screen in the notch when it changes</span></div><input type="checkbox" class="sw" data-key="brightnessHud"></label>
+      </div>
+
+      <div class="h3 sec-t" id="toastSection">App notifications</div>
+      <div class="set-list" id="toastList">
+        <label class="set"><div><b>Show Windows notifications in the island</b><span id="toastNote">Messages and mail from other apps appear in the notch. Click Open to go to the app. Nothing is saved or sent.</span></div><input type="checkbox" class="sw" id="toastSwitch"></label>
+        <label class="set"><div><b>Show message text</b><span>Turn off to see only which app sent it</span></div><input type="checkbox" class="sw" data-key="toastPreview"></label>
+        <div class="set" hidden><div><b>Muted apps</b><span>Click one to show it again</span></div><div class="mute-list" id="toastMuted"></div></div>
       </div>
 
       <div class="h3 sec-t">Clipboard</div>
@@ -457,12 +470,11 @@
         <div class="set"><div><b>Units</b><span>Temperature unit</span></div><div class="seg" id="wxUnit"><button data-v="c">°C</button><button data-v="f">°F</button></div></div>
       </div>
 
-      <div class="h3 sec-t">Shortcuts</div>
-      <div class="set-list shortcuts">
-        <div class="set"><b>Open / close the island</b><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></span></div>
-        <div class="set"><b>Command palette</b><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>K</kbd></span></div>
-        <div class="set"><b>Clipboard history</b><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>V</kbd></span></div>
-        <div class="set"><b>Switch tabs in the island</b><span><kbd>Ctrl</kbd><kbd>←</kbd><kbd>→</kbd> or scroll</span></div>
+      <div class="h3 sec-t">Shortcuts <small>Click a shortcut, then press the new keys. Backspace removes it, Esc cancels.</small></div>
+      <div class="set-list" id="keyList"></div>
+      <div class="set-list">
+        <div class="set"><b>Switch tabs in the island</b><span class="kbds"><kbd>Ctrl</kbd><kbd>←</kbd><kbd>→</kbd> or scroll</span></div>
+        <div class="set"><div><b>All shortcuts</b><span>Clips and Voice have their own shortcuts on their pages</span></div><button class="btn ghost" id="keysReset">Reset shortcuts</button></div>
       </div>
 
       <div class="h3 sec-t">Updates</div>
@@ -477,22 +489,23 @@
       <div class="h3 sec-t">Data</div>
       <div class="set-list">
         <div class="set"><div><b>Data folder</b><span>Settings, tasks, shelf and themes are stored only on this PC</span></div><button class="btn ghost" id="openData">Open folder</button></div>
+        <div class="set"><div><b>Backup</b><span>Settings, commands, tasks, pinned apps and prompter text. API keys, calendar links and clipboard history are left out. Import replaces your current settings and restarts HoverDock.</span></div><div class="upd-acts"><button class="btn ghost" id="backupExport">Export</button><button class="btn ghost" id="backupImport">Import</button></div></div>
       </div>
     </section>
 
     <section class="page" data-page="about">
       <div class="about">
         <div class="about-logo"><img src="../assets/icon.png" alt=""></div>
-        <h1>HoverDock 4.0</h1>
+        <h1>HoverDock</h1>
         <p class="muted">Version <span class="app-ver">2.8.1</span> · <span id="aboutOs">Windows</span></p>
         <p class="about-txt">A notch for your desktop. It lives quietly at the top of your screen and opens into music, tasks, a focus timer, your clipboard, a file shelf, an app launcher and a system monitor.</p>
         <button class="btn ghost about-new" id="aboutNew"><span data-ic="sparkle"></span>What's new in this version</button>
         <div class="chips">
-          <span>Ctrl + Alt + Space → Island</span><span>Ctrl + Alt + K → Palette</span><span>Ctrl + Alt + V → Clipboard</span><span>Drag files onto the notch → Shelf</span><span>Tab &rarr; Quick wheel</span>
+          <span class="key-chip kbds"><em data-keys="island"></em> Island</span><span class="key-chip kbds"><em data-keys="palette"></em> Palette</span><span class="key-chip kbds"><em data-keys="clipboard"></em> Clipboard</span><span class="key-chip kbds"><em data-keys="wheel"></em> Quick wheel</span><span>Drag files onto the notch → Shelf</span>
         </div>
       </div>
     </section>
-  <section class="page plus" data-page="live"><div class="page-head"><div><h1>Live activity</h1><p>Choose which signals reach your island. History stays in memory until you quit.</p></div></div><div class="set-list"><label class="set"><div><b>Native compact mode · restart required</b><span>Use a minimal island and text wheel. Click to open full pages. Drag files via Shelf.</span></div><input type="checkbox" class="sw" data-key="nativeCompact"></label></div><div id="signals"></div><div class="set-list"><label class="set"><div><b>Power</b><span>Low battery and charger changes</span></div><input type="checkbox" class="sw" data-key="powerAlerts"></label><label class="set"><div><b>Bluetooth</b><span>Connected devices and battery where available</span></div><input type="checkbox" class="sw" data-key="btWatch"></label><label class="set"><div><b>Microphone</b><span>Active apps on the default input device</span></div><input type="checkbox" class="sw" data-key="micWatch"></label><label class="set"><div><b>Downloads</b><span>Watch temporary files in Downloads for size and speed</span></div><input type="checkbox" class="sw" data-key="downloadWatch"></label><label class="set"><div><b>Synced lyrics</b><span>Send track title and artist to LRCLIB when music plays</span></div><input type="checkbox" class="sw" data-key="liveLyrics"></label><label class="set"><div><b>Developer status</b><span>Git in your work folder and today’s latest local Codex session</span></div><input type="checkbox" class="sw" data-key="devWatch"></label><label class="set"><div><b>Active display</b><span>Follow the foreground window</span></div><input type="checkbox" class="sw" data-key="followDisplay"></label><label class="set"><div><b>Game mode</b><span>Slow background checks and pause motion in full screen</span></div><input type="checkbox" class="sw" data-key="gameEco"></label><label class="set"><div><b>Quiet mode</b><span>Keep HoverDock notifications in history only</span></div><input type="checkbox" class="sw" data-key="streamQuiet"></label></div><div id="builds"></div><div id="mixer"></div><div id="history"></div></section><section class="page plus" data-page="studio"><div class="page-head"><div><h1>Workspaces</h1><p>Launch a setup, switch between windows or process a file from your shelf.</p></div></div><div id="profiles"></div><div id="pocket"></div><div class="set-list"><label class="set"><div><b>Window Pocket</b><span>Drag a window to the top center and release to minimize it. Restore it here.</span></div><input type="checkbox" class="sw" data-key="dropPocket"></label></div><div id="conversions"></div><div id="agenda"></div><div id="extensions"></div></section><section class="page plus" data-page="rings"><div class="page-head"><div><h1>Quick Wheel</h1><p>Drag to reorder the eight slots. Use Ctrl + Alt + Q or Tab inside HoverDock.</p></div></div><div id="editor"></div><div class="set-list"><label class="set"><div><b>Release to select</b><span>Hold the shortcut, point at a sector and release Q</span></div><input type="checkbox" class="sw" data-key="wheelRelease"></label><label class="set"><div><b>Mouse side button</b><span>Use XButton1. The original mouse action can still fire.</span></div><input type="checkbox" class="sw" data-key="mouseWheelKey"></label></div><div class="set-list"><label class="set"><div><b>Diameter (%)</b></div><input type="range" min="70" max="130" data-key="wheelSize"></label><label class="set"><div><b>Opacity (%)</b></div><input type="range" min="55" max="100" data-key="wheelOpacity"></label><label class="set"><div><b>Entry time (ms)</b></div><input type="range" min="0" max="550" data-key="wheelSpeed"></label></div></section></main>
+  <section class="page plus" data-page="live"><div class="page-head"><div><h1>Live activity</h1><p>Choose which signals reach your island. History stays in memory until you quit.</p></div></div><div class="set-list"><label class="set"><div><b>Native compact mode · restart required</b><span>Use a minimal island and text wheel. Click to open full pages. Drag files via Shelf.</span></div><input type="checkbox" class="sw" data-key="nativeCompact"></label></div><div id="signals"></div><div class="set-list"><label class="set"><div><b>Power</b><span>Low battery and charger changes</span></div><input type="checkbox" class="sw" data-key="powerAlerts"></label><label class="set"><div><b>Bluetooth</b><span>Connected devices and battery where available</span></div><input type="checkbox" class="sw" data-key="btWatch"></label><label class="set"><div><b>Microphone</b><span>Active apps on the default input device</span></div><input type="checkbox" class="sw" data-key="micWatch"></label><label class="set"><div><b>Downloads</b><span>Watch temporary files in Downloads for size and speed</span></div><input type="checkbox" class="sw" data-key="downloadWatch"></label><label class="set"><div><b>Synced lyrics</b><span>Send track title and artist to LRCLIB when music plays</span></div><input type="checkbox" class="sw" data-key="liveLyrics"></label><label class="set"><div><b>Developer status</b><span>Git in your work folder and today’s latest local Codex session</span></div><input type="checkbox" class="sw" data-key="devWatch"></label><label class="set"><div><b>Active display</b><span>Follow the foreground window</span></div><input type="checkbox" class="sw" data-key="followDisplay"></label><label class="set"><div><b>Game mode</b><span>Slow background checks and pause motion in full screen</span></div><input type="checkbox" class="sw" data-key="gameEco"></label><label class="set"><div><b>Quiet mode</b><span>Keep HoverDock notifications in history only</span></div><input type="checkbox" class="sw" data-key="streamQuiet"></label></div><div id="builds"></div><div id="mixer"></div><div id="history"></div></section><section class="page plus" data-page="studio"><div class="page-head"><div><h1>Workspaces</h1><p>Launch a setup, switch between windows or process a file from your shelf.</p></div></div><div id="profiles"></div><div id="pocket"></div><div class="set-list"><label class="set"><div><b>Window Pocket</b><span>Drag a window to the top center and release to minimize it. Restore it here.</span></div><input type="checkbox" class="sw" data-key="dropPocket"></label></div><div id="conversions"></div><div id="agenda"></div><div id="calendars"></div><div id="prompterCard"></div><div class="set-list" id="ocrRow"><div class="set"><div><b>Copy text from the screen</b><span>Select any area. Windows reads the text on this computer and copies it.</span></div><button class="btn ghost" id="ocrButton">Select area</button></div></div><div id="extensions"></div></section><section class="page plus" data-page="rings"><div class="page-head"><div><h1>Quick Wheel</h1><p>Drag to reorder the eight slots.</p></div></div><div id="editor"></div><div class="set-list"><label class="set"><div><b>Release to select</b><span>Hold the shortcut, point at a sector and let go</span></div><input type="checkbox" class="sw" data-key="wheelRelease"></label><label class="set"><div><b>Mouse side button</b><span>Use XButton1. The original mouse action can still fire.</span></div><input type="checkbox" class="sw" data-key="mouseWheelKey"></label></div><div class="set-list"><label class="set"><div><b>Diameter (%)</b></div><input type="range" min="70" max="130" data-key="wheelSize"></label><label class="set"><div><b>Opacity (%)</b></div><input type="range" min="55" max="100" data-key="wheelOpacity"></label><label class="set"><div><b>Entry time (ms)</b></div><input type="range" min="0" max="550" data-key="wheelSpeed"></label></div></section></main>
   </section>
 
   <div class="modal" id="modal">
@@ -520,7 +533,7 @@
 
   <div class="modal" id="quitModal">
     <div class="sheet small">
-      <h2>Quit HoverDock 4.0?</h2>
+      <h2>Quit HoverDock?</h2>
       <p class="muted">The notch and its shortcuts will stop until you open HoverDock again.</p>
       <div class="sheet-actions">
         <button class="btn ghost" id="quitNo">Cancel</button>
@@ -530,7 +543,7 @@
   </div>
 
   <header class="titlebar">
-    <div class="tb-title"><img src="../assets/icon.png" alt=""> HoverDock 4.0 <span class="tb-sub" id="tbSub"></span></div>
+    <div class="tb-title"><img src="../assets/icon.png" alt=""> HoverDock <span class="tb-sub" id="tbSub"></span></div>
     <div class="tb-btns">
       <button id="tbMin" title="Minimise"><svg viewBox="0 0 12 12"><path d="M2 6h8" /></svg></button>
       <button id="tbClose" class="x" title="Hide (HoverDock keeps running)"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" /></svg></button>
@@ -541,7 +554,7 @@
   <script src="theme.js"></script>
   <script src="widgets.js"></script>
   <script src="modules.js"></script>
-  <script src="plus.js"></script><script src="menu.js"></script><script src="lyrics.js"></script>
+  <script src="plus.js"></script><script src="extras.js"></script><script src="menu.js"></script><script src="keys.js"></script><script src="lyrics.js"></script>
 <script src="wheel-trigger.js"></script>
 </body>
 </html>

@@ -304,7 +304,7 @@ const path=require('node:path'),assert=require('node:assert/strict');
  assert(await page.evaluate(()=>calls.some(c=>c[0]==='plus:window'&&c[1].save===false&&c[1].id===2)));
  await page.setViewportSize({width:560,height:660});
  await page.goto(pathToFileURL(path.resolve(__dirname,'../src/renderer/whatsnew.html')).href);
- await page.waitForSelector('.wn-item');assert.equal(await page.locator('#ver').textContent(),'HoverDock 4.0');await capture('whatsnew');
+ await page.waitForSelector('.wn-item');assert.equal(await page.locator('#ver').textContent(),'HoverDock '+require('../src-tauri/src/features/releases.json')[0].version);await capture('whatsnew');
  assert.equal(await page.locator('details[open]').count(),0);
  await page.locator('summary').first().press('Enter');
  assert.equal(await page.locator('details[open]').count(),1);

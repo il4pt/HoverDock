@@ -94,7 +94,7 @@ pub fn raise_top(w: &WebviewWindow) {
 
 pub(crate) fn overlay(app: &tauri::AppHandle, label: &str, page: &str, r: Rect, focusable: bool) -> tauri::Result<WebviewWindow> {
     let b = WebviewWindowBuilder::new(app, label, WebviewUrl::App(format!("renderer/{page}").into()))
-        .title("HoverDock 4.0")
+        .title("HoverDock")
         .transparent(true)
         .decorations(false)
         .resizable(false)
@@ -246,7 +246,7 @@ pub fn menu_window(app: &tauri::AppHandle) -> Option<WebviewWindow> {
     if let Some(w) = app.get_webview_window("menu") {
         return Some(w);
     }
-    let b = WebviewWindowBuilder::new(app, "menu", WebviewUrl::App("renderer/menu.html".into())).title("HoverDock 4.0");
+    let b = WebviewWindowBuilder::new(app, "menu", WebviewUrl::App("renderer/menu.html".into())).title("HoverDock");
     // Native window buttons and corners, drawn over the page.
     #[cfg(target_os = "macos")]
     let b = b.title_bar_style(tauri::TitleBarStyle::Overlay).hidden_title(true).traffic_light_position(LogicalPosition::new(22.0, 26.0));

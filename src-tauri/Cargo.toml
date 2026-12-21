@@ -1,6 +1,6 @@
 [package]
 name = "hoverdock"
-version = "4.0.8"
+version = "4.1.0"
 description = "A notch for your desktop"
 authors = ["HoverDock"]
 license = "MIT"
@@ -30,6 +30,7 @@ sysinfo = "0.40"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "multipart", "stream"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "process", "sync", "fs", "io-util"] }
 sha2 = "0.10"
+ring = "0.17"
 rand = "0.9"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 arboard = { version = "3", features = ["image-data"] }
@@ -78,7 +79,16 @@ windows = { version = "0.62", features = [
   "Win32_Devices_FunctionDiscovery",
   "Win32_System_Ole",
   "Win32_System_WinRT",
-  "Win32_System_RemoteDesktop"
+  "Win32_System_RemoteDesktop",
+  "ApplicationModel",
+  "ApplicationModel_Activation",
+  "Globalization",
+  "Graphics_Imaging",
+  "Media_Ocr",
+  "UI_Notifications",
+  "UI_Notifications_Management",
+  "Win32_Globalization",
+  "Win32_Storage_Packaging_Appx"
 ] }
 
 [target.'cfg(target_os = "macos")'.dependencies]

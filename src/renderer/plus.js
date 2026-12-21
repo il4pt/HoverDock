@@ -10,7 +10,8 @@
  const profileFor=(app,s)=>{const n=app.toLowerCase();if((s.gameApps||'steam,valorant,cs2,robloxplayerbeta').toLowerCase().split(',').map(x=>x.trim()).includes(n))return 'Game';
  if(/^(chrome|msedge|firefox|brave|opera|vivaldi|safari|arc|google chrome|microsoft edge|brave browser)$/.test(n))return 'Browser';if(/^(code|cursor|devenv|idea64|zed|windsurf|xcode|visual studio code|intellij idea)$/.test(n))return 'Editor';return 'Default'};
  async function profile(name){return call('workspace',name)}
- window.Plus={call,profileFor,actions,profile,open};
+ let timer;
+ window.Plus={call,profileFor,actions,profile,open,feedback};
  if(!$('signals'))return;
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
  const row=(...items)=>{const r=el('div',null,'p-row');r.append(...items);return r};
@@ -19,7 +20,7 @@
  const select=(opts,v)=>{const n=el('select');for(const [id,t] of Object.entries(opts))n.add(new Option(t,id));n.value=v;return n};
  const heading=(id,title,...btns)=>{const node=$(id);node.className='p-card';node.replaceChildren(row(el('h2',title),...btns));return node};
  const line=t=>el('span',t,'p-info');
- let active='',status={},timer,ring='Default',moving=-1;
+ let active='',status={},ring='Default',moving=-1;
  function feedback(t){let n=$('plusFeedback');if(!n){n=el('div',null,'p-toast');n.id='plusFeedback';document.body.append(n)}n.textContent=t;n.hidden=false;clearTimeout(timer);timer=setTimeout(()=>n.hidden=true,4600)}
  function signals(v){
  const n=heading('signals','Now',button('Developer tools',()=>go('dev')));
@@ -32,14 +33,14 @@
  for(const item of items){const k=item.title||'HoverDock';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(item)}
  const n=heading('history','Notification history',button('Clear',async()=>{await call('clear');history()}));
  if(!items.length)n.append(line('No notifications this session.'));
- for(const [k,list] of groups){const d=el('details');d.append(el('summary',k+'  ·  '+list.length+'   —   '+(list[0].text||'')));for(const e of list)d.append(row(line(new Date(e.at).toLocaleTimeString()),el('b',e.text)));n.append(d)}
+ for(const [k,list] of groups){const d=el('details');const s=el('summary');s.append(el('span',k),'  ·  '+list.length+'   —   ',el('span',list[0].text||''));d.append(s);for(const e of list)d.append(row(line(new Date(e.at).toLocaleTimeString()),el('b',e.text)));d.toggleAttribute('data-raw',!!list[0].raw);n.append(d)}
  }
  async function mixer(){
  const mic=async mute=>feedback(await call('mic',{mute})?'Default microphone muted':'Default microphone unmuted');
  const n=heading('mixer','App volume',button('Mute mic',()=>mic(true)),button('Unmute mic',()=>mic(false)),button('Refresh',mixer));
  const rows=await call('audio').catch(()=>[]);if(!rows.length)n.append(line(mac?'macOS has no volume control for single apps.':'No audio sessions on the default output.'));
  for(const v of rows){let r=field(Math.round(v.level*100),'range'),value=line(r.value+'%');r.setAttribute('aria-label',v.name);
- r.oninput=()=>value.textContent=r.value+'%';r.onchange=()=>call('audio',{pid:v.pid,level:r.value/100}).catch(e=>feedback(String(e)));n.append(row(el('b',v.name),r,value))}
+ r.oninput=()=>value.textContent=r.value+'%';r.onchange=()=>call('audio',{pid:v.pid,level:r.value/100}).catch(e=>feedback(String(e)));const app=el('b',v.name);app.setAttribute('data-raw','');n.append(row(app,r,value))}
  }
  function profiles(){
  const n=heading('profiles','Launch together',button('Resume notifications',()=>hd.saveSettings({streamQuiet:false})));
@@ -71,7 +72,7 @@
        if(savedOnly&&!w.saved||!(w.name+' '+w.title).toLowerCase().includes(query.trim().toLowerCase()))continue;
        const icon=el('span',w.name.slice(0,1).toUpperCase(),'pk-icon');
        if(w.icon){const img=el('img');img.src=w.icon;img.alt='';icon.replaceChildren(img)}
-       const label=el('div');label.title=w.title;label.append(el('b',w.title),line(w.name));
+       const label=el('div');label.title=w.title;label.append(el('b',w.title),line(w.name));label.setAttribute('data-raw','');
        const action=button(w.saved?'Restore':'Pocket',async()=>{
          await call('window',{id:w.id,pid:w.pid,save:!w.saved});
          await new Promise(resolve=>setTimeout(resolve,350));await pocket();

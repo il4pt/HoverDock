@@ -247,9 +247,80 @@ pub fn task_manager() {
     }
 }
 
+/// Interface languages. Each one except English has a dictionary in src/renderer/lang.
+pub const LANGUAGES: [&str; 6] = ["en", "tr", "de", "es", "fr", "ru"];
+
+/// The interface language. Automatic follows the system.
+pub fn language(settings: &serde_json::Value) -> &'static str {
+    static SYSTEM: once_cell::sync::Lazy<&'static str> = once_cell::sync::Lazy::new(|| {
+        #[cfg(windows)]
+        let name = {
+            let mut b = [0u16; 85];
+            let n = unsafe { windows::Win32::Globalization::GetUserDefaultLocaleName(&mut b) };
+            String::from_utf16_lossy(&b[..(n.max(1) - 1) as usize])
+        };
+        #[cfg(target_os = "macos")]
+        let name = run("defaults", &["read", "-g", "AppleLocale"], 3).map(|r| r.1).unwrap_or_default();
+        #[cfg(all(unix, not(target_os = "macos")))]
+        let name = ["LC_ALL", "LC_MESSAGES", "LANG"].iter().find_map(|k| std::env::var(k).ok().filter(|v| !v.is_empty())).unwrap_or_default();
+        let name = name.to_lowercase();
+        LANGUAGES.iter().find(|l| name.starts_with(**l)).copied().unwrap_or("en")
+    });
+    let chosen = settings["language"].as_str().unwrap_or("auto");
+    LANGUAGES.iter().find(|l| **l == chosen).copied().unwrap_or(*SYSTEM)
+}
+
+/// The command that starts HoverDock from outside when it runs from an MSIX package.
+/// The real path in WindowsApps is not reachable for other programs.
+pub fn package_alias() -> Option<String> {
+    #[cfg(windows)]
+    {
+        static ALIAS: once_cell::sync::Lazy<Option<String>> = once_cell::sync::Lazy::new(|| {
+            let mut n = 0u32;
+            let r = unsafe { windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName(&mut n, None) };
+            // Without a package the call reports APPMODEL_ERROR_NO_PACKAGE.
+            (r == windows::Win32::Foundation::ERROR_INSUFFICIENT_BUFFER).then(|| dirs::data_local_dir().unwrap_or_default().join("Microsoft/WindowsApps/HoverDock.exe").to_string_lossy().into_owned())
+        });
+        return ALIAS.clone();
+    }
+    #[cfg(not(windows))]
+    None
+}
+
+/// Windows manages start-up for packaged apps, so the Run key does not apply.
+#[cfg(windows)]
+fn startup_task(on: bool) {
+    std::thread::spawn(move || {
+        use windows::ApplicationModel::{StartupTask, StartupTaskState};
+        let set = || -> windows::core::Result<()> {
+            let t = StartupTask::GetAsync(&windows::core::HSTRING::from("HoverDockStartup"))?.join()?;
+            match (on, t.State()?) {
+                (true, StartupTaskState::Disabled) => t.RequestEnableAsync()?.join().map(|_| ()),
+                (false, StartupTaskState::Enabled) => t.Disable(),
+                _ => Ok(()),
+            }
+        };
+        let _ = set();
+    });
+}
+
+/// True when Windows started the packaged app at sign-in. A startup task has no arguments.
+pub fn started_at_sign_in() -> bool {
+    #[cfg(windows)]
+    if package_alias().is_some() {
+        use windows::ApplicationModel::{Activation::ActivationKind, AppInstance};
+        return AppInstance::GetActivatedEventArgs().and_then(|a| a.Kind()).is_ok_and(|k| k == ActivationKind::StartupTask);
+    }
+    false
+}
+
 pub fn apply_autostart(on: bool) {
     if cfg!(debug_assertions) {
         return;
+    }
+    #[cfg(windows)]
+    if package_alias().is_some() {
+        return startup_task(on);
     }
     let exe = std::env::current_exe().map(|p| p.to_string_lossy().to_string()).unwrap_or_default();
     #[cfg(windows)]

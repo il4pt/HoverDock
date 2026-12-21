@@ -25,6 +25,7 @@ npm run dev
 npm install --no-save --package-lock=false playwright-core
 npx playwright-core install chromium
 node tests/dock-layout.cjs
+node tests/features.cjs
 ```
 
-Keep interface text in English. Check reduced motion, keyboard navigation and narrow windows. Keep sensitive information out of screenshots and logs. Report private issues through the process in [SECURITY.md](SECURITY.md).
+Write interface text in English in the pages and add its translation to every file in `src/renderer/lang`. Check reduced motion, keyboard navigation and narrow windows. Keep sensitive information out of screenshots and logs. Report private issues through the process in [SECURITY.md](SECURITY.md).

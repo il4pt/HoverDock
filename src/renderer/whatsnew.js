@@ -7,7 +7,7 @@ function item(it, i) {
 }
 
 hd.whatsNew().then((d) => {
-  $('#ver').textContent = 'HoverDock 4.0';
+  $('#ver').textContent = 'HoverDock ' + (d.version || '');
   const main = d.releases[0];
   $('#sub').textContent = main ? main.title : '';
   let html = main ? main.items.map(item).join('') : '';

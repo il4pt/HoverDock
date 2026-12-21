@@ -1,9 +1,74 @@
 [
   {
+    "version": "4.1.0",
+    "title": "Answer your AI, see your day",
+    "items": [
+      {
+        "icon": "terminal",
+        "title": "Answer Claude Code from the island",
+        "text": "Read the command or file change, then allow or deny it without opening the terminal. Turn it on under AI & Developer."
+      },
+      {
+        "icon": "brain",
+        "title": "AI limit rings",
+        "text": "See how much of your Claude and Codex limits is left and when they reset."
+      },
+      {
+        "icon": "bell",
+        "title": "App notifications",
+        "text": "Show Windows notifications in the notch and open the app with one click. Off until you turn it on in Settings."
+      },
+      {
+        "icon": "keyboard",
+        "title": "Your own shortcuts",
+        "text": "Change, add or remove every keyboard shortcut under Settings, Shortcuts."
+      },
+      {
+        "icon": "palette",
+        "title": "A cleaner look",
+        "text": "Grouped settings with quick links, a tighter Home, and new volume, notification and permission views in the notch."
+      },
+      {
+        "icon": "globe",
+        "title": "Six languages",
+        "text": "English, Turkish, German, Spanish, French and Russian. HoverDock follows your system; change it under Settings, General."
+      },
+      {
+        "icon": "link",
+        "title": "Live calendars",
+        "text": "Add a Google or Outlook iCal link. The notch reminds you five minutes before a meeting, with a Join button."
+      },
+      {
+        "icon": "text",
+        "title": "Copy text from the screen",
+        "text": "Press Alt + Shift + T, drag over any text and it is copied. Translate it with your own AI key."
+      },
+      {
+        "icon": "play",
+        "title": "Prompter",
+        "text": "Your text scrolls under the camera and stays hidden from screen sharing."
+      },
+      {
+        "icon": "sun",
+        "title": "Brightness in the notch",
+        "text": "A short indicator when the brightness of a built-in screen changes."
+      },
+      {
+        "icon": "download",
+        "title": "Backup and signed updates",
+        "text": "Move your settings to another computer with one file. Updates now install only when signed by HoverDock."
+      }
+    ]
+  },
+  {
     "version": "4.0.8",
     "title": "Smoother lyrics and AI replies",
     "items": [
-      {"icon":"music","title":"Lyrics in motion","text":"Synced lines glide into focus as the song plays or you seek back."},
+      {
+        "icon": "music",
+        "title": "Lyrics in motion",
+        "text": "Synced lines glide into focus as the song plays or you seek back."
+      },
       {
         "icon": "grid",
         "title": "Thinking indicator",

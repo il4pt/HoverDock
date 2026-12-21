@@ -10,6 +10,9 @@ use std::sync::Arc;
 const FEED: &str = "https://hoverdock.wtf/download/";
 const ENABLED: bool = cfg!(all(windows, feature = "upstream-updates", not(debug_assertions)));
 const EVERY: u64 = 4 * 3600;
+/// Checks release signatures. The private half never leaves the maintainer's computer.
+/// See scripts/sign-update.mjs.
+const PUBLIC_KEY: &str = "yv3IB7GG4EQYkczysV1MEEc8fAGVLJfq6tp0TMOhu14=";
 
 static STATE: Mutex<Value> = Mutex::new(Value::Null);
 static FILE: Mutex<Option<PathBuf>> = Mutex::new(None);
@@ -42,10 +45,24 @@ fn yaml_field(text: &str, key: &str) -> Option<String> {
     })
 }
 
+/// The signed text ties the installer to its version, so an old one cannot be offered as new.
+fn signed(version: &str, path: &str, sha512: &str, signature: &str) -> bool {
+    signed_by(PUBLIC_KEY, version, path, sha512, signature)
+}
+
+fn signed_by(key: &str, version: &str, path: &str, sha512: &str, signature: &str) -> bool {
+    let b64 = |s: &str| base64::engine::general_purpose::STANDARD.decode(s).unwrap_or_default();
+    let text = format!("hoverdock-update\n{version}\n{path}\n{sha512}\n");
+    ring::signature::UnparsedPublicKey::new(&ring::signature::ED25519, b64(key)).verify(text.as_bytes(), &b64(signature)).is_ok()
+}
+
 pub async fn check(core: &Arc<Core>) -> Value {
     let st = STATE.lock()["status"].as_str().unwrap_or("").to_string();
     if st == "downloading" || st == "ready" || st == "checking" {
         return STATE.lock().clone();
+    }
+    if crate::platform::package_alias().is_some() {
+        return set(core, json!({ "status": "none", "checkedAt": now_ms(), "error": "Microsoft Store keeps this version up to date" }));
     }
     if !ENABLED {
         return set(core, json!({ "status": "none", "checkedAt": now_ms(), "error": "Updates disabled for this build" }));
@@ -65,6 +82,9 @@ pub async fn check(core: &Arc<Core>) -> Value {
     let file = yaml_field(&yml, "path").or_else(|| yaml_field(&yml, "url")).unwrap_or_default();
     let sha = yaml_field(&yml, "sha512").unwrap_or_default();
     let date = yaml_field(&yml, "releaseDate").unwrap_or_default();
+    if !signed(&ver, &file, &sha, &yaml_field(&yml, "signature").unwrap_or_default()) {
+        return set(core, json!({ "status": "error", "error": "The update is not signed by HoverDock, so it was not downloaded", "checkedAt": now_ms() }));
+    }
     set(core, json!({ "status": "downloading", "available": { "version": ver, "notes": "", "date": date }, "progress": 0, "checkedAt": now_ms() }));
     let dest = std::env::temp_dir().join(format!("HoverDock-Setup-{ver}.exe"));
     let res = async {
@@ -133,7 +153,7 @@ pub async fn install(core: &Arc<Core>) -> Value {
 
 pub fn start(core: &Arc<Core>) {
     *STATE.lock() = json!({ "status": "idle", "version": super::whatsnew::version(core), "available": null, "progress": 0, "error": "", "checkedAt": 0, "configured": ENABLED });
-    if !ENABLED { return; }
+    if !ENABLED || crate::platform::package_alias().is_some() { return; }
     let c = core.clone();
     tauri::async_runtime::spawn(async move {
         tokio::time::sleep(std::time::Duration::from_secs(20)).await;
@@ -163,4 +183,34 @@ pub async fn handle(core: &Arc<Core>, ch: &str, _args: &[Value], _label: &str) -
         _ => return None,
     };
     Some(Ok(out))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Made with the same Node calls as scripts/sign-update.mjs, using a throwaway key.
+    const KEY: &str = "cr0OJyausAT5QH6D0J4T16h2n2vVgVvXhvlZhdLOhVk=";
+    const SIGNATURE: &str = "xK9vUDT1AT/zOOtJUKNrQskAy8TQBaG6nuO+qIJgLYq/HWT7HryP5DJZp0y2vdTLrWa5CYOGoFkf5bBmYj55DQ==";
+
+    #[test]
+    fn accepts_only_the_signed_release() {
+        let ok = |v: &str, p: &str, h: &str, s: &str| signed_by(KEY, v, p, h, s);
+        assert!(ok("4.1.0", "HoverDock-4.1-Setup.exe", "abc=", SIGNATURE));
+        assert!(!ok("4.2.0", "HoverDock-4.1-Setup.exe", "abc=", SIGNATURE));
+        assert!(!ok("4.1.0", "evil.exe", "abc=", SIGNATURE));
+        assert!(!ok("4.1.0", "HoverDock-4.1-Setup.exe", "abd=", SIGNATURE));
+        assert!(!ok("4.1.0", "HoverDock-4.1-Setup.exe", "abc=", ""));
+        assert!(!signed("4.1.0", "HoverDock-4.1-Setup.exe", "abc=", SIGNATURE));
+    }
+
+    #[test]
+    fn reads_the_feed() {
+        let y = "version: 4.1.0\nfiles:\n  - url: a.exe\n    sha512: x==\npath: a.exe\nsignature: s==\nreleaseDate: '2026'\n";
+        assert_eq!(yaml_field(y, "url").unwrap(), "a.exe");
+        assert_eq!(yaml_field(y, "sha512").unwrap(), "x==");
+        assert_eq!(yaml_field(y, "signature").unwrap(), "s==");
+        assert_eq!(yaml_field(y, "releaseDate").unwrap(), "2026");
+        assert!(newer("4.10.0", "4.9.9"));
+    }
 }
